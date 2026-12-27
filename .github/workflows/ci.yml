@@ -1,0 +1,34 @@
+name: Monitor validation
+
+on:
+  pull_request:
+  push:
+    branches:
+      - main
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - uses: cue-lang/setup-cue@v1.0.0
+        with:
+          version: v0.16.1
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - uses: astral-sh/setup-uv@v10.4.2
+        with:
+          version: "0.13.13"
+          enable-cache: false
+
+      - name: Validate contracts, packaging, NLP pipeline, and monitoring results
+        run: bash scripts/validate.sh
