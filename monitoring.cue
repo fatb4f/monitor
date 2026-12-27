@@ -152,7 +152,7 @@ monitoringCatalog: architecture.#MonitoringCatalog & {
 			execution: {
 				status:     "observed"
 				observedAt: "2026-11-27T15:38:05Z"
-				evidence: ["https://github.com/fatb4f/factory/blob/1f6fab241089c0c7943c77dcd60780658bb1e24a/world/engineering-signals/runs/20261127T153805Z/manifest.json"]
+				evidence: ["https://github.com/fatb4f/monitor/blob/edd6f1d1fc905f4d7379352e17d58bf040a508c8/world/engineering-signals/runs/20261127T153805Z/manifest.json"]
 			}
 		},
 		{
@@ -169,7 +169,7 @@ monitoringCatalog: architecture.#MonitoringCatalog & {
 			execution: {
 				status:     "observed"
 				observedAt: "2026-11-27T15:38:05Z"
-				evidence: ["https://github.com/fatb4f/factory/blob/1f6fab241089c0c7943c77dcd60780658bb1e24a/world/industrial-signals/runs/20261127T153805Z/manifest.json"]
+				evidence: ["https://github.com/fatb4f/monitor/blob/edd6f1d1fc905f4d7379352e17d58bf040a508c8/world/industrial-signals/runs/20261127T153805Z/manifest.json"]
 			}
 		},
 		{
@@ -186,7 +186,7 @@ monitoringCatalog: architecture.#MonitoringCatalog & {
 			execution: {
 				status:     "observed"
 				observedAt: "2026-11-27T15:38:05Z"
-				evidence: ["https://github.com/fatb4f/factory/blob/1f6fab241089c0c7943c77dcd60780658bb1e24a/world/industrial-constraints/runs/20261127T153805Z/manifest.json"]
+				evidence: ["https://github.com/fatb4f/monitor/blob/edd6f1d1fc905f4d7379352e17d58bf040a508c8/world/industrial-constraints/runs/20261127T153805Z/manifest.json"]
 			}
 		},
 		{
@@ -203,7 +203,7 @@ monitoringCatalog: architecture.#MonitoringCatalog & {
 			execution: {
 				status:     "observed"
 				observedAt: "2026-11-27T15:38:05Z"
-				evidence: ["https://github.com/fatb4f/factory/blob/1f6fab241089c0c7943c77dcd60780658bb1e24a/world/canada-clean-energy/runs/20261127T153805Z/manifest.json"]
+				evidence: ["https://github.com/fatb4f/monitor/blob/edd6f1d1fc905f4d7379352e17d58bf040a508c8/world/canada-clean-energy/runs/20261127T153805Z/manifest.json"]
 			}
 		},
 		{
@@ -220,7 +220,7 @@ monitoringCatalog: architecture.#MonitoringCatalog & {
 			execution: {
 				status:     "observed"
 				observedAt: "2026-11-27T15:38:05Z"
-				evidence: ["https://github.com/fatb4f/factory/blob/1f6fab241089c0c7943c77dcd60780658bb1e24a/world/canada-climate-readiness/runs/20261127T153805Z/manifest.json"]
+				evidence: ["https://github.com/fatb4f/monitor/blob/edd6f1d1fc905f4d7379352e17d58bf040a508c8/world/canada-climate-readiness/runs/20261127T153805Z/manifest.json"]
 			}
 		},
 		{
