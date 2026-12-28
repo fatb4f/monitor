@@ -9,11 +9,11 @@ profile: stack.#IndependentPyproject & {
 		description:    "Local-first CUE-validated NLP signal and engineering monitoring pipeline"
 		requiresPython: ">=3.12"
 		build:          null
-		dependencies: []
-		extras: {}
-		groups: {}
-		scripts: {}
-		entryPoints: {}
+		dependencies:   []
+		extras:         {}
+		groups:         {}
+		scripts:        {}
+		entryPoints:    {}
 	}
 	resolution: mode: "independent"
 }

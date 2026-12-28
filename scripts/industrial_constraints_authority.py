@@ -69,14 +69,14 @@ def verify_contract_revision(repo, manifest, tree, evidence, *, retained=False):
         (root / "cue.mod/module.cue").write_bytes(git("cat-file", "blob", f"{revision}:cue.mod/module.cue"))
         cue_env = {**os.environ, "CUE_REGISTRY": "none"}
         authority = subprocess.check_output(
-            ["cue", "export", *files, "-e", "{id: contract.id, phase: contract.execution.phase}"],
+            [os.environ.get("CUE_BIN", "cue"), "export", *files, "-e", "{id: contract.id, phase: contract.execution.phase}"],
             cwd=root, env=cue_env,
         )
         if json.loads(authority) != {"id": "world.industrial-constraints", "phase": manifest["phase"]}:
             raise ValueError("native phase or domain differs at declared revision")
         payload = {"manifest": manifest, "evidence": evidence}
         qualified = subprocess.check_output(
-            ["cue", "export", *files, "json:", "-", "-d",
+            [os.environ.get("CUE_BIN", "cue"), "export", *files, "json:", "-", "-d",
              "{manifest: #EventWatchRunManifest, evidence: [...#EventWatchEvidenceRecord]}"],
             cwd=root, env=cue_env, input=json.dumps(payload, allow_nan=False).encode(),
         )

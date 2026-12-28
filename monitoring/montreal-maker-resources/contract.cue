@@ -13,23 +13,27 @@ import "list"
 	authority: "organizer" | "municipality"
 }
 #Provider: {
-	name: #Text
-	kind: "makerspace" | "hackerspace" | "repair-network" | "library-fab-lab" | "workshop-provider"
+	name:    #Text
+	kind:    "makerspace" | "hackerspace" | "repair-network" | "library-fab-lab" | "workshop-provider"
 	sources: [#Source, ...#Source]
-	_uniqueURLs: true & list.UniqueItems([for source in sources {source.url}])
+	_uniqueURLs: true & list.UniqueItems([for source in sources {
+		// TODO(cue-fix): under the old semantics the embedding below closed the
+		// enclosing struct when the comprehension fired; it no longer does.
+		source.url...
+	}])
 }
 
 #Watch: {
 	apiVersion: "factory.montreal-maker-resources/v1"
 	scope: {
-		city:     "Montréal"
-		timezone: "America/Toronto"
+		city:      "Montréal"
+		timezone:  "America/Toronto"
 		languages: ["fr", "en"]
 	}
 	acquisition: {
 		recommendedCadence: "daily"
 		lookAheadDays:      21
-		discovery: ["Montréal makerspaces", "ateliers partagés", "fab labs municipaux", "hackerspaces", "cafés réparation", "outillothèques"]
+		discovery:          ["Montréal makerspaces", "ateliers partagés", "fab labs municipaux", "hackerspaces", "cafés réparation", "outillothèques"]
 	}
 	delivery: {
 		firstBaseline: "manual-review"
@@ -66,11 +70,11 @@ import "list"
 		registrationDeadline: (*null | #UnixSeconds & <=startsAt)
 		registrationURL?:     #URL
 	}
-	admission: "drop-in" | "registration" | "membership" | "unknown"
-	cost:      "free" | "donation" | "paid" | "unknown"
-	priceCAD?: number & >=0
+	admission:      "drop-in" | "registration" | "membership" | "unknown"
+	cost:           "free" | "donation" | "paid" | "unknown"
+	priceCAD?:      number & >=0
 	prerequisites?: [...#Text]
-	equipment?: [...#Text]
+	equipment?:     [...#Text]
 	accessibility?: #Text
 	language?:      "fr" | "en" | "bilingual" | "unknown"
 	// Adapter fingerprints normalized actionable facts only, never timestamps
@@ -79,7 +83,7 @@ import "list"
 }
 
 #Run: {
-	asOf: #UnixSeconds
+	asOf:     #UnixSeconds
 	baseline: null | {[string]: #Finding}
 	coverage: {
 		for key, _ in watch.providers {
@@ -90,17 +94,38 @@ import "list"
 		}
 	}
 	findings: [...#Finding]
-	_uniqueFindings: true & list.UniqueItems([for finding in findings {finding.id}])
+	_uniqueFindings: true & list.UniqueItems([for finding in findings {
+		// TODO(cue-fix): under the old semantics the embedding below closed the
+		// enclosing struct when the comprehension fired; it no longer does.
+		finding.id...
+	}])
 	_validFindings: [for finding in findings {
 		provider:  watch.providers[finding.provider].name
 		checkedAt: finding.evidence.checkedAt & <=asOf
 	}]
-	coverageGaps: [for key, record in coverage if record.status != "complete" {key}]
+	coverageGaps: [for key, record in coverage if record.status != "complete" {
+		// TODO(cue-fix): under the old semantics the embedding below closed the
+		// enclosing struct when the comprehension fired; it no longer does.
+		key...
+	}]
 	_prior: {[string]: #Finding}
-	if baseline != null {_prior: baseline}
+	if baseline != null {
+		// NOTE(cue-fix): the spread operator below may not be needed: it only matters
+		// if the value is a closed struct, or closes a nested struct at a path which
+		// the enclosing struct also declares.
+		_prior: baseline...
+	}
 	if baseline == null {_prior: {}}
-	_baselineIDs: [for key, prev in _prior {prev.id & key}]
-	_baselineEvidence: [for _, prev in _prior {prev.evidence.checkedAt & <=asOf}]
+	_baselineIDs: [for key, prev in _prior {
+		// TODO(cue-fix): under the old semantics the embedding below closed the
+		// enclosing struct when the comprehension fired; it no longer does.
+		(prev.id & key)...
+	}]
+	_baselineEvidence: [for _, prev in _prior {
+		// TODO(cue-fix): under the old semantics the embedding below closed the
+		// enclosing struct when the comprehension fired; it no longer does.
+		(prev.evidence.checkedAt & <=asOf)...
+	}]
 	_until: asOf + watch.acquisition.lookAheadDays*86400
 	// A missing listing is never a cancellation. A reschedule beyond the
 	// horizon may still matter if the original date was in range.
@@ -115,7 +140,7 @@ import "list"
 		if f.kind == "occurrence" {
 			let within = f.startsAt >= asOf && f.startsAt <= _until
 			let wasWithin = list.Contains([for key, old in _prior
-				if key == f.id if old.kind == "occurrence" {old.startsAt >= asOf && old.startsAt <= _until}], true)
+			if key == f.id if old.kind == "occurrence" {old.startsAt >= asOf && old.startsAt <= _until}], true)
 			canCompare: within || wasWithin
 			canBeNew: within && f.status == "scheduled" && list.Contains([
 				f.registrationDeadline == null,
@@ -128,9 +153,9 @@ import "list"
 			{id: c.finding.id, type: "new"}
 		}],
 		[for c in _candidates if c.canCompare if list.Contains(_baselineIDs, c.finding.id)
-			if _prior[c.finding.id].fingerprint != c.finding.fingerprint {
-				{id: c.finding.id, type: "changed"}
-			}],
+		if _prior[c.finding.id].fingerprint != c.finding.fingerprint {
+			{id: c.finding.id, type: "changed"}
+		}],
 	])
 	decision: "baseline" | "notify" | "coverage-gap" | "quiet"
 	if len(changes) > 0 {decision: "notify"}

@@ -10,10 +10,18 @@ import "time"
 
 // A day has no source timezone. Compare the earliest possible civil instant
 // (+14:00) without assigning an invented instant to the published result.
-#EarliestObservationOrder: O={
+#EarliestObservationOrder: {
+	let O = self
 	input:     time.Time | #Day
 	_earliest: #UTCOrder
 	if len(input) == 10 {_earliest: input: "\(O.input)T00:00:00+14:00"}
-	if len(input) != 10 {_earliest: input: O.input}
+	if len(input) != 10 {
+		_earliest: {
+			// NOTE(cue-fix): the spread operator below may not be needed: it only matters
+			// if the value is a closed struct, or closes a nested struct at a path which
+			// the enclosing struct also declares.
+			input: O.input...
+		}
+	}
 	value: _earliest.value
 }

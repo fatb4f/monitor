@@ -4,6 +4,7 @@
 import copy
 from hashlib import sha256
 import json
+import os
 import re
 import subprocess
 import tempfile
@@ -27,7 +28,7 @@ def vet(data):
         path = Path(tmp) / "catalog.json"
         path.write_text(json.dumps(data), encoding="utf-8")
         return subprocess.run(
-            ["cue", "vet", "-c", str(path), str(CONTRACT), "-d", "#MonitoringCatalog"],
+            [os.environ.get("CUE_BIN", "cue"), "vet", "-c", str(path), str(CONTRACT), "-d", "#MonitoringCatalog"],
             cwd=ROOT, capture_output=True, text=True,
         )
 
@@ -53,7 +54,7 @@ def disposition():
 def main():
     # Use current authority, never treat an already-generated file as input truth.
     catalog = json.loads(subprocess.check_output(
-        ["cue", "export", ".", "-e", "monitoringCatalog", "--out", "json"], cwd=ROOT,
+        [os.environ.get("CUE_BIN", "cue"), "export", ".", "-e", "monitoringCatalog", "--out", "json"], cwd=ROOT,
     ))
     good = vet(catalog)
     assert good.returncode == 0, good.stderr

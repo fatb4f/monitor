@@ -5,52 +5,52 @@ import core "github.com/fatb4f/monitor/contracts/workers/upstream-monitor:upstre
 ctrlGraphNodes: [string]: core.#GraphNode
 
 ctrlGraphNodes: {
-	"codex-rust-protocol": {id: "codex-rust-protocol", domain: "codex", kind: "protocol-source", upstreamPaths: ["codex-rs/protocol/", "codex-rs/app-server-protocol/src/protocol/"], localConsumers: ["integrations/openai", "spec/.codex", "agents/tdd/.codex"]}
-	"codex-json-schema": {id: "codex-json-schema", domain: "codex", kind: "schema-projection", upstreamPaths: ["codex-rs/app-server-protocol/schema/json/", "codex-rs/core/config.schema.json"], localConsumers: ["integrations/openai", "spec/.codex/config.toml"]}
-	"codex-python-sdk": {id: "codex-python-sdk", domain: "codex", kind: "python-projection", upstreamPaths: ["sdk/python/src/openai_codex/", "sdk/python/scripts/update_sdk_artifacts.py"], localConsumers: ["integrations/openai", "packages/runtime"]}
-	"codex-live-runtime": {id: "codex-live-runtime", domain: "codex", kind: "runtime", upstreamPaths: ["codex-rs/app-server/", "codex-rs/core/"], localConsumers: ["spec/.codex", "agents/tdd/.codex"]}
-	"codex-rollout-store": {id: "codex-rollout-store", domain: "codex", kind: "rollout", upstreamPaths: ["codex-rs/rollout/", "codex-rs/thread-store/", "codex-rs/rollout-trace/"], localConsumers: ["packages/runtime", "integrations/openai"]}
+	"codex-rust-protocol":          {id: "codex-rust-protocol", domain: "codex", kind: "protocol-source", upstreamPaths: ["codex-rs/protocol/", "codex-rs/app-server-protocol/src/protocol/"], localConsumers: ["integrations/openai", "spec/.codex", "agents/tdd/.codex"]}
+	"codex-json-schema":            {id: "codex-json-schema", domain: "codex", kind: "schema-projection", upstreamPaths: ["codex-rs/app-server-protocol/schema/json/", "codex-rs/core/config.schema.json"], localConsumers: ["integrations/openai", "spec/.codex/config.toml"]}
+	"codex-python-sdk":             {id: "codex-python-sdk", domain: "codex", kind: "python-projection", upstreamPaths: ["sdk/python/src/openai_codex/", "sdk/python/scripts/update_sdk_artifacts.py"], localConsumers: ["integrations/openai", "packages/runtime"]}
+	"codex-live-runtime":           {id: "codex-live-runtime", domain: "codex", kind: "runtime", upstreamPaths: ["codex-rs/app-server/", "codex-rs/core/"], localConsumers: ["spec/.codex", "agents/tdd/.codex"]}
+	"codex-rollout-store":          {id: "codex-rollout-store", domain: "codex", kind: "rollout", upstreamPaths: ["codex-rs/rollout/", "codex-rs/thread-store/", "codex-rs/rollout-trace/"], localConsumers: ["packages/runtime", "integrations/openai"]}
 	"codex-rollout-reconstruction": {id: "codex-rollout-reconstruction", domain: "codex", kind: "replay", upstreamPaths: ["codex-rs/core/src/session/rollout_reconstruction.rs", "codex-rs/thread-store/src/local/rollout_lineage.rs"], localConsumers: ["packages/runtime", "integrations/openai"]}
 
-	"cpython-parser": {id: "cpython-parser", domain: "cpython", kind: "source", upstreamPaths: ["Parser/", "Lib/tokenize.py"], localConsumers: ["packages/ppf", "packages/qualification-workflow"]}
-	"cpython-ast": {id: "cpython-ast", domain: "cpython", kind: "semantic", upstreamPaths: ["Python/ast.c", "Lib/ast.py"], localConsumers: ["packages/ppf", "packages/qualification-workflow"]}
-	"cpython-symtable": {id: "cpython-symtable", domain: "cpython", kind: "semantic", upstreamPaths: ["Python/symtable.c", "Lib/symtable.py"], localConsumers: ["packages/ppf", "packages/qualification-workflow"]}
-	"cpython-compiler": {id: "cpython-compiler", domain: "cpython", kind: "compiler", upstreamPaths: ["Python/compile.c", "Python/codegen.c"], localConsumers: ["packages/ppf", "packages/qualification-workflow"]}
-	"cpython-code-object": {id: "cpython-code-object", domain: "cpython", kind: "runtime-identity", upstreamPaths: ["Objects/codeobject.c", "Include/cpython/code.h"], localConsumers: ["packages/qualification-workflow"]}
-	"cpython-bytecode": {id: "cpython-bytecode", domain: "cpython", kind: "instruction-model", upstreamPaths: ["Lib/dis.py", "Python/bytecodes.c", "Python/generated_cases.c.h"], localConsumers: ["packages/qualification-workflow"]}
-	"cpython-eval": {id: "cpython-eval", domain: "cpython", kind: "runtime", upstreamPaths: ["Python/ceval.c", "Python/executor_cases.c.h"], localConsumers: ["packages/qualification-workflow"]}
-	"cpython-frames": {id: "cpython-frames", domain: "cpython", kind: "runtime-observation", upstreamPaths: ["Objects/frameobject.c", "Include/internal/pycore_frame.h"], localConsumers: ["packages/qualification-workflow"]}
-	"cpython-monitoring": {id: "cpython-monitoring", domain: "cpython", kind: "runtime-observation", upstreamPaths: ["Python/instrumentation.c", "Include/cpython/monitoring.h"], localConsumers: ["packages/qualification-workflow"]}
-	"cpython-importlib": {id: "cpython-importlib", domain: "cpython", kind: "module-identity", upstreamPaths: ["Lib/importlib/", "Python/import.c"], localConsumers: ["packages/ppf", "packages/qualification-workflow"]}
-	"cpython-inspect": {id: "cpython-inspect", domain: "cpython", kind: "introspection", upstreamPaths: ["Lib/inspect.py"], localConsumers: ["packages/ppf", "packages/qualification-workflow"]}
-	"cpython-regrtest": {id: "cpython-regrtest", domain: "cpython", kind: "upstream-test-runner", upstreamPaths: ["Lib/test/regrtest.py", "Lib/test/libregrtest/"], localConsumers: ["packages/qualification-workflow"]}
-	"cpython-probes": {id: "cpython-probes", domain: "ctrl", kind: "local-probe-family", upstreamPaths: [], localConsumers: ["spec/profiles", "packages/qualification-workflow"]}
-	"cpython-control-graph": {id: "cpython-control-graph", domain: "ctrl", kind: "execution-graph", upstreamPaths: [], localConsumers: ["spec/profiles", "packages/qualification-workflow"]}
+	"cpython-parser":           {id: "cpython-parser", domain: "cpython", kind: "source", upstreamPaths: ["Parser/", "Lib/tokenize.py"], localConsumers: ["packages/ppf", "packages/qualification-workflow"]}
+	"cpython-ast":              {id: "cpython-ast", domain: "cpython", kind: "semantic", upstreamPaths: ["Python/ast.c", "Lib/ast.py"], localConsumers: ["packages/ppf", "packages/qualification-workflow"]}
+	"cpython-symtable":         {id: "cpython-symtable", domain: "cpython", kind: "semantic", upstreamPaths: ["Python/symtable.c", "Lib/symtable.py"], localConsumers: ["packages/ppf", "packages/qualification-workflow"]}
+	"cpython-compiler":         {id: "cpython-compiler", domain: "cpython", kind: "compiler", upstreamPaths: ["Python/compile.c", "Python/codegen.c"], localConsumers: ["packages/ppf", "packages/qualification-workflow"]}
+	"cpython-code-object":      {id: "cpython-code-object", domain: "cpython", kind: "runtime-identity", upstreamPaths: ["Objects/codeobject.c", "Include/cpython/code.h"], localConsumers: ["packages/qualification-workflow"]}
+	"cpython-bytecode":         {id: "cpython-bytecode", domain: "cpython", kind: "instruction-model", upstreamPaths: ["Lib/dis.py", "Python/bytecodes.c", "Python/generated_cases.c.h"], localConsumers: ["packages/qualification-workflow"]}
+	"cpython-eval":             {id: "cpython-eval", domain: "cpython", kind: "runtime", upstreamPaths: ["Python/ceval.c", "Python/executor_cases.c.h"], localConsumers: ["packages/qualification-workflow"]}
+	"cpython-frames":           {id: "cpython-frames", domain: "cpython", kind: "runtime-observation", upstreamPaths: ["Objects/frameobject.c", "Include/internal/pycore_frame.h"], localConsumers: ["packages/qualification-workflow"]}
+	"cpython-monitoring":       {id: "cpython-monitoring", domain: "cpython", kind: "runtime-observation", upstreamPaths: ["Python/instrumentation.c", "Include/cpython/monitoring.h"], localConsumers: ["packages/qualification-workflow"]}
+	"cpython-importlib":        {id: "cpython-importlib", domain: "cpython", kind: "module-identity", upstreamPaths: ["Lib/importlib/", "Python/import.c"], localConsumers: ["packages/ppf", "packages/qualification-workflow"]}
+	"cpython-inspect":          {id: "cpython-inspect", domain: "cpython", kind: "introspection", upstreamPaths: ["Lib/inspect.py"], localConsumers: ["packages/ppf", "packages/qualification-workflow"]}
+	"cpython-regrtest":         {id: "cpython-regrtest", domain: "cpython", kind: "upstream-test-runner", upstreamPaths: ["Lib/test/regrtest.py", "Lib/test/libregrtest/"], localConsumers: ["packages/qualification-workflow"]}
+	"cpython-probes":           {id: "cpython-probes", domain: "ctrl", kind: "local-probe-family", upstreamPaths: [], localConsumers: ["spec/profiles", "packages/qualification-workflow"]}
+	"cpython-control-graph":    {id: "cpython-control-graph", domain: "ctrl", kind: "execution-graph", upstreamPaths: [], localConsumers: ["spec/profiles", "packages/qualification-workflow"]}
 	"cpython-marimo-workbench": {id: "cpython-marimo-workbench", domain: "ctrl", kind: "interactive-projection", upstreamPaths: [], localConsumers: ["packages/qualification-workflow"]}
 
-	"astral-db-index": {id: "astral-db-index", domain: "astral-python", kind: "incremental-analysis-db", upstreamPaths: ["crates/ruff_db/", "crates/ruff_index/", "crates/ruff_python_index/"], localConsumers: ["packages/qualification-workflow", "spec/profiles"]}
-	"astral-parser": {id: "astral-parser", domain: "astral-python", kind: "rust-parser", upstreamPaths: ["crates/ruff_python_parser/"], localConsumers: ["packages/ppf", "packages/qualification-workflow"]}
-	"astral-ast": {id: "astral-ast", domain: "astral-python", kind: "rust-ast", upstreamPaths: ["crates/ruff_python_ast/"], localConsumers: ["packages/ppf", "packages/qualification-workflow"]}
-	"astral-ruff-semantic": {id: "astral-ruff-semantic", domain: "astral-python", kind: "static-semantic", upstreamPaths: ["crates/ruff_python_semantic/"], localConsumers: ["packages/ppf", "packages/qualification-workflow"]}
-	"astral-module-resolver": {id: "astral-module-resolver", domain: "astral-python", kind: "module-resolver", upstreamPaths: ["crates/ty_module_resolver/", "crates/ty_site_packages/", "crates/ruff_python_importer/"], localConsumers: ["packages/qualification-workflow", "spec/profiles"]}
-	"astral-ty-core": {id: "astral-ty-core", domain: "astral-python", kind: "type-core", upstreamPaths: ["crates/ty_python_core/", "crates/ty_static/"], localConsumers: ["packages/qualification-workflow", "spec/profiles"]}
-	"astral-ty-semantic": {id: "astral-ty-semantic", domain: "astral-python", kind: "type-semantic", upstreamPaths: ["crates/ty_python_semantic/"], localConsumers: ["packages/qualification-workflow", "spec/profiles"]}
-	"astral-ide": {id: "astral-ide", domain: "astral-python", kind: "ide-projection", upstreamPaths: ["crates/ty_ide/", "crates/ty_server/", "crates/ruff_server/"], localConsumers: ["packages/qualification-workflow"]}
+	"astral-db-index":            {id: "astral-db-index", domain: "astral-python", kind: "incremental-analysis-db", upstreamPaths: ["crates/ruff_db/", "crates/ruff_index/", "crates/ruff_python_index/"], localConsumers: ["packages/qualification-workflow", "spec/profiles"]}
+	"astral-parser":              {id: "astral-parser", domain: "astral-python", kind: "rust-parser", upstreamPaths: ["crates/ruff_python_parser/"], localConsumers: ["packages/ppf", "packages/qualification-workflow"]}
+	"astral-ast":                 {id: "astral-ast", domain: "astral-python", kind: "rust-ast", upstreamPaths: ["crates/ruff_python_ast/"], localConsumers: ["packages/ppf", "packages/qualification-workflow"]}
+	"astral-ruff-semantic":       {id: "astral-ruff-semantic", domain: "astral-python", kind: "static-semantic", upstreamPaths: ["crates/ruff_python_semantic/"], localConsumers: ["packages/ppf", "packages/qualification-workflow"]}
+	"astral-module-resolver":     {id: "astral-module-resolver", domain: "astral-python", kind: "module-resolver", upstreamPaths: ["crates/ty_module_resolver/", "crates/ty_site_packages/", "crates/ruff_python_importer/"], localConsumers: ["packages/qualification-workflow", "spec/profiles"]}
+	"astral-ty-core":             {id: "astral-ty-core", domain: "astral-python", kind: "type-core", upstreamPaths: ["crates/ty_python_core/", "crates/ty_static/"], localConsumers: ["packages/qualification-workflow", "spec/profiles"]}
+	"astral-ty-semantic":         {id: "astral-ty-semantic", domain: "astral-python", kind: "type-semantic", upstreamPaths: ["crates/ty_python_semantic/"], localConsumers: ["packages/qualification-workflow", "spec/profiles"]}
+	"astral-ide":                 {id: "astral-ide", domain: "astral-python", kind: "ide-projection", upstreamPaths: ["crates/ty_ide/", "crates/ty_server/", "crates/ruff_server/"], localConsumers: ["packages/qualification-workflow"]}
 	"astral-cpython-correlation": {id: "astral-cpython-correlation", domain: "ctrl", kind: "static-dynamic-correlation", upstreamPaths: [], localConsumers: ["packages/qualification-workflow", "spec/profiles"]}
 
-	"otel-python-api-sdk": {id: "otel-python-api-sdk", domain: "otel-python-core", kind: "telemetry-api-sdk", upstreamPaths: ["opentelemetry-api/", "opentelemetry-sdk/", "exporter/"], localConsumers: ["packages/qualification-workflow", "packages/runtime", "spec/profiles"]}
-	"otel-contrib-instrumentors": {id: "otel-contrib-instrumentors", domain: "otel-python-contrib", kind: "provider-adapters", upstreamPaths: ["opentelemetry-instrumentation/", "instrumentation/"], localConsumers: ["packages/qualification-workflow", "packages/runtime"]}
-	"otel-genai-semconv-model": {id: "otel-genai-semconv-model", domain: "otel-genai-semconv", kind: "semantic-convention-model", upstreamPaths: ["model/", "docs/", "reference/"], localConsumers: ["integrations/openai", "spec/profiles"]}
+	"otel-python-api-sdk":               {id: "otel-python-api-sdk", domain: "otel-python-core", kind: "telemetry-api-sdk", upstreamPaths: ["opentelemetry-api/", "opentelemetry-sdk/", "exporter/"], localConsumers: ["packages/qualification-workflow", "packages/runtime", "spec/profiles"]}
+	"otel-contrib-instrumentors":        {id: "otel-contrib-instrumentors", domain: "otel-python-contrib", kind: "provider-adapters", upstreamPaths: ["opentelemetry-instrumentation/", "instrumentation/"], localConsumers: ["packages/qualification-workflow", "packages/runtime"]}
+	"otel-genai-semconv-model":          {id: "otel-genai-semconv-model", domain: "otel-genai-semconv", kind: "semantic-convention-model", upstreamPaths: ["model/", "docs/", "reference/"], localConsumers: ["integrations/openai", "spec/profiles"]}
 	"otel-python-genai-instrumentation": {id: "otel-python-genai-instrumentation", domain: "otel-python-genai", kind: "genai-provider-adapters", upstreamPaths: ["instrumentation/", "util/opentelemetry-util-genai/"], localConsumers: ["integrations/openai", "packages/runtime"]}
-	"otel-otlp": {id: "otel-otlp", domain: "otel-python-core", kind: "telemetry-transport", upstreamPaths: ["exporter/"], localConsumers: ["packages/qualification-workflow", "packages/runtime"]}
-	"otel-arrow-otap": {id: "otel-arrow-otap", domain: "otel-arrow", kind: "columnar-telemetry-protocol", upstreamPaths: ["docs/otap-spec.md", "docs/data_model.md"], localConsumers: ["packages/qualification-workflow", "packages/runtime", "spec/profiles"]}
-	"otel-arrow-recordbatch": {id: "otel-arrow-recordbatch", domain: "otel-arrow", kind: "arrow-record-batches", upstreamPaths: ["docs/data_model.md", "rust/otap-dataflow/crates/pdata/"], localConsumers: ["packages/qualification-workflow", "packages/runtime"]}
-	"otel-arrow-dataflow": {id: "otel-arrow-dataflow", domain: "otel-arrow", kind: "embeddable-dataflow", upstreamPaths: ["rust/otap-dataflow/"], localConsumers: ["packages/runtime", "spec/profiles"]}
-	"otel-arrow-storage": {id: "otel-arrow-storage", domain: "otel-arrow", kind: "columnar-persistence", upstreamPaths: ["rust/otap-dataflow/", "docs/data_model.md"], localConsumers: ["packages/runtime", "packages/qualification-workflow"]}
-	"dlt-external-observations": {id: "dlt-external-observations", domain: "dlt", kind: "external-observation-acquisition", upstreamPaths: ["dlt/"], localConsumers: ["packages/qualification-workflow", "spec/profiles"]}
-	"ctrl-observation-context": {id: "ctrl-observation-context", domain: "ctrl", kind: "causal-observation-context", upstreamPaths: [], localConsumers: ["packages/qualification-workflow", "packages/runtime", "integrations/openai"]}
-	"ctrl-correlation-identity": {id: "ctrl-correlation-identity", domain: "ctrl", kind: "semantic-correlation-identity", upstreamPaths: [], localConsumers: ["packages/qualification-workflow", "spec/profiles", "integrations/openai"]}
-	"ctrl-relational-ingress": {id: "ctrl-relational-ingress", domain: "ctrl", kind: "arrow-relational-ingress", upstreamPaths: [], localConsumers: ["packages/qualification-workflow", "spec/profiles"]}
+	"otel-otlp":                         {id: "otel-otlp", domain: "otel-python-core", kind: "telemetry-transport", upstreamPaths: ["exporter/"], localConsumers: ["packages/qualification-workflow", "packages/runtime"]}
+	"otel-arrow-otap":                   {id: "otel-arrow-otap", domain: "otel-arrow", kind: "columnar-telemetry-protocol", upstreamPaths: ["docs/otap-spec.md", "docs/data_model.md"], localConsumers: ["packages/qualification-workflow", "packages/runtime", "spec/profiles"]}
+	"otel-arrow-recordbatch":            {id: "otel-arrow-recordbatch", domain: "otel-arrow", kind: "arrow-record-batches", upstreamPaths: ["docs/data_model.md", "rust/otap-dataflow/crates/pdata/"], localConsumers: ["packages/qualification-workflow", "packages/runtime"]}
+	"otel-arrow-dataflow":               {id: "otel-arrow-dataflow", domain: "otel-arrow", kind: "embeddable-dataflow", upstreamPaths: ["rust/otap-dataflow/"], localConsumers: ["packages/runtime", "spec/profiles"]}
+	"otel-arrow-storage":                {id: "otel-arrow-storage", domain: "otel-arrow", kind: "columnar-persistence", upstreamPaths: ["rust/otap-dataflow/", "docs/data_model.md"], localConsumers: ["packages/runtime", "packages/qualification-workflow"]}
+	"dlt-external-observations":         {id: "dlt-external-observations", domain: "dlt", kind: "external-observation-acquisition", upstreamPaths: ["dlt/"], localConsumers: ["packages/qualification-workflow", "spec/profiles"]}
+	"ctrl-observation-context":          {id: "ctrl-observation-context", domain: "ctrl", kind: "causal-observation-context", upstreamPaths: [], localConsumers: ["packages/qualification-workflow", "packages/runtime", "integrations/openai"]}
+	"ctrl-correlation-identity":         {id: "ctrl-correlation-identity", domain: "ctrl", kind: "semantic-correlation-identity", upstreamPaths: [], localConsumers: ["packages/qualification-workflow", "spec/profiles", "integrations/openai"]}
+	"ctrl-relational-ingress":           {id: "ctrl-relational-ingress", domain: "ctrl", kind: "arrow-relational-ingress", upstreamPaths: [], localConsumers: ["packages/qualification-workflow", "spec/profiles"]}
 }
 
 ctrlGraphEdges: [...core.#GraphEdge] & [_, ...]
@@ -133,20 +133,20 @@ ctrlProbeBindings: [
 ]
 
 ctrlExecutionGraphContract: close({
-	semanticDefinition: "CUE"
-	transportProjection: "Pydantic"
-	initialExecutorCandidate: "pydantic-graph"
-	interactiveProjectionCandidate: "marimo"
-	staticAnalyzerSubstrate: "Astral Rust: Ruff parser/AST/index plus ty resolver/semantic machinery"
-	executionObservationSubstrate: "OpenTelemetry Python API/SDK plus contrib and GenAI instrumentors"
-	columnarTelemetrySubstrate: "OTel-Arrow OTAP / Arrow RecordBatches / Arrow IPC / Parquet"
+	semanticDefinition:                      "CUE"
+	transportProjection:                     "Pydantic"
+	initialExecutorCandidate:                "pydantic-graph"
+	interactiveProjectionCandidate:          "marimo"
+	staticAnalyzerSubstrate:                 "Astral Rust: Ruff parser/AST/index plus ty resolver/semantic machinery"
+	executionObservationSubstrate:           "OpenTelemetry Python API/SDK plus contrib and GenAI instrumentors"
+	columnarTelemetrySubstrate:              "OTel-Arrow OTAP / Arrow RecordBatches / Arrow IPC / Parquet"
 	externalObservationAcquisitionSubstrate: "dlt"
-	correlationCarrierPolicy: "ctrlTelemetryCarrierPolicy"
-	marimoAuthority: false
-	executorAuthority: false
-	astralAnalyzerAuthority: false
-	telemetryAuthority: false
-	cpythonSemanticPrecedenceOnConflict: true
+	correlationCarrierPolicy:                "ctrlTelemetryCarrierPolicy"
+	marimoAuthority:                         false
+	executorAuthority:                       false
+	astralAnalyzerAuthority:                 false
+	telemetryAuthority:                      false
+	cpythonSemanticPrecedenceOnConflict:     true
 	operations: [
 		"ResolveRevision",
 		"ResolveBuild",
@@ -169,16 +169,16 @@ ctrlExecutionGraphContract: close({
 		"Qualify",
 	]
 	regrtestProcessBoundary: "./python -m test"
-	telemetryBoundary: "OTLP traces -> OTAP -> Arrow RecordBatches"
+	telemetryBoundary:       "OTLP traces -> OTAP -> Arrow RecordBatches"
 	otlpOtapP0: close({
-		signal: "traces"
+		signal:              "traces"
 		canonicalComparison: "canonical OTLP trace semantics before conversion == canonical OTLP trace semantics after OTAP round-trip"
-		included: ["resource identity", "instrumentation scope", "trace_id", "span_id", "parent_span_id", "trace_state", "timestamps", "span kind", "span status", "attributes", "events", "event attributes", "links", "link attributes", "ctrl correlation attributes"]
-		excludedPhysical: ["record-batch partitioning", "dictionary encoding", "batch ordering", "column ordering", "physical Arrow representation"]
-		deferredSignals: ["metrics", "logs"]
+		included:            ["resource identity", "instrumentation scope", "trace_id", "span_id", "parent_span_id", "trace_state", "timestamps", "span kind", "span status", "attributes", "events", "event attributes", "links", "link attributes", "ctrl correlation attributes"]
+		excludedPhysical:    ["record-batch partitioning", "dictionary encoding", "batch ordering", "column ordering", "physical Arrow representation"]
+		deferredSignals:     ["metrics", "logs"]
 	})
-	forbidLibregrtestLibraryDependency: true
+	forbidLibregrtestLibraryDependency:    true
 	forbidTelemetryAsQualificationVerdict: true
-	forbidOtelAsStaticSemanticAuthority: true
+	forbidOtelAsStaticSemanticAuthority:   true
 	forbidAcquisitionAdapterFactPromotion: true
 })

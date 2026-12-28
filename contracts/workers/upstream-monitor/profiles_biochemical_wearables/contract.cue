@@ -7,10 +7,10 @@ import (
 	core "github.com/fatb4f/monitor/contracts/workers/upstream-monitor:upstreammonitor"
 )
 
-#ID:    string & =~"^[a-z0-9]+(-[a-z0-9]+)*$"
-#URL:   string & =~"^https://[^[:space:]<>]+$"
-#Text:  core.#NonEmptyString
-#RunID: string & =~"^[0-9]{8}T[0-9]{6}Z$"
+#ID:            string & =~"^[a-z0-9]+(-[a-z0-9]+)*$"
+#URL:           string & =~"^https://[^[:space:]<>]+$"
+#Text:          core.#NonEmptyString
+#RunID:         string & =~"^[0-9]{8}T[0-9]{6}Z$"
 #SourceChannel: {source: #ID, channel: #ID}
 
 profile: {
@@ -19,18 +19,18 @@ profile: {
 	publication:    "projects/biochemical-wearables/upstream-monitor"
 	reportTemplate: "projects/biochemical-wearables/.agents/report-template.md"
 	focus:          "Non-invasive wearable biochemical sensing, especially sweat collection and wearable microfluidics"
-	streams: ["trending", "emerging", "market"]
+	streams:        ["trending", "emerging", "market"]
 }
 
 // A record identifies an original study, SKU listing, manual or interface specification.
 // origin groups a paper, sponsor release and syndicated copies when they repeat one finding.
 #Record: {
-	#SourceChannel
-	url:      #URL
-	record:   #Text // DOI, SKU/market, manual identifier or equivalent
-	origin:   #ID
-	revision: #Text // dated version, archived revision or content fingerprint
-	selector: #Text // table, figure, section, offer or method
+	#SourceChannel...
+	url:         #URL
+	record:      #Text // DOI, SKU/market, manual identifier or equivalent
+	origin:      #ID
+	revision:    #Text // dated version, archived revision or content fingerprint
+	selector:    #Text // table, figure, section, offer or method
 	offerScope?: {models: [#Text, ...#Text], regions: [string & =~"^[A-Z]{2}$", ...string & =~"^[A-Z]{2}$"]}
 	sourceDate?: string & =~"^[0-9]{4}-[0-9]{2}-[0-9]{2}$"
 	if sourceDate != _|_ {_validDate: time.Parse("2006-01-02", sourceDate)}
@@ -43,20 +43,20 @@ profile: {
 #Measurement: {
 	quantity: #Quantity
 	name?:    #Text
-	if quantity == "cytokine" || quantity == "other-biochemical" {name: #Text}
+	if quantity == "cytokine" || quantity == "other-biochemical" {name: #Text...}
 	basis:  "measured" | "estimated" | "inferred" | "undisclosed"
 	target: "local-sweat" | "skin" | "whole-body" | "blood-equivalent"
 	unit:   #Text // use "unreported" when undisclosed
 	ref:    #ID
 	if target == "blood-equivalent" || target == "whole-body" {basis: "estimated" | "inferred"}
 	if quantity == "fatigue" || quantity == "stress" || quantity == "heat-strain" || quantity == "workload" {
-		basis: "inferred"
+		basis:  "inferred"
 		inputs: [#Text, ...#Text]
 	}
 	if quantity == "fatigue" {inputs: [#Text, #Text, ...#Text] & list.UniqueItems()}
 	if quantity == "skin-temperature" {target: "skin"}
-	if target == "blood-equivalent" {validation: #StudyComparison & {matrix: "blood"}}
-	if quantity == "hydration-status" {target: "whole-body", validation: #StudyComparison}
+	if target == "blood-equivalent" {validation: (#StudyComparison & {matrix: "blood"})...}
+	if quantity == "hydration-status" {target: "whole-body", validation: #StudyComparison...}
 }
 
 #StudyComparison: {
@@ -79,20 +79,22 @@ profile: {
 }
 #Capability: "unknown" | #AccessEvidence
 
-#CadenceEvidence: "unknown" | {
-	#AccessEvidence
+#CadenceEvidence: "unknown" | __closeAll({
+	#AccessEvidence...
 	status: _
 	if status == "documented" || status == "tested" {
 		// Neutral channel identifiers also allow a file row or a device-wide clock.
-		channels: struct.MinFields(1) & {[#ID]: {
-			mode: "periodic" | "variable" | "event-driven" | "undisclosed"
-			if mode == "periodic" {
-				minSeconds: number & >0
-				maxSeconds: number & >=minSeconds
+		channels: struct.MinFields(1) & {
+			[#ID]: {
+				mode: "periodic" | "variable" | "event-driven" | "undisclosed"
+				if mode == "periodic" {
+					minSeconds: number & >0
+					maxSeconds: number & >=minSeconds
+				}
 			}
-		}}
+		}
 	}
-}
+})
 
 #Telemetry: {
 	rawSamples:      #Capability
@@ -114,17 +116,17 @@ profile: {
 	if status != "unknown" {ref: #ID}
 
 	shipping?: #Capability // fulfillment to the named market; omission means unverified
-	price?: {amount: number & >=0, currency: string & =~"^[A-Z]{3}$", basis: #Text, ref: #ID}
+	price?:    {amount: number & >=0, currency: string & =~"^[A-Z]{3}$", basis: #Text, ref: #ID}
 }
 
 #Device: {
-	model:         #Text // include hardware revision, distinguish a research build from a retail successor
-	collection:    "exercise-sweat" | "passive-sweat" | "induced-sweat" | "multiple" | "other-noninvasive" | "unknown"
-	microfluidics: "documented" | "explicitly-absent" | "unknown"
+	model:           #Text             // include hardware revision, distinguish a research build from a retail successor
+	collection:      "exercise-sweat" | "passive-sweat" | "induced-sweat" | "multiple" | "other-noninvasive" | "unknown"
+	microfluidics:   "documented" | "explicitly-absent" | "unknown"
 	operatingLimits: [#Text, ...#Text] // onset, fresh sweat, inlet lag, wear duration, gaps or unknowns
-	ref:                               #ID
-	measurements: [#Measurement, ...#Measurement]
-	comparisons?: [#StudyComparison, ...#StudyComparison]
+	ref:             #ID
+	measurements:    [#Measurement, ...#Measurement]
+	comparisons?:    [#StudyComparison, ...#StudyComparison]
 }
 
 #Item: {
@@ -133,22 +135,27 @@ profile: {
 	delta:       #Text
 	disposition: "baseline" | "changed" | "lead"
 	if stream == "market" {
-		device:    #Device
+		device:    #Device...
 		telemetry: #Telemetry
 		// Always assess Canada, including when the only known offer is elsewhere.
-		offers: {CA: #Offer & {region: "CA"}, [code=string]: #Offer & {region: code}}
+		offers: {CA: (#Offer & {region: "CA"})..., [string]~(code,_): (#Offer & {
+			// NOTE(cue-fix): the spread operator below may not be needed: it only matters
+			// if the value is a closed struct, or closes a nested struct at a path which
+			// the enclosing struct also declares.
+			region: code...
+		})...}
 		if disposition != "lead" {
 			_hasMarketEvidence: true & list.Contains([for _, o in offers {o.status != "unknown"}], true)
 		}
 	}
 	if stream == "emerging" {
-		device: #Device
+		device: #Device...
 		stage:  "announced" | "bench" | "on-body-pilot" | "validation-study"
 		if stage == "validation-study" {device: comparisons: [#StudyComparison, ...#StudyComparison]}
 	}
 	if stream == "trending" {
 		disposition: "baseline" | "changed"
-		trend: {indicator: #Text, earlier: #ID, later: #ID, change: #Text}
+		trend:       {indicator: #Text, earlier: #ID, later: #ID, change: #Text}
 	}
 }
 
@@ -163,15 +170,32 @@ profile: {
 	let catalog = sources & additionalSources
 	records: [#ID]: #Record
 	items: [#ID]:   #Item
-	coverageGaps: [...{#SourceChannel, reason: #Text, next: #Text}]
+	coverageGaps: [...__closeAll({#SourceChannel..., reason: #Text, next: #Text})]
 	if len(coverageGaps) == 0 {items: struct.MinFields(1)}
-	let roles = {for id, r in records {"\(id)": catalog[r.source][r.channel].role}}
-	let ids = [for id, _ in records {id}]
+	let roles = {for id, r in records {
+		// NOTE(cue-fix): the spread operator below may not be needed: it only matters
+		// if the value is a closed struct, or closes a nested struct at a path which
+		// the enclosing struct also declares.
+		"\(id)": catalog[r.source][r.channel].role...
+	}}
+	let ids = [for id, _ in records {
+		// TODO(cue-fix): under the old semantics the embedding below closed the
+		// enclosing struct when the comprehension fired; it no longer does.
+		id...
+	}]
 	for _, r in records {
-		_sourceExists: true & list.Contains([for ch, _ in catalog[r.source] {ch}], r.channel)
+		_sourceExists: true & list.Contains([for ch, _ in catalog[r.source] {
+			// TODO(cue-fix): under the old semantics the embedding below closed the
+			// enclosing struct when the comprehension fired; it no longer does.
+			ch...
+		}], r.channel)
 	}
 	for g in coverageGaps {
-		_gapExists: true & list.Contains([for ch, _ in catalog[g.source] {ch}], g.channel)
+		_gapExists: true & list.Contains([for ch, _ in catalog[g.source] {
+			// TODO(cue-fix): under the old semantics the embedding below closed the
+			// enclosing struct when the comprehension fired; it no longer does.
+			ch...
+		}], g.channel)
 	}
 	for _, item in items {
 		if item.stream == "trending" {
@@ -180,7 +204,11 @@ profile: {
 			let b = records[t.later]
 			for ref in [t.earlier, t.later] {
 				_exists: true & list.Contains(ids, ref)
-				_sourceDatePresent: true & list.Contains([for field, _ in records[ref] {field}], "sourceDate")
+				_sourceDatePresent: true & list.Contains([for field, _ in records[ref] {
+					// TODO(cue-fix): under the old semantics the embedding below closed the
+					// enclosing struct when the comprehension fired; it no longer does.
+					field...
+				}], "sourceDate")
 			}
 			_chronological: true & (a.sourceDate < b.sourceDate)
 			_independent:   true & (a.origin != b.origin) & (a.record != b.record)
@@ -194,7 +222,11 @@ profile: {
 			_hasSensingOutput: true & list.Contains([for m in d.measurements {!list.Contains(ancillary, m.quantity)}], true)
 			let supporting = [
 				d.ref,
-				for m in d.measurements {m.ref},
+				for m in d.measurements {
+					// TODO(cue-fix): under the old semantics the embedding below closed the
+					// enclosing struct when the comprehension fired; it no longer does.
+					m.ref...
+				},
 			]
 			for ref in supporting {
 				_exists: true & list.Contains(ids, ref)
@@ -212,12 +244,28 @@ profile: {
 		if item.stream == "market" {
 			for _, o in item.offers {
 				let offerRefs = [
-					if o.status != "unknown" {o.ref},
-					if o.price != _|_ {o.price.ref},
-					for field, value in o if field == "shipping" if value != "unknown" {value.ref},
+					if o.status != "unknown" {
+						// TODO(cue-fix): under the old semantics the embedding below closed the
+						// enclosing struct when the comprehension fired; it no longer does.
+						o.ref...
+					},
+					if o.price != _|_ {
+						// TODO(cue-fix): under the old semantics the embedding below closed the
+						// enclosing struct when the comprehension fired; it no longer does.
+						o.price.ref...
+					},
+					for field, value in o if field == "shipping" if value != "unknown" {
+						// TODO(cue-fix): under the old semantics the embedding below closed the
+						// enclosing struct when the comprehension fired; it no longer does.
+						value.ref...
+					},
 				]
 				for ref in offerRefs {
-					_offerScopePresent: true & list.Contains([for field, _ in records[ref] {field}], "offerScope")
+					_offerScopePresent: true & list.Contains([for field, _ in records[ref] {
+						// TODO(cue-fix): under the old semantics the embedding below closed the
+						// enclosing struct when the comprehension fired; it no longer does.
+						field...
+					}], "offerScope")
 					_regionSupported: true & list.Contains(records[ref].offerScope.regions, o.region)
 					_modelSupported:  true & list.Contains(records[ref].offerScope.models, item.device.model)
 				}

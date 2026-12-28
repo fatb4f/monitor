@@ -3,12 +3,12 @@ package ctrlprofile
 import core "github.com/fatb4f/monitor/contracts/workers/upstream-monitor:upstreammonitor"
 
 #CtrlSurface: close({
-	id: core.#NonEmptyString
-	source: core.#NonEmptyString
-	terms: [...core.#NonEmptyString] & [_, ...]
-	impactFloor: core.#ImpactDecision
+	id:                core.#NonEmptyString
+	source:            core.#NonEmptyString
+	terms:             [...core.#NonEmptyString] & [_, ...]
+	impactFloor:       core.#ImpactDecision
 	localContractHint: core.#NonEmptyString
-	localPaths: [...core.#NonEmptyString]
+	localPaths:        [...core.#NonEmptyString]
 })
 
 ctrlSurfaceCatalogue: [
@@ -81,36 +81,36 @@ ctrlSurfaceCatalogue: [
 ]
 
 ctrlClassificationPolicy: close({
-	requireSurfaceMatch: true
-	requireLocalImpactForReport: true
-	requireSourceQualifiedEvidence: true
-	requireGraphBindingForCpython: true
-	requireCpythonReleaseChannelSeparation: true
-	requireProjectionBindingForCodexSchemasAndSDK: true
-	requireAnalyzerGraphBindingForAstral: true
-	requireAnalyzerAuthoritySeparation: true
-	requireScipUpstreamBinding: true
-	requireTelemetryGraphBindingForOtel: true
-	requireTelemetryAuthoritySeparation: true
-	requireOtelIdentityAuthoritySeparation: true
-	requireOtelControlQualificationSeparation: true
-	requireOtelPolicyQualificationSeparation: true
-	requireSemconvConformanceAuthoritySeparation: true
-	requireWeaverFindingAdmission: true
+	requireSurfaceMatch:                                         true
+	requireLocalImpactForReport:                                 true
+	requireSourceQualifiedEvidence:                              true
+	requireGraphBindingForCpython:                               true
+	requireCpythonReleaseChannelSeparation:                      true
+	requireProjectionBindingForCodexSchemasAndSDK:               true
+	requireAnalyzerGraphBindingForAstral:                        true
+	requireAnalyzerAuthoritySeparation:                          true
+	requireScipUpstreamBinding:                                  true
+	requireTelemetryGraphBindingForOtel:                         true
+	requireTelemetryAuthoritySeparation:                         true
+	requireOtelIdentityAuthoritySeparation:                      true
+	requireOtelControlQualificationSeparation:                   true
+	requireOtelPolicyQualificationSeparation:                    true
+	requireSemconvConformanceAuthoritySeparation:                true
+	requireWeaverFindingAdmission:                               true
 	requireExternalObservationAndExecutionObservationSeparation: true
-	requireAdmissionBeforeExternalRecordFactStatus: true
-	requireProjectTopologyBindingForCrossProjectClaims: true
-	requireProjectionAuthoritySeparation: true
-	requireSemanticKernelBindingForKernelClaims: true
-	requireUpstreamBindingForRelationalInterfaceSources: true
-	requireWeaverAuthoritySeparation: true
-	requireMaterializedLocalConsumerForBlockingImpact: true
-	upstreamRole: "evidence_only"
-	allowedDecisions: ["none", "note", "contract-update", "blocking-gate"]
+	requireAdmissionBeforeExternalRecordFactStatus:              true
+	requireProjectTopologyBindingForCrossProjectClaims:          true
+	requireProjectionAuthoritySeparation:                        true
+	requireSemanticKernelBindingForKernelClaims:                 true
+	requireUpstreamBindingForRelationalInterfaceSources:         true
+	requireWeaverAuthoritySeparation:                            true
+	requireMaterializedLocalConsumerForBlockingImpact:           true
+	upstreamRole:                                                "evidence_only"
+	allowedDecisions:                                            ["none", "note", "contract-update", "blocking-gate"]
 	severityMap: {
-		none: "none"
-		note: "note"
+		none:              "none"
+		note:              "note"
 		"contract-update": "high"
-		"blocking-gate": "critical"
+		"blocking-gate":   "critical"
 	}
 })

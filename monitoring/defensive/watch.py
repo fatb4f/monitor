@@ -4,6 +4,7 @@ from collections import Counter
 from datetime import datetime, timedelta, timezone
 from functools import cache
 import json
+import os
 from pathlib import Path
 import subprocess
 import sys
@@ -93,7 +94,7 @@ def previous_week(run_id):
 def project(path):
     # Validate exactly the bytes read, including all non-security scopes.
     data = path.read_bytes()
-    subprocess.run(["cue", "vet", "-c", ".", "json:", "-", "-d", "#LandscapeRun"],
+    subprocess.run([os.environ.get("CUE_BIN", "cue"), "vet", "-c", ".", "json:", "-", "-d", "#LandscapeRun"],
                    input=data, check=True)
     run = json.loads(data)
     if run["schedule"] != acquire_schedule():

@@ -9,7 +9,8 @@ package state
 
 #WorkspaceGitRevision: string & =~"^([a-f0-9]{40}|[a-f0-9]{64})$"
 
-#WorkspaceTracking: H={
+#WorkspaceTracking: {
+	let H = self
 	apiVersion:          "factory.workspace-tracking/v1"
 	repository!:         "fatb4f/factory"
 	governanceRevision!: #WorkspaceGitRevision
@@ -31,7 +32,8 @@ package state
 	}
 }
 
-#PrivateWorkspaceTracking: P={
+#PrivateWorkspaceTracking: {
+	let P = self
 	handoff!: #WorkspaceTracking
 	binding!: {
 		issueKey!:          P.handoff.issue.key

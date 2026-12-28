@@ -5,29 +5,29 @@ ctrlPublicationPlan: close({
 	bundle: close({
 		directoryPattern: "projects/ctrl/upstream-monitor/runs/<run_id>/"
 		artifacts: close({
-			report: {filename: "report.md", mediaType: "text/markdown"}
-			summary: {filename: "summary.md", mediaType: "text/markdown"}
+			report:   {filename: "report.md", mediaType: "text/markdown"}
+			summary:  {filename: "summary.md", mediaType: "text/markdown"}
 			evidence: {filename: "evidence.json", mediaType: "application/json"}
 		})
 		manifest: close({
-			filename: "manifest.json"
-			mediaType: "application/json"
-			apiVersion: "factory.upstream-monitor.run-bundle/v3"
-			kind: "UpstreamMonitorRunBundle"
-			profile_id: "ctrl"
-			requireAuthorityRevision: true
-			requireSubjectRevision: true
+			filename:                  "manifest.json"
+			mediaType:                 "application/json"
+			apiVersion:                "factory.upstream-monitor.run-bundle/v3"
+			kind:                      "UpstreamMonitorRunBundle"
+			profile_id:                "ctrl"
+			requireAuthorityRevision:  true
+			requireSubjectRevision:    true
 			requireQualificationState: true
 		})
 		exportUnit: "directory"
 	})
 	latestPointer: close({
-		path: "projects/ctrl/upstream-monitor/latest.json"
-		mediaType: "application/json"
-		apiVersion: "factory.upstream-monitor.latest-run/v2"
-		kind: "LatestUpstreamMonitorRun"
-		recordAuthorityRevision: true
-		recordPublicationRevision: true
+		path:                       "projects/ctrl/upstream-monitor/latest.json"
+		mediaType:                  "application/json"
+		apiVersion:                 "factory.upstream-monitor.latest-run/v2"
+		kind:                       "LatestUpstreamMonitorRun"
+		recordAuthorityRevision:    true
+		recordPublicationRevision:  true
 		publicationRevisionMeaning: "commit that seals manifest.json; never the self-referential latest-pointer commit"
 	})
 	writeOrder: [
@@ -37,29 +37,29 @@ ctrlPublicationPlan: close({
 		"bundle_manifest",
 		"latest_pointer",
 	]
-	requireAuthorityRead: true
-	requireCurrentCtrlContext: true
-	requireRequiredSourcesResolvedOrExplicitlyUnresolved: true
-	requireRunBundle: true
-	requireBundleManifestLast: true
-	requireLatestPointerAfterManifest: true
+	requireAuthorityRead:                                        true
+	requireCurrentCtrlContext:                                   true
+	requireRequiredSourcesResolvedOrExplicitlyUnresolved:        true
+	requireRunBundle:                                            true
+	requireBundleManifestLast:                                   true
+	requireLatestPointerAfterManifest:                           true
 	requireAuthorityRevisionFromPrePublicationAuthoritySnapshot: true
-	requirePublicationRevisionFromManifestSealCommit: true
-	forbidSelfReferentialLatestPointerRevision: true
-	forbidRunArtifactsOutsideBundle: true
-	forbidMutableLatestArtifactCopies: true
-	forbidCrossRepositoryWrites: true
-	forbidUndeclaredIssueUpdates: true
+	requirePublicationRevisionFromManifestSealCommit:            true
+	forbidSelfReferentialLatestPointerRevision:                  true
+	forbidRunArtifactsOutsideBundle:                             true
+	forbidMutableLatestArtifactCopies:                           true
+	forbidCrossRepositoryWrites:                                 true
+	forbidUndeclaredIssueUpdates:                                true
 })
 
 ctrlPublicationAdmission: close({
-	factoryRunBundleEnabled: true
-	evidenceEnabled: true
-	summariesEnabled: true
-	manifestsEnabled: true
-	latestPointersEnabled: true
-	issueUpdatesEnabled: false
+	factoryRunBundleEnabled:    true
+	evidenceEnabled:            true
+	summariesEnabled:           true
+	manifestsEnabled:           true
+	latestPointersEnabled:      true
+	issueUpdatesEnabled:        false
 	requireOperationalContract: true
-	requireFixedTemplate: true
-	requireCompleteBundle: true
+	requireFixedTemplate:       true
+	requireCompleteBundle:      true
 })

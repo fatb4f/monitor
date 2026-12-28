@@ -39,36 +39,36 @@ manufacturerEntity: domain.#Entity & {
 projectEntity: domain.#Entity & {
 	kind: "entity"
 	identity: {
-		entityID:      "project.capacity-expansion"
-		entityKind:    "project"
-		canonicalName: "Fixture Capacity Expansion"
-		sourceAliases: [{identity: {source: "fixture-recipient", channel: "project-update", externalID: "project-1"}, label: "Expansion Alpha"}]
+		entityID:            "project.capacity-expansion"
+		entityKind:          "project"
+		canonicalName:       "Fixture Capacity Expansion"
+		sourceAliases:       [{identity: {source: "fixture-recipient", channel: "project-update", externalID: "project-1"}, label: "Expansion Alpha"}]
 		equivalenceEvidence: []
-		state: "admitted"
+		state:               "admitted"
 	}
 }
 
 governmentEntity: domain.#Entity & {
 	kind: "entity"
 	identity: {
-		entityID:      "actor.government"
-		entityKind:    "organization"
-		canonicalName: "Fixture Government"
-		sourceAliases: [{identity: {source: "fixture-funder", channel: "award-record", externalID: "government-1"}, label: "Fixture Government"}]
+		entityID:            "actor.government"
+		entityKind:          "organization"
+		canonicalName:       "Fixture Government"
+		sourceAliases:       [{identity: {source: "fixture-funder", channel: "award-record", externalID: "government-1"}, label: "Fixture Government"}]
 		equivalenceEvidence: []
-		state: "admitted"
+		state:               "admitted"
 	}
 }
 
 technologyEntity: domain.#Entity & {
 	kind: "entity"
 	identity: {
-		entityID:      "technology.fixture-process"
-		entityKind:    "technology"
-		canonicalName: "Fixture Process Technology"
-		sourceAliases: [{identity: {source: "fixture-recipient", channel: "technology-update", externalID: "technology-1"}, label: "Process X"}]
+		entityID:            "technology.fixture-process"
+		entityKind:          "technology"
+		canonicalName:       "Fixture Process Technology"
+		sourceAliases:       [{identity: {source: "fixture-recipient", channel: "technology-update", externalID: "technology-1"}, label: "Process X"}]
 		equivalenceEvidence: []
-		state: "admitted"
+		state:               "admitted"
 	}
 }
 
@@ -153,10 +153,10 @@ innovationExposure: domain.#InnovationExposure & {
 }
 
 accountabilityGap: domain.#FundingAccountabilityCoverage & {
-	kind:       "funding-accountability-coverage"
-	id:         "fixture.accountability.gap"
-	award:      {kind: "funding-award", id: "fixture.award.1"}
-	recipient:  {id: "actor.manufacturer"}
+	kind:              "funding-accountability-coverage"
+	id:                "fixture.accountability.gap"
+	award:             {kind: "funding-award", id: "fixture.award.1"}
+	recipient:         {id: "actor.manufacturer"}
 	disbursement:      "evidence-present"
 	expenditure:       "coverage-gap"
 	milestoneProgress: "not-yet-due"
@@ -215,23 +215,23 @@ graphAnalyticalRequest: state.#AnalyticalRequest & {
 	kind:       "AnalyticalRequest"
 	id:         "industrial-graph-snapshot-projection"
 	source:     graphAnalyticalSource
-	grain: {keys: ["kind", "id"], unit: "industrial-graph-record"}
+	grain:      {keys: ["kind", "id"], unit: "industrial-graph-record"}
 	operations: [{kind: "project", fields: ["kind", "id", "provenance", "evidence"]}]
 }
 
 graphRelationalPlan: state.#RelationalPlan & {
-	apiVersion: "factory.analytics-ir/v1"
-	kind:       "RelationalPlan"
-	id:         "plan:industrial-graph-snapshot"
-	request:    graphAnalyticalRequest
-	steps:      graphAnalyticalRequest.operations
+	apiVersion:  "factory.analytics-ir/v1"
+	kind:        "RelationalPlan"
+	id:          "plan:industrial-graph-snapshot"
+	request:     graphAnalyticalRequest
+	steps:       graphAnalyticalRequest.operations
 	outputGrain: graphAnalyticalRequest.grain
-	provenance: {authority: "contracts/world/industrial-signals", basis: [graphAnalyticalSource.snapshotDigest]}
+	provenance:  {authority: "contracts/world/industrial-signals", basis: [graphAnalyticalSource.snapshotDigest]}
 }
 
 graphStorageSnapshot: state.#StorageSnapshot & {
-	apiVersion:     "factory.storage/v1"
-	kind:           "StorageSnapshot"
+	apiVersion: "factory.storage/v1"
+	kind:       "StorageSnapshot"
 	dataset: {
 		id:               "industrial-graph-records"
 		analyticalSource: graphAnalyticalSource
@@ -256,7 +256,7 @@ graphRealizationFixture: domain.#IndustrialGraphSnapshotRealization & {
 	execution:      domain.contract.graphTarget
 	analyticalPlan: graphRelationalPlan
 	storage:        graphStorageSnapshot
-	projection: {canonicalization: "json-sort-keys-compact", version: "1"}
+	projection:     {canonicalization: "json-sort-keys-compact", version: "1"}
 	snapshot: {
 		snapshotID:      graphSnapshotInput.snapshotID
 		generatedAt:     graphSnapshotInput.generatedAt

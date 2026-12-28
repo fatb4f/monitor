@@ -1,34 +1,34 @@
 package engineeringsignals
 
-#DomainID: "world.engineering-signals"
+#DomainID:       "world.engineering-signals"
 #ExecutionPhase: "event-watch" | "engineering-graph"
 
 #EngineeringSurface:
 	"power-systems" |
-	"power-electronics" |
-	"semiconductors" |
-	"advanced-packaging" |
-	"thermal-management" |
-	"energy-storage" |
-	"grid-control" |
-	"materials" |
-	"manufacturing-process" |
-	"cleanrooms" |
-	"compute-infrastructure" |
-	"sensing-controls"
+		"power-electronics" |
+		"semiconductors" |
+		"advanced-packaging" |
+		"thermal-management" |
+		"energy-storage" |
+		"grid-control" |
+		"materials" |
+		"manufacturing-process" |
+		"cleanrooms" |
+		"compute-infrastructure" |
+		"sensing-controls"
 
 #SignalKind:
 	"paper" |
-	"patent" |
-	"prototype" |
-	"test-result" |
-	"product-release" |
-	"process-innovation" |
-	"standard" |
-	"failure-analysis"
+		"patent" |
+		"prototype" |
+		"test-result" |
+		"product-release" |
+		"process-innovation" |
+		"standard" |
+		"failure-analysis"
 
-#Maturity: "research" | "prototype" | "pilot" | "commercial"
-#Disposition: "track" | "investigate" | "poc-candidate" | "low-relevance"
+#Maturity:     "research" | "prototype" | "pilot" | "commercial"
+#Disposition:  "track" | "investigate" | "poc-candidate" | "low-relevance"
 #WatchOutcome: "events_observed" | "no_material_events" | "source_gap"
 
 #Provenance: close({
@@ -66,20 +66,20 @@ package engineeringsignals
 		events:       [#EngineeringEvent, ...#EngineeringEvent]
 		coverageGaps: [...#CoverageGap]
 	}) |
-	close({
-		runID:        string
-		generatedAt:  string
-		outcome:      "no_material_events"
-		events:       []
-		coverageGaps: [...#CoverageGap]
-	}) |
-	close({
-		runID:        string
-		generatedAt:  string
-		outcome:      "source_gap"
-		events:       [...#EngineeringEvent]
-		coverageGaps: [#CoverageGap, ...#CoverageGap]
-	})
+		close({
+			runID:        string
+			generatedAt:  string
+			outcome:      "no_material_events"
+			events:       []
+			coverageGaps: [...#CoverageGap]
+		}) |
+		close({
+			runID:        string
+			generatedAt:  string
+			outcome:      "source_gap"
+			events:       [...#EngineeringEvent]
+			coverageGaps: [#CoverageGap, ...#CoverageGap]
+		})
 
 #EventWatchExecution: close({
 	phase:                     "event-watch"
@@ -109,8 +109,8 @@ package engineeringsignals
 })
 
 contract: #Contract & {
-	id: "world.engineering-signals"
-	execution: #EventWatchExecution
+	id:          "world.engineering-signals"
+	execution:   #EventWatchExecution
 	graphTarget: #EngineeringGraphExecution
 	surfaces: [
 		"power-systems",

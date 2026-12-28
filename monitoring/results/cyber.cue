@@ -9,7 +9,8 @@ import (
 
 // The daily watch seals checkedAt for the whole run. The citation's sourceDate
 // and the fact's optional event date/time keep their native meaning and precision.
-#CyberDaily: W={
+#CyberDaily: {
+	let W = self
 	target:            "global-cyber-incidents" | "canadian-surveillance"
 	artifact:          #RunFields.artifact
 	evidenceURI:       #URL
@@ -33,7 +34,11 @@ import (
 	if d.previous_run != null {_ordered: true & (d.previous_run < d.run_id)}
 	if len(d.coverageGaps) > 0 {manifest: terminal_state: "coverage_gap"}
 	if len(d.coverageGaps) == 0 {manifest: terminal_state: "terminal_success"}
-	let selected = [for key, item in d.items if item.stream == _stream {key}]
+	let selected = [for key, item in d.items if item.stream == _stream {
+		// TODO(cue-fix): under the old semantics the embedding below closed the
+		// enclosing struct when the comprehension fired; it no longer does.
+		key...
+	}]
 	run: #RegisteredRun & {
 		schemaVersion:   "factory.monitoring-run/v2"
 		taskID:          W._task.id
@@ -50,20 +55,55 @@ import (
 		results: [for key in selected for i, observed in d.items[key].facts {
 			let native = d.items[key]
 			let citation = observed.citations[0]
-			let qualified = [for ref in observed.citations {sourceCatalog[ref.source][ref.channel]}]
-			_registered: [for ref in observed.citations {true & list.Contains([for source, group in sourceCatalog for channel, _ in group {"\(source)/\(channel)"}], "\(ref.source)/\(ref.channel)")}]
-			let check = (#UTCOrder & {input: d.checkedAt}).value
+			let qualified = [for ref in observed.citations {
+				// TODO(cue-fix): under the old semantics the embedding below closed the
+				// enclosing struct when the comprehension fired; it no longer does.
+				sourceCatalog[ref.source][ref.channel]...
+			}]
+			_registered: [for ref in observed.citations {
+				// TODO(cue-fix): under the old semantics the embedding below closed the
+				// enclosing struct when the comprehension fired; it no longer does.
+				(true & list.Contains([for source, group in sourceCatalog for channel, _ in group {"\(source)/\(channel)"}], "\(ref.source)/\(ref.channel)"))...
+			}]
+			let check = (#UTCOrder & {
+				// NOTE(cue-fix): the spread operator below may not be needed: it only matters
+				// if the value is a closed struct, or closes a nested struct at a path which
+				// the enclosing struct also declares.
+				input: d.checkedAt...
+			}).value
 			_dates: [for ref in observed.citations if ref.sourceDate != _|_ {
-				true & ((#EarliestObservationOrder & {input: ref.sourceDate}).value <= check)
+				// TODO(cue-fix): under the old semantics the embedding below closed the
+				// enclosing struct when the comprehension fired; it no longer does.
+				(true & ((#EarliestObservationOrder & {
+					// NOTE(cue-fix): the spread operator below may not be needed: it only matters
+					// if the value is a closed struct, or closes a nested struct at a path which
+					// the enclosing struct also declares.
+					input: ref.sourceDate...
+				}).value <= check))...
 			}]
 			if observed.eventAt != _|_ {
-				_occurred: true & ((#UTCOrder & {input: observed.eventAt}).value <= check)
+				_occurred: true & ((#UTCOrder & {
+					// NOTE(cue-fix): the spread operator below may not be needed: it only matters
+					// if the value is a closed struct, or closes a nested struct at a path which
+					// the enclosing struct also declares.
+					input: observed.eventAt...
+				}).value <= check)
 			}
 			if observed.eventDate != _|_ {
-				let earliest = (#EarliestObservationOrder & {input: observed.eventDate}).value
+				let earliest = (#EarliestObservationOrder & {
+					// NOTE(cue-fix): the spread operator below may not be needed: it only matters
+					// if the value is a closed struct, or closes a nested struct at a path which
+					// the enclosing struct also declares.
+					input: observed.eventDate...
+				}).value
 				_day: true & (earliest <= check)
 				if observed.eventAt != _|_ {
-					let instant = (#UTCOrder & {input: observed.eventAt}).value
+					let instant = (#UTCOrder & {
+						// NOTE(cue-fix): the spread operator below may not be needed: it only matters
+						// if the value is a closed struct, or closes a nested struct at a path which
+						// the enclosing struct also declares.
+						input: observed.eventAt...
+					}).value
 					let latest = (#UTCOrder & {input: "\(observed.eventDate)T23:59:59.999999999-12:00"}).value
 					_agrees: true & (instant >= earliest && instant <= latest)
 				}
@@ -92,7 +132,14 @@ import (
 				revision:  citation.revision
 				uri:       citation.url
 			}
-			evidence: [{uri: W.evidenceURI, locator: "/items/\(key)/facts/\(i)", role: "basis"},
+			evidence: [{
+				// NOTE(cue-fix): the spread operator below may not be needed: it only matters
+				// if the value is a closed struct, or closes a nested struct at a path which
+				// the enclosing struct also declares.
+				uri:     W.evidenceURI...
+				locator: "/items/\(key)/facts/\(i)"
+				role:    "basis"
+			},
 				for ref in observed.citations {uri: ref.url, locator: ref.selector, role: "basis"},
 			]
 		}]
@@ -106,7 +153,8 @@ import (
 // The native weekly checker resolves catalog receipts and fact references first.
 // This downstream view preserves its assessed use and separately cited contradictions.
 // Weekly inputs carry a Monday date, with no immutable publication run ID or instant.
-#CyberWeeklyReview: W={
+#CyberWeeklyReview: {
+	let W = self
 	review: daily.#WeeklyReview
 	findings: [...{
 		assessment:        daily.#Assessment
@@ -116,7 +164,11 @@ import (
 		catalogReferences: [string]: [...[string, string]]
 	}]
 	_count: true & (len(findings) == len(review.assessments))
-	_pairs: [for i, f in findings {f.assessment & review.assessments[i]}]
+	_pairs: [for i, f in findings {
+		// TODO(cue-fix): under the old semantics the embedding below closed the
+		// enclosing struct when the comprehension fired; it no longer does.
+		(f.assessment & review.assessments[i])...
+	}]
 	qualification: {
 		taskID:     daily.weeklyTask
 		reviewDate: W.review.monday

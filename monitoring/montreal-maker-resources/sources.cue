@@ -23,23 +23,23 @@ watch: #Watch & {
 			]
 		}
 		"repair-cafe-montreal": {
-			name: "Repair Café Montréal"
-			kind: "repair-network"
+			name:    "Repair Café Montréal"
+			kind:    "repair-network"
 			sources: [{url: "https://www.repaircafemtl.com/agenda", kind: "calendar", authority: "organizer"}]
 		}
 		"benny-fab": {
-			name: "Benny Fab"
-			kind: "library-fab-lab"
+			name:    "Benny Fab"
+			kind:    "library-fab-lab"
 			sources: [{url: "https://montreal.ca/lieux/benny-fab", kind: "calendar", authority: "municipality"}]
 		}
 		"fabricatheque-du-sud-ouest": {
-			name: "Fabricathèque du Sud-Ouest"
-			kind: "library-fab-lab"
+			name:    "Fabricathèque du Sud-Ouest"
+			kind:    "library-fab-lab"
 			sources: [{url: "https://montreal.ca/lieux/fabricatheque-du-sud-ouest", kind: "calendar", authority: "municipality"}]
 		}
 		"les-affutes": {
-			name: "Les Affûtés"
-			kind: "workshop-provider"
+			name:    "Les Affûtés"
+			kind:    "workshop-provider"
 			sources: [{url: "https://www.les-affutes.ca/", kind: "announcements", authority: "organizer"}]
 		}
 	}

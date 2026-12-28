@@ -17,7 +17,8 @@ import (
 
 // An event-watch manifest is the domain's admitted record. An applicable
 // channel and its acquisition outcome still have to support each observation.
-#IndustrialSignals: W={
+#IndustrialSignals: {
+	let W = self
 	target:   "industrial-signals"
 	artifact: #RunFields.artifact
 	manifest: signals.#RunManifest
@@ -29,20 +30,38 @@ import (
 	let m = W.manifest
 	_recordPublishers: {for event in m.events {
 		let p = event.provenance
-		(p.source): (p.channel): (p.recordID): (p.revision): p.publisher & #Text
+		(p.source): (p.channel): (p.recordID): (p.revision): (p.publisher & #Text)...
 	}}
 	_attempts: [for a in m.acquisition {
 		let source = signals.industrialSources[a.source]
-		channel: true & list.Contains([for key, _ in source.channels {key}], a.channel)
+		channel: true & list.Contains([for key, _ in source.channels {
+			// TODO(cue-fix): under the old semantics the embedding below closed the
+			// enclosing struct when the comprehension fired; it no longer does.
+			key...
+		}], a.channel)
 		mode: true & list.Contains(source.acquisition.modes, a.mode)
-		beforeGeneration: true & ((#UTCOrder & {input: a.acquiredAt}).value <= (#UTCOrder & {input: m.generatedAt}).value)
+		beforeGeneration: true & ((#UTCOrder & {
+			// NOTE(cue-fix): the spread operator below may not be needed: it only matters
+			// if the value is a closed struct, or closes a nested struct at a path which
+			// the enclosing struct also declares.
+			input: a.acquiredAt...
+		}).value <= (#UTCOrder & {
+			// NOTE(cue-fix): the spread operator below may not be needed: it only matters
+			// if the value is a closed struct, or closes a nested struct at a path which
+			// the enclosing struct also declares.
+			input: m.generatedAt...
+		}).value)
 		if a.outcome != "record-acquired" {
 			let gaps = [for g in m.coverageGaps
-				if g.source != _|_ && g.channel != _|_ && g.gapKind != _|_
-				if g.source == a.source && g.channel == a.channel
-				if (g.gapKind & #OutcomeGap[a.outcome]) != _|_
-				if (a.gapKind & g.gapKind) != _|_ || a.gapKind == _|_
-				if a.followThroughStage == _|_ || (a.followThroughStage & g.followThroughStage) != _|_ {g}]
+			if g.source != _|_ && g.channel != _|_ && g.gapKind != _|_
+			if g.source == a.source && g.channel == a.channel
+			if (g.gapKind & #OutcomeGap[a.outcome]) != _|_
+			if (a.gapKind & g.gapKind) != _|_ || a.gapKind == _|_
+			if a.followThroughStage == _|_ || (a.followThroughStage & g.followThroughStage) != _|_ {
+				// TODO(cue-fix): under the old semantics the embedding below closed the
+				// enclosing struct when the comprehension fired; it no longer does.
+				g...
+			}]
 			gapRecorded: true & (len(gaps) > 0)
 		}
 	}]
@@ -50,16 +69,28 @@ import (
 		id:          g.id & #Text
 		description: g.description & #Text
 		if g.source != _|_ && g.channel != _|_ {
-			channel: true & list.Contains([for key, _ in signals.industrialSources[g.source].channels {key}], g.channel)
+			channel: true & list.Contains([for key, _ in signals.industrialSources[g.source].channels {
+				// TODO(cue-fix): under the old semantics the embedding below closed the
+				// enclosing struct when the comprehension fired; it no longer does.
+				key...
+			}], g.channel)
 		}
 	}]
-	_gapsUnique: true & list.UniqueItems([for g in m.coverageGaps {g.id}])
+	_gapsUnique: true & list.UniqueItems([for g in m.coverageGaps {
+		// TODO(cue-fix): under the old semantics the embedding below closed the
+		// enclosing struct when the comprehension fired; it no longer does.
+		g.id...
+	}])
 	// A failure to acquire all selected channels cannot establish an empty successful watch.
-	let successful = [for a in m.acquisition if a.outcome == "record-acquired" {a}]
-	_attempted: true & (len(m.acquisition) > 0)
-	if len(successful) == 0 {manifest: outcome: "source_gap"}
-	if m.outcome == "no_material_events" {manifest: coverageGaps: []}
-	if len(successful) < len(m.acquisition) {manifest: coverageGaps: [_, ...]}
+	let successful = [for a in m.acquisition if a.outcome == "record-acquired" {
+		// TODO(cue-fix): under the old semantics the embedding below closed the
+		// enclosing struct when the comprehension fired; it no longer does.
+		a...
+	}]
+	_attempted:         true & (len(m.acquisition) > 0)
+	_emptyWatchOutcome: true & (len(successful) > 0 || m.outcome == "source_gap")
+	_noEventsNoGaps:    true & (m.outcome != "no_material_events" || len(m.coverageGaps) == 0)
+	_partialHasGaps:    true & (len(successful) >= len(m.acquisition) || len(m.coverageGaps) > 0)
 
 	run: #RegisteredRun & {
 		schemaVersion:   "factory.monitoring-run/v1"
@@ -73,7 +104,12 @@ import (
 		industrial: {
 			providers: {for a in m.acquisition {
 				let src = signals.industrialSources[a.source]
-				if src.acquisition.provider != _|_ {(a.source): src.acquisition.provider}
+				if src.acquisition.provider != _|_ {
+					// NOTE(cue-fix): the spread operator below may not be needed: it only matters
+					// if the value is a closed struct, or closes a nested struct at a path which
+					// the enclosing struct also declares.
+					(a.source): src.acquisition.provider...
+				}
 			}}
 			acquisition:  m.acquisition
 			coverageGaps: m.coverageGaps
@@ -88,13 +124,27 @@ import (
 			_use: ch.admissionUse & "source-qualified-candidate"
 			if ch.expectedDetails != _|_ {_detailAllowed: true & list.Contains(ch.expectedDetails, event.detail.kind)}
 
-			_inTime: true & ((#EarliestObservationOrder & {input: p.observedAt}).value <= (#UTCOrder & {input: p.acquiredAt}).value)
+			_inTime: true & ((#EarliestObservationOrder & {
+				// NOTE(cue-fix): the spread operator below may not be needed: it only matters
+				// if the value is a closed struct, or closes a nested struct at a path which
+				// the enclosing struct also declares.
+				input: p.observedAt...
+			}).value <= (#UTCOrder & {
+				// NOTE(cue-fix): the spread operator below may not be needed: it only matters
+				// if the value is a closed struct, or closes a nested struct at a path which
+				// the enclosing struct also declares.
+				input: p.acquiredAt...
+			}).value)
 			let matching = [
 				for a in successful
 				if a.source == p.source && a.channel == p.channel
 				if a.recordID != _|_ && a.revision != _|_ && a.observedSurface != _|_
 				if a.recordID == p.recordID && a.revision == p.revision
-				if a.observedSurface == p.observedSurface && a.acquiredAt == p.acquiredAt {a},
+				if a.observedSurface == p.observedSurface && a.acquiredAt == p.acquiredAt {
+					// TODO(cue-fix): under the old semantics the embedding below closed the
+					// enclosing struct when the comprehension fired; it no longer does.
+					a...
+				},
 			]
 			_attemptCount:    1 & len(matching)
 			schemaVersion:    "factory.monitoring-result/v1"
@@ -114,7 +164,14 @@ import (
 				revision:   p.revision
 				acquiredAt: p.acquiredAt
 			}
-			evidence: [{uri: W.artifact.uri, locator: "/events/\(i)", role: "basis"}]
+			evidence: [{
+				// NOTE(cue-fix): the spread operator below may not be needed: it only matters
+				// if the value is a closed struct, or closes a nested struct at a path which
+				// the enclosing struct also declares.
+				uri:     W.artifact.uri...
+				locator: "/events/\(i)"
+				role:    "basis"
+			}]
 		}]
 	}
 }

@@ -1,7 +1,7 @@
 package financialopportunities
 
 #OpportunityState: "candidate" | "qualified" | "watch" | "actionable" | "rejected" | "invalidated" | "coverage-gap"
-#RiskLevel: "low" | "medium" | "high" | "very-high"
+#RiskLevel:        "low" | "medium" | "high" | "very-high"
 
 #ExternalRef: close({
 	domain:   string
@@ -10,10 +10,10 @@ package financialopportunities
 })
 
 #Scenario: close({
-	id:           string
-	state:        "failure" | "bear" | "base" | "bull"
-	horizonYears: number & >0
-	probability?: number & >=0 & <=1
+	id:            string
+	state:         "failure" | "bear" | "base" | "bull"
+	horizonYears:  number & >0
+	probability?:  number & >=0 & <=1
 	entryValue:    number
 	terminalValue: number
 	distributions: number & >=0
@@ -57,7 +57,7 @@ package financialopportunities
 })
 
 contract: #Contract & {
-	id: "world.financial-opportunities"
+	id:        "world.financial-opportunities"
 	execution: "contract-only"
 	authority: {
 		semantic:  "contracts/world/financial-opportunities"

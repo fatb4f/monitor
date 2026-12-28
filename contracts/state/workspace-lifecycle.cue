@@ -47,25 +47,53 @@ _workspaceTransitions: {
 	let graph = _workspaceTransitions[lifecycle]
 	_start: true & list.Contains(graph.initial, events[0].state)
 	if lifecycle == "host" {
-		_uniqueBoots: true & list.UniqueItems([for e in events if e.state == "booted" {e.bootRef}])
+		_uniqueBoots: true & list.UniqueItems([for e in events if e.state == "booted" {
+			// TODO(cue-fix): under the old semantics the embedding below closed the
+			// enclosing struct when the comprehension fired; it no longer does.
+			e.bootRef...
+		}])
 		// The governing decision can remain effective across activations.
 		// Each evaluation records a fresh observation of its runtime scope.
-		_uniqueAdmissionEvaluations: true & list.UniqueItems([for e in events if e.state == "runtime-admitted" {e.admission.evaluationReceipt}])
+		_uniqueAdmissionEvaluations: true & list.UniqueItems([for e in events if e.state == "runtime-admitted" {
+			// TODO(cue-fix): under the old semantics the embedding below closed the
+			// enclosing struct when the comprehension fired; it no longer does.
+			e.admission.evaluationReceipt...
+		}])
 		// Each service activation has a new systemd invocation, including
 		// replacements during the same boot.
-		_uniqueInvocations: true & list.UniqueItems([for e in events if e.state == "app-server-active" {e.service.invocation}])
+		_uniqueInvocations: true & list.UniqueItems([for e in events if e.state == "app-server-active" {
+			// TODO(cue-fix): under the old semantics the embedding below closed the
+			// enclosing struct when the comprehension fired; it no longer does.
+			e.service.invocation...
+		}])
 	}
 	if lifecycle == "work" {
-		let worktrees = [for e in events if list.Contains(["checkout-observed", "checkout-qualified", "session-bound", "reviewed", "integrated", "retired"], e.state) {e.worktree}]
+		let worktrees = [for e in events if list.Contains(["checkout-observed", "checkout-qualified", "session-bound", "reviewed", "integrated", "retired"], e.state) {
+			// TODO(cue-fix): under the old semantics the embedding below closed the
+			// enclosing struct when the comprehension fired; it no longer does.
+			e.worktree...
+		}]
 
 		// Re-observing a changed HEAD must only invalidate this worktree.
-		_sameWorktree:         [for ref in worktrees {consistent: true & (ref == worktrees[0])}]
-		_uniqueQualifications: true & list.UniqueItems([for e in events if e.state == "checkout-qualified" {e.qualificationReceipt}])
+		_sameWorktree: [for ref in worktrees {consistent: true & (ref == worktrees[0])}]
+		_uniqueQualifications: true & list.UniqueItems([for e in events if e.state == "checkout-qualified" {
+			// TODO(cue-fix): under the old semantics the embedding below closed the
+			// enclosing struct when the comprehension fired; it no longer does.
+			e.qualificationReceipt...
+		}])
 	}
 	if lifecycle == "interaction" {
 		// An existing pairing can persist while the attachment is re-observed.
-		_uniqueAssociations:    true & list.UniqueItems([for e in events if e.state == "workspace-associated" {e.attachmentReceipt}])
-		_uniqueTransportChecks: true & list.UniqueItems([for e in events if e.state == "android-accessible" {e.transportReceipt}])
+		_uniqueAssociations: true & list.UniqueItems([for e in events if e.state == "workspace-associated" {
+			// TODO(cue-fix): under the old semantics the embedding below closed the
+			// enclosing struct when the comprehension fired; it no longer does.
+			e.attachmentReceipt...
+		}])
+		_uniqueTransportChecks: true & list.UniqueItems([for e in events if e.state == "android-accessible" {
+			// TODO(cue-fix): under the old semantics the embedding below closed the
+			// enclosing struct when the comprehension fired; it no longer does.
+			e.transportReceipt...
+		}])
 	}
 	_steps: [for i, event in events if i > 0 {
 		let prior = events[i-1]
@@ -97,7 +125,7 @@ _workspaceTransitions: {
 		bootRef!: #NonEmptyString
 	}
 	if state == "manager-ready" {manager!: "systemd"}
-	if state == "qualified" {qualificationReceipt!: #NonEmptyString}
+	if state == "qualified" {qualificationReceipt!: #NonEmptyString...}
 	if state == "runtime-admitted" {
 		admission!: {
 			scope!:             "runtime-effects"
@@ -109,7 +137,7 @@ _workspaceTransitions: {
 	if state == "initialized" {releaseRevision!: #WorkspaceGitRevision}
 	if state == "app-server-active" {
 		service!:  {manager!: "systemd-user", activation!: "manual", effectiveUID!: int & >0, invocation!: #NonEmptyString}
-		endpoint!: #NonEmptyString
+		endpoint!: #NonEmptyString...
 	}
 	if state == "issue-resolved" {issueKey!: #IssueKey & =~"^engineering:"}
 	if state == "baseline-resolved" {
@@ -124,12 +152,12 @@ _workspaceTransitions: {
 		profileDigest!: #SHA256
 	}
 	if state == "checkout-qualified" {
-		qualificationReceipt!: #NonEmptyString
+		qualificationReceipt!: #NonEmptyString...
 		checkout!:             {contentsReceipt!: #NonEmptyString, uvReceipt!: #NonEmptyString, executionInstructionsReceipt!: #NonEmptyString}
 	}
 	if state == "session-bound" {
-		session!:  #NonEmptyString
-		endpoint!: #NonEmptyString
+		session!:  #NonEmptyString...
+		endpoint!: #NonEmptyString...
 	}
 	if state == "reviewed" {
 		reviewReceipt!:             #NonEmptyString
@@ -138,7 +166,7 @@ _workspaceTransitions: {
 	if state == "integrated" {integrationRevision!: #WorkspaceGitRevision}
 	if state == "retired" {retirementReceipt!: #NonEmptyString}
 	if list.Contains(["endpoint-qualified", "desktop-paired", "workspace-associated", "android-accessible", "disconnected"], state) {
-		endpoint!: #NonEmptyString
+		endpoint!: #NonEmptyString...
 	}
 	if state == "endpoint-qualified" {capabilityReceipt!: #NonEmptyString}
 	if state == "desktop-paired" {pairingReceipt!: #NonEmptyString}
@@ -146,10 +174,10 @@ _workspaceTransitions: {
 		attachmentReceipt!:               #NonEmptyString
 		workspace!:                       #NonEmptyString
 		conversationInstructionsReceipt!: #NonEmptyString
-		session!:                         #NonEmptyString
+		session!:                         #NonEmptyString...
 	}
 	if state == "android-accessible" {
-		session!:          #NonEmptyString
+		session!:          #NonEmptyString...
 		transportReceipt!: #NonEmptyString
 	}
 }
@@ -191,22 +219,49 @@ _workspaceTransitions: {
 	// each endpoint/session key and each host-local Desktop workspace key.
 	for b in bindings {
 		_checkoutState: (b.hostID): (b.checkout.worktree): {
-			repository:   b.checkout.repository
-			head:         b.checkout.head
-			branch:       b.checkout.branch
-			checkoutMode: b.checkout.checkoutMode
+			// NOTE(cue-fix): the spread operator below may not be needed: it only matters
+			// if the value is a closed struct, or closes a nested struct at a path which
+			// the enclosing struct also declares.
+			repository: b.checkout.repository...
+			// NOTE(cue-fix): the spread operator below may not be needed: it only matters
+			// if the value is a closed struct, or closes a nested struct at a path which
+			// the enclosing struct also declares.
+			head: b.checkout.head...
+			// NOTE(cue-fix): the spread operator below may not be needed: it only matters
+			// if the value is a closed struct, or closes a nested struct at a path which
+			// the enclosing struct also declares.
+			branch: b.checkout.branch...
+			// NOTE(cue-fix): the spread operator below may not be needed: it only matters
+			// if the value is a closed struct, or closes a nested struct at a path which
+			// the enclosing struct also declares.
+			checkoutMode: b.checkout.checkoutMode...
 		}
 		if b.codex != _|_ {
 			_sessionTargets: (b.codex.endpoint): (b.codex.session): {
-				host:       b.hostID
-				repository: b.checkout.repository
-				worktree:   b.checkout.worktree
+				// NOTE(cue-fix): the spread operator below may not be needed: it only matters
+				// if the value is a closed struct, or closes a nested struct at a path which
+				// the enclosing struct also declares.
+				host: b.hostID...
+				// NOTE(cue-fix): the spread operator below may not be needed: it only matters
+				// if the value is a closed struct, or closes a nested struct at a path which
+				// the enclosing struct also declares.
+				repository: b.checkout.repository...
+				// NOTE(cue-fix): the spread operator below may not be needed: it only matters
+				// if the value is a closed struct, or closes a nested struct at a path which
+				// the enclosing struct also declares.
+				worktree: b.checkout.worktree...
 			}
 		}
 		if b.desktop != _|_ {
 			_workspaceTargets: (b.hostID): (b.desktop.workspace): {
-				repository: b.checkout.repository
-				worktree:   b.checkout.worktree
+				// NOTE(cue-fix): the spread operator below may not be needed: it only matters
+				// if the value is a closed struct, or closes a nested struct at a path which
+				// the enclosing struct also declares.
+				repository: b.checkout.repository...
+				// NOTE(cue-fix): the spread operator below may not be needed: it only matters
+				// if the value is a closed struct, or closes a nested struct at a path which
+				// the enclosing struct also declares.
+				worktree: b.checkout.worktree...
 			}
 		}
 	}

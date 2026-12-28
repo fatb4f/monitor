@@ -34,27 +34,27 @@ import core "github.com/fatb4f/monitor/contracts/workers/upstream-monitor:upstre
 // represented only as monitored surfaces. Empty upstreamPaths identify ctrl
 // semantic obligations rather than claimant-supplied implementation facts.
 ctrlGraphNodes: {
-	"scip-semantic-index": {id: "scip-semantic-index", domain: "scip", kind: "semantic-identity-schema", upstreamPaths: ["scip.proto", "bindings/"], localConsumers: ["packages/qualification-workflow", "spec/profiles", "integrations/openai"]}
-	"weaver-registry-interface": {id: "weaver-registry-interface", domain: "weaver", kind: "semantic-interface-realization", upstreamPaths: ["src/registry/", "crates/", "schemas/", "docs/specs/"], localConsumers: ["projected:ctrl-feedback-interface"]}
-	"fsspec-address-space": {id: "fsspec-address-space", domain: "fsspec", kind: "external-address-space", upstreamPaths: ["fsspec/"], localConsumers: ["projected:python-intel-acquisition"]}
+	"scip-semantic-index":        {id: "scip-semantic-index", domain: "scip", kind: "semantic-identity-schema", upstreamPaths: ["scip.proto", "bindings/"], localConsumers: ["packages/qualification-workflow", "spec/profiles", "integrations/openai"]}
+	"weaver-registry-interface":  {id: "weaver-registry-interface", domain: "weaver", kind: "semantic-interface-realization", upstreamPaths: ["src/registry/", "crates/", "schemas/", "docs/specs/"], localConsumers: ["projected:ctrl-feedback-interface"]}
+	"fsspec-address-space":       {id: "fsspec-address-space", domain: "fsspec", kind: "external-address-space", upstreamPaths: ["fsspec/"], localConsumers: ["projected:python-intel-acquisition"]}
 	"arrow-columnar-interchange": {id: "arrow-columnar-interchange", domain: "arrow", kind: "typed-columnar-interchange", upstreamPaths: ["python/pyarrow/", "cpp/src/arrow/"], localConsumers: ["projected:ctrl-relational-ingress"]}
-	"duckdb-relational-engine": {id: "duckdb-relational-engine", domain: "duckdb", kind: "relational-execution-substrate", upstreamPaths: ["src/", "tools/pythonpkg/"], localConsumers: ["projected:ctrl-dpi-evaluation"]}
-	"ibis-expression-layer": {id: "ibis-expression-layer", domain: "ibis", kind: "relational-expression-layer", upstreamPaths: ["ibis/expr/", "ibis/backends/"], localConsumers: ["projected:ctrl-dpi-evaluation"]}
-	"polars-dataframe-engine": {id: "polars-dataframe-engine", domain: "polars", kind: "dataframe-execution-option", upstreamPaths: ["crates/", "py-polars/"], localConsumers: ["projected:ctrl-dpi-evaluation"]}
-	"marimo-diagnostic-runtime": {id: "marimo-diagnostic-runtime", domain: "marimo", kind: "reactive-diagnostic-projection", upstreamPaths: ["marimo/"], localConsumers: ["projected:ctrl-diagnostic-projection"]}
-	"pydantic-graph-upstream": {id: "pydantic-graph-upstream", domain: "pydantic-graph", kind: "replaceable-execution-implementation", upstreamPaths: ["pydantic_graph/"], localConsumers: ["projected:cpython-control-graph"]}
-	"cue-evaluator-upstream": {id: "cue-evaluator-upstream", domain: "cue", kind: "external-qualification-evaluator", upstreamPaths: ["cue/", "internal/", "cmd/cue/"], localConsumers: ["spec/"]}
+	"duckdb-relational-engine":   {id: "duckdb-relational-engine", domain: "duckdb", kind: "relational-execution-substrate", upstreamPaths: ["src/", "tools/pythonpkg/"], localConsumers: ["projected:ctrl-dpi-evaluation"]}
+	"ibis-expression-layer":      {id: "ibis-expression-layer", domain: "ibis", kind: "relational-expression-layer", upstreamPaths: ["ibis/expr/", "ibis/backends/"], localConsumers: ["projected:ctrl-dpi-evaluation"]}
+	"polars-dataframe-engine":    {id: "polars-dataframe-engine", domain: "polars", kind: "dataframe-execution-option", upstreamPaths: ["crates/", "py-polars/"], localConsumers: ["projected:ctrl-dpi-evaluation"]}
+	"marimo-diagnostic-runtime":  {id: "marimo-diagnostic-runtime", domain: "marimo", kind: "reactive-diagnostic-projection", upstreamPaths: ["marimo/"], localConsumers: ["projected:ctrl-diagnostic-projection"]}
+	"pydantic-graph-upstream":    {id: "pydantic-graph-upstream", domain: "pydantic-graph", kind: "replaceable-execution-implementation", upstreamPaths: ["pydantic_graph/"], localConsumers: ["projected:cpython-control-graph"]}
+	"cue-evaluator-upstream":     {id: "cue-evaluator-upstream", domain: "cue", kind: "external-qualification-evaluator", upstreamPaths: ["cue/", "internal/", "cmd/cue/"], localConsumers: ["spec/"]}
 
-	"ctrl-evaluation-world": {id: "ctrl-evaluation-world", domain: "ctrl", kind: "immutable-semantic-world", upstreamPaths: [], localConsumers: ["projected:spec/", "projected:packages/qualification-workflow"]}
-	"ctrl-dpi-relations": {id: "ctrl-dpi-relations", domain: "ctrl", kind: "semantic-evaluation-ir", upstreamPaths: [], localConsumers: ["projected:spec/", "projected:packages/qualification-workflow"]}
-	"ctrl-monotonic-evaluator": {id: "ctrl-monotonic-evaluator", domain: "ctrl", kind: "monotonic-derivation-engine", upstreamPaths: [], localConsumers: ["projected:packages/qualification-workflow"]}
-	"ctrl-derived-closure": {id: "ctrl-derived-closure", domain: "ctrl", kind: "derived-semantic-closure", upstreamPaths: [], localConsumers: ["projected:spec/"]}
+	"ctrl-evaluation-world":       {id: "ctrl-evaluation-world", domain: "ctrl", kind: "immutable-semantic-world", upstreamPaths: [], localConsumers: ["projected:spec/", "projected:packages/qualification-workflow"]}
+	"ctrl-dpi-relations":          {id: "ctrl-dpi-relations", domain: "ctrl", kind: "semantic-evaluation-ir", upstreamPaths: [], localConsumers: ["projected:spec/", "projected:packages/qualification-workflow"]}
+	"ctrl-monotonic-evaluator":    {id: "ctrl-monotonic-evaluator", domain: "ctrl", kind: "monotonic-derivation-engine", upstreamPaths: [], localConsumers: ["projected:packages/qualification-workflow"]}
+	"ctrl-derived-closure":        {id: "ctrl-derived-closure", domain: "ctrl", kind: "derived-semantic-closure", upstreamPaths: [], localConsumers: ["projected:spec/"]}
 	"ctrl-cue-qualification-gate": {id: "ctrl-cue-qualification-gate", domain: "ctrl", kind: "external-qualification-gate", upstreamPaths: [], localConsumers: ["spec/"]}
-	"ctrl-qualified-fixpoint": {id: "ctrl-qualified-fixpoint", domain: "ctrl", kind: "qualified-semantic-result", upstreamPaths: [], localConsumers: ["projected:packages/qualification-workflow", "projected:integrations/openai"]}
-	"ctrl-sealed-bundle": {id: "ctrl-sealed-bundle", domain: "ctrl", kind: "immutable-qualified-world-commit", upstreamPaths: [], localConsumers: ["projected:packages/qualification-workflow", "projected:packages/runtime"]}
-	"ctrl-diagnostic-relation": {id: "ctrl-diagnostic-relation", domain: "ctrl", kind: "canonical-feedback-relation", upstreamPaths: [], localConsumers: ["projected:integrations/openai"]}
-	"ctrl-diagnostic-packet": {id: "ctrl-diagnostic-packet", domain: "ctrl", kind: "semantic-interface-object", upstreamPaths: [], localConsumers: ["projected:integrations/openai"]}
-	"ctrl-effect-intent": {id: "ctrl-effect-intent", domain: "ctrl", kind: "qualified-external-effect-intent", upstreamPaths: [], localConsumers: ["projected:actuator"]}
+	"ctrl-qualified-fixpoint":     {id: "ctrl-qualified-fixpoint", domain: "ctrl", kind: "qualified-semantic-result", upstreamPaths: [], localConsumers: ["projected:packages/qualification-workflow", "projected:integrations/openai"]}
+	"ctrl-sealed-bundle":          {id: "ctrl-sealed-bundle", domain: "ctrl", kind: "immutable-qualified-world-commit", upstreamPaths: [], localConsumers: ["projected:packages/qualification-workflow", "projected:packages/runtime"]}
+	"ctrl-diagnostic-relation":    {id: "ctrl-diagnostic-relation", domain: "ctrl", kind: "canonical-feedback-relation", upstreamPaths: [], localConsumers: ["projected:integrations/openai"]}
+	"ctrl-diagnostic-packet":      {id: "ctrl-diagnostic-packet", domain: "ctrl", kind: "semantic-interface-object", upstreamPaths: [], localConsumers: ["projected:integrations/openai"]}
+	"ctrl-effect-intent":          {id: "ctrl-effect-intent", domain: "ctrl", kind: "qualified-external-effect-intent", upstreamPaths: [], localConsumers: ["projected:actuator"]}
 }
 
 ctrlKernelRelations: [...#CtrlKernelRelation] & [_, ...]
@@ -88,46 +88,46 @@ ctrlUpstreamBindings: [
 ]
 
 ctrlSemanticKernel: close({
-	status: "accepted_architectural_direction_with_projected_realization"
-	semanticAuthority: "ctrl/spec CUE"
-	domainSemanticObjectsRemainDistinct: true
+	status:                                "accepted_architectural_direction_with_projected_realization"
+	semanticAuthority:                     "ctrl/spec CUE"
+	domainSemanticObjectsRemainDistinct:   true
 	uniformityBeginsAfterSemanticLowering: true
 	evaluationWorld: close({
-		immutable: true
-		dimensions: ["authority", "parameters", "admitted inputs", "base facts", "derivation rules", "provenance", "closure"]
+		immutable:             true
+		dimensions:            ["authority", "parameters", "admitted inputs", "base facts", "derivation rules", "provenance", "closure"]
 		changeCreatesNewWorld: ["authority", "parameters", "admitted observations", "closure", "derivation rules"]
 	})
 	dpi: close({
-		role: "canonical lowered relational semantic evaluation IR"
-		meaningPreservationRequired: true
-		shapePreservationRequired: false
+		role:                                    "canonical lowered relational semantic evaluation IR"
+		meaningPreservationRequired:             true
+		shapePreservationRequired:               false
 		optimizerMayChangeComputationalTopology: true
 	})
 	evaluation: close({
-		monotonicDerivationRequired: true
+		monotonicDerivationRequired:    true
 		provenancePreservationRequired: true
 		computedClosureIsQualification: false
 		qualificationExternallyDefined: true
-		terminalSemanticStates: ["qualified", "rejected", "inconclusive"]
+		terminalSemanticStates:         ["qualified", "rejected", "inconclusive"]
 	})
 	seal: close({
-		immutable: true
-		binds: ["world identity", "authority identity/digest", "parameter identity/digest", "input closure", "DPI identity", "evaluator/optimizer identity", "fixpoint identity/digest", "qualification result", "proof/provenance"]
+		immutable:            true
+		binds:                ["world identity", "authority identity/digest", "parameter identity/digest", "input closure", "DPI identity", "evaluator/optimizer identity", "fixpoint identity/digest", "qualification result", "proof/provenance"]
 		ledgerAppendOriented: true
 	})
 	boundaries: close({
-		inferenceOutsideQualification: true
-		actuationOutsideEvaluation: true
-		negativeKnowledgeRequiresQualifiedClosure: true
+		inferenceOutsideQualification:                                 true
+		actuationOutsideEvaluation:                                    true
+		negativeKnowledgeRequiresQualifiedClosure:                     true
 		federatedAuthorityComposesThroughAdmittedQualifiedProjections: true
-		telemetryIsObservationOnly: true
-		relationalExecutionIsNotAuthority: true
-		weaverIsInterfaceRealizationOnly: true
+		telemetryIsObservationOnly:                                    true
+		relationalExecutionIsNotAuthority:                             true
+		weaverIsInterfaceRealizationOnly:                              true
 	})
 	futureAdmissionContext: close({
 		profile: "epistemic-plant-bootstrap"
-		status: "future_no_dependency"
-		role: "candidate evidence-admission semantics only if the current ctrl qualification chain demonstrates the need; never imported as ctrl authority merely because a sibling profile exists"
+		status:  "future_no_dependency"
+		role:    "candidate evidence-admission semantics only if the current ctrl qualification chain demonstrates the need; never imported as ctrl authority merely because a sibling profile exists"
 	})
 	firstSharedInterfaceExperiment: "Weaver-backed DiagnosticPacket"
 	currentFrontier: [

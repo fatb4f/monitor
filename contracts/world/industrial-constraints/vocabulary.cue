@@ -1,72 +1,72 @@
 package industrialconstraints
 
-#RecordID: string
-#EntityID: string
-#SourceID: string
-#ChannelID: string
+#RecordID:   string
+#EntityID:   string
+#SourceID:   string
+#ChannelID:  string
 #RevisionID: string
-#Timestamp: string
+#Timestamp:  string
 
 #EntityKind:
 	"organization" |
-	"facility" |
-	"project" |
-	"technology" |
-	"product-component" |
-	"infrastructure-asset" |
-	"government-program" |
-	"geography" |
-	"industry" |
-	"dataset-source"
+		"facility" |
+		"project" |
+		"technology" |
+		"product-component" |
+		"infrastructure-asset" |
+		"government-program" |
+		"geography" |
+		"industry" |
+		"dataset-source"
 
 #Predicate:
 	"located-in" |
-	"operated-by" |
-	"owned-by" |
-	"produces" |
-	"supplies" |
-	"consumes" |
-	"requires" |
-	"depends-on" |
-	"substitutable-by" |
-	"funded-by" |
-	"procured-by" |
-	"regulated-by" |
-	"announced-by" |
-	"participates-in" |
-	"projects-to"
+		"operated-by" |
+		"owned-by" |
+		"produces" |
+		"supplies" |
+		"consumes" |
+		"requires" |
+		"depends-on" |
+		"substitutable-by" |
+		"funded-by" |
+		"procured-by" |
+		"regulated-by" |
+		"announced-by" |
+		"participates-in" |
+		"projects-to"
 
 #EventKind:
 	"capacity-expansion-announced" |
-	"plant-construction-started" |
-	"grant-awarded" |
-	"tender-issued" |
-	"tender-amended" |
-	"interconnection-delayed" |
-	"facility-commissioned" |
-	"production-curtailed" |
-	"program-opened" |
-	"program-updated" |
-	"project-milestone" |
-	"infrastructure-investment-announced" |
-	"supply-chain-agreement" |
-	"policy-regulatory-change" |
-	"research-commercialization-partnership" |
-	"other-material-event"
+		"plant-construction-started" |
+		"grant-awarded" |
+		"tender-issued" |
+		"tender-amended" |
+		"interconnection-delayed" |
+		"facility-commissioned" |
+		"production-curtailed" |
+		"program-opened" |
+		"program-updated" |
+		"project-milestone" |
+		"infrastructure-investment-announced" |
+		"supply-chain-agreement" |
+		"policy-regulatory-change" |
+		"research-commercialization-partnership" |
+		"other-material-event"
 
 #WatchDisposition: "track" | "investigate" | "low-relevance"
 
 #RecordKind:
 	"document" |
-	"entity" |
-	"observation" |
-	"event-observation" |
-	"event" |
-	"measurement" |
-	"relation" |
-	"claim" |
-	"assessment" |
-	"constraint-claim"
+		"entity" |
+		"observation" |
+		"event-observation" |
+		"event" |
+		"measurement" |
+		"relation" |
+		"claim" |
+		"assessment" |
+		"constraint-claim"
 
 #RecordRef: close({
 	kind: #RecordKind
@@ -90,6 +90,6 @@ package industrialconstraints
 
 #TypedValue:
 	close({kind: "string", value: string}) |
-	close({kind: "number", value: number}) |
-	close({kind: "boolean", value: bool}) |
-	close({kind: "timestamp", value: #Timestamp})
+		close({kind: "number", value: number}) |
+		close({kind: "boolean", value: bool}) |
+		close({kind: "timestamp", value: #Timestamp})

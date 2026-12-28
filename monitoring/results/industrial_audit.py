@@ -1,5 +1,6 @@
 """Qualify each retained Industrial Signals manifest at a Git revision."""
 import argparse
+import os
 import subprocess
 import sys
 
@@ -27,7 +28,7 @@ def disposition(manifest, artifact):
 
 def audit(ref):
     # Keep an unavailable schema or a shallow checkout distinct from a rejected run.
-    subprocess.run(["cue", "vet", "./monitoring/results"], cwd=ROOT, check=True)
+    subprocess.run([os.environ.get("CUE_BIN", "cue"), "vet", "./monitoring/results"], cwd=ROOT, check=True)
     revision = retained_git("rev-parse", "--verify", "--end-of-options", ref + "^{commit}").decode().strip()
     names = retained_git("ls-tree", "--name-only", revision + ":world/industrial-signals/runs").decode().splitlines()
     rows = []

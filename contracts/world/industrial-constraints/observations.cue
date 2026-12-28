@@ -11,23 +11,23 @@ package industrialconstraints
 })
 
 #ObservedParty: close({
-	label:      string
+	label:       string
 	entityKind?: #EntityKind
 })
 
 #EventObservation: close({
-	kind:      "event-observation"
-	id:        #RecordID
-	eventKind: #EventKind
-	headline:  string
-	actors:    [...#ObservedParty]
-	subjects:  [...#ObservedParty]
+	kind:         "event-observation"
+	id:           #RecordID
+	eventKind:    #EventKind
+	headline:     string
+	actors:       [...#ObservedParty]
+	subjects:     [...#ObservedParty]
 	occurredAt?:  #Timestamp
 	announcedAt?: #Timestamp
 	relevance: close({
-		geographies:       [...#GeographyScope]
+		geographies:        [...#GeographyScope]
 		industrialSurfaces: [...#IndustrialSurface] & [_, ...]
-		disposition:       #WatchDisposition
+		disposition:        #WatchDisposition
 	})
 	provenance: #Provenance & {
 		publisher:       string
@@ -37,24 +37,24 @@ package industrialconstraints
 })
 
 #Event: close({
-	kind:        "event"
-	id:          #RecordID
-	eventKind:   #EventKind
-	actors:      [...#EntityRef]
-	subjects:    [...#EntityRef]
-	occurredAt?: #Timestamp
+	kind:         "event"
+	id:           #RecordID
+	eventKind:    #EventKind
+	actors:       [...#EntityRef]
+	subjects:     [...#EntityRef]
+	occurredAt?:  #Timestamp
 	announcedAt?: #Timestamp
-	provenance:  #Provenance
-	evidence?:   [...#RecordRef]
+	provenance:   #Provenance
+	evidence?:    [...#RecordRef]
 })
 
 #Measurement: close({
-	kind:       "measurement"
-	id:         #RecordID
-	subject:    #EntityRef
-	metric:     string
-	value:      number
-	unit:       string
+	kind:    "measurement"
+	id:      #RecordID
+	subject: #EntityRef
+	metric:  string
+	value:   number
+	unit:    string
 	interval?: close({
 		start?: #Timestamp
 		end?:   #Timestamp

@@ -2,34 +2,34 @@ package industrialconstraints
 
 #ProjectionPurpose:
 	"acquisition" |
-	"normalization" |
-	"identity" |
-	"admission" |
-	"graph" |
-	"correlation" |
-	"constraint-evidence" |
-	"claim" |
-	"assessment" |
-	"constraint"
+		"normalization" |
+		"identity" |
+		"admission" |
+		"graph" |
+		"correlation" |
+		"constraint-evidence" |
+		"claim" |
+		"assessment" |
+		"constraint"
 
 #ProjectionState: "candidate" | "normalized" | "admitted" | "derived"
 
 #LogicalRelation:
 	"documents" |
-	"entities" |
-	"observations" |
-	"events" |
-	"measurements" |
-	"relations" |
-	"claims" |
-	"assessments" |
-	"constraints"
+		"entities" |
+		"observations" |
+		"events" |
+		"measurements" |
+		"relations" |
+		"claims" |
+		"assessments" |
+		"constraints"
 
 #ProjectionRelation:
 	#LogicalRelation |
-	"graph-nodes" |
-	"graph-edges" |
-	"constraint-evidence"
+		"graph-nodes" |
+		"graph-edges" |
+		"constraint-evidence"
 
 #ProjectionInput:
 	close({
@@ -37,11 +37,11 @@ package industrialconstraints
 		source:  #SourceID
 		channel: #ChannelID
 	}) |
-	close({
-		kind:     "relation"
-		relation: #ProjectionRelation
-		state:    #ProjectionState
-	})
+		close({
+			kind:     "relation"
+			relation: #ProjectionRelation
+			state:    #ProjectionState
+		})
 
 #ProjectionOutput: close({
 	relation: #ProjectionRelation
@@ -110,7 +110,7 @@ projections: close({
 	"acquire-gdelt-events": #Projection & {
 		id:      "acquire-gdelt-events"
 		purpose: "acquisition"
-		inputs: [{kind: "source-channel", source: "gdelt", channel: "events"}]
+		inputs:  [{kind: "source-channel", source: "gdelt", channel: "events"}]
 		outputs: [{relation: "documents", state: "candidate"}]
 		backend: {read: "bigquery", write: "memory"}
 	}
@@ -118,7 +118,7 @@ projections: close({
 	"acquire-google-patents": #Projection & {
 		id:      "acquire-google-patents"
 		purpose: "acquisition"
-		inputs: [{kind: "source-channel", source: "google-bigquery", channel: "google-patents"}]
+		inputs:  [{kind: "source-channel", source: "google-bigquery", channel: "google-patents"}]
 		outputs: [{relation: "documents", state: "candidate"}]
 		backend: {read: "bigquery", write: "memory"}
 	}
@@ -149,7 +149,7 @@ projections: close({
 	"normalize-documents": #Projection & {
 		id:      "normalize-documents"
 		purpose: "normalization"
-		inputs: [{kind: "relation", relation: "documents", state: "candidate"}]
+		inputs:  [{kind: "relation", relation: "documents", state: "candidate"}]
 		outputs: [{relation: "documents", state: "normalized"}]
 		backend: {read: "memory", write: "memory"}
 	}
@@ -157,7 +157,7 @@ projections: close({
 	"extract-observations": #Projection & {
 		id:      "extract-observations"
 		purpose: "normalization"
-		inputs: [{kind: "relation", relation: "documents", state: "candidate"}]
+		inputs:  [{kind: "relation", relation: "documents", state: "candidate"}]
 		outputs: [{relation: "observations", state: "normalized"}]
 		backend: {read: "memory", write: "memory"}
 	}
@@ -165,7 +165,7 @@ projections: close({
 	"extract-events": #Projection & {
 		id:      "extract-events"
 		purpose: "normalization"
-		inputs: [{kind: "relation", relation: "documents", state: "candidate"}]
+		inputs:  [{kind: "relation", relation: "documents", state: "candidate"}]
 		outputs: [{relation: "events", state: "normalized"}]
 		backend: {read: "memory", write: "memory"}
 	}
@@ -173,7 +173,7 @@ projections: close({
 	"normalize-measurements": #Projection & {
 		id:      "normalize-measurements"
 		purpose: "normalization"
-		inputs: [{kind: "relation", relation: "measurements", state: "candidate"}]
+		inputs:  [{kind: "relation", relation: "measurements", state: "candidate"}]
 		outputs: [{relation: "measurements", state: "normalized"}]
 		backend: {read: "memory", write: "memory"}
 	}
@@ -226,7 +226,7 @@ projections: close({
 	"project-graph-nodes": #Projection & {
 		id:      "project-graph-nodes"
 		purpose: "graph"
-		inputs: [{kind: "relation", relation: "entities", state: "admitted"}]
+		inputs:  [{kind: "relation", relation: "entities", state: "admitted"}]
 		outputs: [{relation: "graph-nodes", state: "derived"}]
 		backend: {read: "duckdb", write: "memory"}
 	}
@@ -234,7 +234,7 @@ projections: close({
 	"project-graph-edges": #Projection & {
 		id:      "project-graph-edges"
 		purpose: "graph"
-		inputs: [{kind: "relation", relation: "relations", state: "admitted"}]
+		inputs:  [{kind: "relation", relation: "relations", state: "admitted"}]
 		outputs: [{relation: "graph-edges", state: "derived"}]
 		backend: {read: "duckdb", write: "memory"}
 	}
@@ -266,7 +266,7 @@ projections: close({
 	"derive-constraint-claims": #Projection & {
 		id:      "derive-constraint-claims"
 		purpose: "claim"
-		inputs: [{kind: "relation", relation: "constraint-evidence", state: "derived"}]
+		inputs:  [{kind: "relation", relation: "constraint-evidence", state: "derived"}]
 		outputs: [{relation: "claims", state: "derived"}]
 		backend: {read: "memory", write: "memory"}
 	}
@@ -274,7 +274,7 @@ projections: close({
 	"assess-constraint-claims": #Projection & {
 		id:      "assess-constraint-claims"
 		purpose: "assessment"
-		inputs: [{kind: "relation", relation: "claims", state: "derived"}]
+		inputs:  [{kind: "relation", relation: "claims", state: "derived"}]
 		outputs: [{relation: "assessments", state: "derived"}]
 		backend: {read: "memory", write: "memory"}
 	}
@@ -320,5 +320,10 @@ projections: close({
 })
 
 _projectionIdentity: [for id, projection in projections {
-	_value: projection & {id: id}
+	_value: projection & {
+		// NOTE(cue-fix): the spread operator below may not be needed: it only matters
+		// if the value is a closed struct, or closes a nested struct at a path which
+		// the enclosing struct also declares.
+		id: id...
+	}
 }]

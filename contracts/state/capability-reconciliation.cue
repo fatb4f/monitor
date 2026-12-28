@@ -37,14 +37,22 @@ import (
 	disposition!:      #CapabilityDisposition
 	let pinned = baselineRevision
 	evidence!: [...((#ComparisonPolicyCitation & {revision!: pinned}) | #ComparisonBehaviorReceipt)]
-	let policies = [for e in evidence if e.kind == "policy-citation" {e.ref}]
+	let policies = [for e in evidence if e.kind == "policy-citation" {
+		// TODO(cue-fix): under the old semantics the embedding below closed the
+		// enclosing struct when the comprehension fired; it no longer does.
+		e.ref...
+	}]
 
 	if disposition == "agreement" || disposition == "confirmed-drift" {
 		observed!: _
 		if scope == "integrated-policy" && len(policies) == 0 {
 			_invalid: error("an integrated-policy result requires a citation at the compared revision")
 		}
-		if scope == "observed-behavior" && len([for e in evidence if e.kind == "behavior-receipt" {e}]) == 0 {
+		if scope == "observed-behavior" && len([for e in evidence if e.kind == "behavior-receipt" {
+			// TODO(cue-fix): under the old semantics the embedding below closed the
+			// enclosing struct when the comprehension fired; it no longer does.
+			e...
+		}]) == 0 {
 			_invalid: error("an observed-behavior result requires an independent observation receipt")
 		}
 		if (desired == observed) != (disposition == "agreement") {

@@ -44,7 +44,7 @@ class NLPPipelineQualification(unittest.TestCase):
 
     def test_activation_manifest_covers_all_15_leaves_and_wave1(self):
         catalog = json.loads(subprocess.check_output(
-            ["cue", "export", ".", "-e", "monitoringCatalog", "--out", "json"], cwd=ROOT
+            [os.environ.get("CUE_BIN", "cue"), "export", ".", "-e", "monitoringCatalog", "--out", "json"], cwd=ROOT
         ))
         catalog_ids = [leaf["id"] for leaf in catalog["leaves"]]
         manifest_ids = [leaf["leafID"] for leaf in self.manifest["leaves"]]

@@ -26,35 +26,35 @@ epistemicPlantForbiddenAttractors: [
 ]
 
 epistemicPlantValidationAssertions: close({
-	acceptedSignalExact: true
-	profileIDExact: true
-	contextRepositoryExact: true
-	subjectSemanticAuthorityPreserved: true
-	sourceQualifiedEvidenceRequired: true
-	guacPinnedAndForecastDistinct: true
-	guacObservationOnly: true
-	gemaraPinAndForecastDistinct: true
-	cuePinAndForecastDistinct: true
-	cycloneDXForecastEvidenceOnly: true
-	pinnedSourceRequiredForAdmission: true
-	cueQualificationAuthorityExplicit: true
+	acceptedSignalExact:                        true
+	profileIDExact:                             true
+	contextRepositoryExact:                     true
+	subjectSemanticAuthorityPreserved:          true
+	sourceQualifiedEvidenceRequired:            true
+	guacPinnedAndForecastDistinct:              true
+	guacObservationOnly:                        true
+	gemaraPinAndForecastDistinct:               true
+	cuePinAndForecastDistinct:                  true
+	cycloneDXForecastEvidenceOnly:              true
+	pinnedSourceRequiredForAdmission:           true
+	cueQualificationAuthorityExplicit:          true
 	pythonProposalDistinctFromCueQualification: true
-	operationalFailureInconclusive: true
-	stableIdentityExclusionsExplicit: true
-	graphGenerationLineageExplicit: true
-	admissionReceiptLineageExplicit: true
-	epistemicObservationLineageExplicit: true
-	freshRunDeterminismExplicit: true
-	monitorAndQualificationStateDistinct: true
-	authorityRevisionExplicit: true
-	publicationRevisionMeansManifestSeal: true
-	factoryRunArtifactsCoLocated: true
-	bundleManifestSealsArtifacts: true
-	latestPointerOnly: true
-	subjectEvidenceNotAuthority: true
-	crossRepositoryWritesForbidden: true
-	issueUpdatesForbidden: true
-	workflowClosed: true
+	operationalFailureInconclusive:             true
+	stableIdentityExclusionsExplicit:           true
+	graphGenerationLineageExplicit:             true
+	admissionReceiptLineageExplicit:            true
+	epistemicObservationLineageExplicit:        true
+	freshRunDeterminismExplicit:                true
+	monitorAndQualificationStateDistinct:       true
+	authorityRevisionExplicit:                  true
+	publicationRevisionMeansManifestSeal:       true
+	factoryRunArtifactsCoLocated:               true
+	bundleManifestSealsArtifacts:               true
+	latestPointerOnly:                          true
+	subjectEvidenceNotAuthority:                true
+	crossRepositoryWritesForbidden:             true
+	issueUpdatesForbidden:                      true
+	workflowClosed:                             true
 })
 
 epistemicPlantValidationPlan: close({

@@ -2,10 +2,10 @@ package resourceallocation
 
 #DomainID:
 	"world.engineering-signals" |
-	"world.industrial-constraints" |
-	"world.canada-clean-energy" |
-	"world.canada-climate-readiness" |
-	"world.financial-signals"
+		"world.industrial-constraints" |
+		"world.canada-clean-energy" |
+		"world.canada-climate-readiness" |
+		"world.financial-signals"
 
 #ExternalGraphSnapshotRef: close({
 	domain:   #DomainID
@@ -25,15 +25,15 @@ package resourceallocation
 
 #BridgeKind:
 	"same-real-world-subject" |
-	"engineering-industrial-translation" |
-	"resource-demand-on" |
-	"resource-supply-of" |
-	"policy-applies-to" |
-	"resilience-obligation-on" |
-	"legal-issuer-of" |
-	"reported-by-segment" |
-	"economic-interest-of" |
-	"financially-exposed-to"
+		"engineering-industrial-translation" |
+		"resource-demand-on" |
+		"resource-supply-of" |
+		"policy-applies-to" |
+		"resilience-obligation-on" |
+		"legal-issuer-of" |
+		"reported-by-segment" |
+		"economic-interest-of" |
+		"financially-exposed-to"
 
 #BridgeHypothesisState: "proposed" | "validating" | "supported" | "contradicted" | "coverage-gap"
 
@@ -59,16 +59,16 @@ package resourceallocation
 
 #ResourceKind:
 	"physical-capacity" |
-	"material" |
-	"energy" |
-	"infrastructure-capacity" |
-	"logistics-capacity" |
-	"workforce-capacity" |
-	"manufacturing-capacity" |
-	"compute-capacity"
+		"material" |
+		"energy" |
+		"infrastructure-capacity" |
+		"logistics-capacity" |
+		"workforce-capacity" |
+		"manufacturing-capacity" |
+		"compute-capacity"
 
-#SharedResourceRef: close({id: string})
-#ResourceDemandRef: close({id: string})
+#SharedResourceRef:        close({id: string})
+#ResourceDemandRef:        close({id: string})
 #InterventionCandidateRef: close({id: string})
 
 #SharedResource: close({
@@ -98,13 +98,13 @@ package resourceallocation
 
 #InterventionMechanism:
 	"capacity-expansion" |
-	"substitution" |
-	"utilization-improvement" |
-	"lead-time-reduction" |
-	"repair-remanufacture" |
-	"demand-reduction" |
-	"risk-reduction" |
-	"coordination-improvement"
+		"substitution" |
+		"utilization-improvement" |
+		"lead-time-reduction" |
+		"repair-remanufacture" |
+		"demand-reduction" |
+		"risk-reduction" |
+		"coordination-improvement"
 
 #InterventionCandidate: close({
 	id:                string
@@ -149,7 +149,7 @@ package resourceallocation
 })
 
 contract: #Contract & {
-	id: "world.resource-allocation"
+	id:        "world.resource-allocation"
 	execution: "contract-only"
 	authority: {
 		semantic:  "contracts/world/resource-allocation"

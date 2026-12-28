@@ -18,24 +18,24 @@ epistemicPlantExecutionGraphContract: close({
 		"promotion_gate",
 	]
 	controlLoops: close({
-		bootstrap: ["module_pin", "module_resolution", "schema_closure", "fixture_digest", "specialization_compile"]
-		semantic: ["source_declaration", "guac_candidate", "admission_proposal", "cue_qualification", "admitted_relationship"]
+		bootstrap:   ["module_pin", "module_resolution", "schema_closure", "fixture_digest", "specialization_compile"]
+		semantic:    ["source_declaration", "guac_candidate", "admission_proposal", "cue_qualification", "admitted_relationship"]
 		determinism: ["graph_generation_run_1_2", "admission_run_1_2", "observation_run_1_2"]
-		promotion: ["qualified_execution", "supported_verdict", "interfaces_recorded", "limitations_recorded"]
+		promotion:   ["qualified_execution", "supported_verdict", "interfaces_recorded", "limitations_recorded"]
 	})
 	failureRouting: close({
-		sourceUnavailable: "INCONCLUSIVE"
-		guacOperationalFailure: "INCONCLUSIVE"
-		identityInsufficient: "INCONCLUSIVE"
-		sourceConflict: "INCONCLUSIVE"
-		resolvedUnsupportedCandidate: "REJECTED"
+		sourceUnavailable:             "INCONCLUSIVE"
+		guacOperationalFailure:        "INCONCLUSIVE"
+		identityInsufficient:          "INCONCLUSIVE"
+		sourceConflict:                "INCONCLUSIVE"
+		resolvedUnsupportedCandidate:  "REJECTED"
 		resolvedSourceClosedCandidate: "ADMITTED"
 	})
 	executorBoundary: close({
-		pythonProposes: true
-		cueQualifies: true
-		guacObserves: true
-		backendDefinesMeaning: false
+		pythonProposes:                  true
+		cueQualifies:                    true
+		guacObserves:                    true
+		backendDefinesMeaning:           false
 		provenanceWordingDefinesMeaning: false
 	})
 })

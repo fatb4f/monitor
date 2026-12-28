@@ -32,7 +32,7 @@ def encode(obj):
 
 def cue_export(definition, obj):
     return decode(subprocess.check_output(
-        ["cue", "export", "./monitoring/results", "json:", "-", "-d", definition],
+        [os.environ.get("CUE_BIN", "cue"), "export", "./monitoring/results", "json:", "-", "-d", definition],
         cwd=ROOT, input=encode(obj),
     ))
 

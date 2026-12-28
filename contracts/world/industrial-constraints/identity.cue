@@ -34,9 +34,9 @@ package industrialconstraints
 })
 
 #Entity: close({
-	kind:       "entity"
-	identity:   #CanonicalEntityIdentity
-	id:         identity.entityID
-	entityKind: identity.entityKind
+	kind:        "entity"
+	identity:    #CanonicalEntityIdentity
+	id:          identity.entityID
+	entityKind:  identity.entityKind
 	provenance?: #Provenance
 })

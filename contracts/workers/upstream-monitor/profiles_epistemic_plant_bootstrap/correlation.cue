@@ -40,9 +40,9 @@ epistemicPlantCorrelationContract: close({
 		"backend_realization",
 	]
 	conflictPolicy: close({
-		guacVsPinnedSource: "pinned_source_wins; unsupported resolved candidate is REJECTED"
-		conflictingPinnedSources: "INCONCLUSIVE"
+		guacVsPinnedSource:               "pinned_source_wins; unsupported resolved candidate is REJECTED"
+		conflictingPinnedSources:         "INCONCLUSIVE"
 		insufficientCoordinateResolution: "INCONCLUSIVE"
-		operationalFailure: "INCONCLUSIVE"
+		operationalFailure:               "INCONCLUSIVE"
 	})
 })

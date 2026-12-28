@@ -55,7 +55,7 @@ def _seal(candidate_fd, manifest, runs):
     if not re.fullmatch(r"[0-9]{8}T[0-9]{6}Z", run_id):
         raise ValueError("invalid native run ID")
     names = json.loads(subprocess.check_output(
-        ["cue", "export", AUTHORITY, "-e", "#EventWatchRunManifest.artifacts"], cwd=ROOT
+        [os.environ.get("CUE_BIN", "cue"), "export", AUTHORITY, "-e", "#EventWatchRunManifest.artifacts"], cwd=ROOT
     ))
     if manifest.get("artifacts") != names:
         raise ValueError("invalid event-watch artifact mapping")
@@ -72,7 +72,7 @@ def _seal(candidate_fd, manifest, runs):
         evidence = json.loads(artifacts["evidence"], object_pairs_hook=unique_object)
         payload = {"manifest": manifest, "evidence": evidence}
         qualified = subprocess.check_output(
-            ["cue", "export", AUTHORITY, "json:", "-", "-d", "#EventWatchSeal"],
+            [os.environ.get("CUE_BIN", "cue"), "export", AUTHORITY, "json:", "-", "-d", "#EventWatchSeal"],
             cwd=ROOT, input=json.dumps(payload, allow_nan=False).encode(),
         )
         if json.loads(qualified) != payload:

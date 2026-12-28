@@ -13,13 +13,13 @@ trainingScope: {
 	auditDate: "2026-12-03"
 	status:    "unverified-leads"
 	benchmarks: {
-		"pen-210": {provider: "OffSec", course: "PEN-210", credential: "OSWP", focus: "Wi-Fi"}
-		"sec617": {provider: "SANS", course: "SEC617", credential: "GIAC GAWN", focus: "Wi-Fi, BLE, RFID, NFC and SDR"}
-		"sec575": {provider: "SANS", course: "SEC575", credential: "GIAC GMOB", focus: "Android and iOS application security"}
-		"omse": {provider: "8kSec", course: "Offensive Mobile Reversing", credential: "OMSE", focus: "OS internals and ARM64"}
+		"pen-210":        {provider: "OffSec", course: "PEN-210", credential: "OSWP", focus: "Wi-Fi"}
+		"sec617":         {provider: "SANS", course: "SEC617", credential: "GIAC GAWN", focus: "Wi-Fi, BLE, RFID, NFC and SDR"}
+		"sec575":         {provider: "SANS", course: "SEC575", credential: "GIAC GMOB", focus: "Android and iOS application security"}
+		"omse":           {provider: "8kSec", course: "Offensive Mobile Reversing", credential: "OMSE", focus: "OS internals and ARM64"}
 		"iot-essentials": {provider: "OffSec", course: "IoT Essentials", badge: "learning badge", focus: "firmware and ARM"}
-		"sec556": {provider: "SANS", course: "SEC556", focus: "hardware interfaces, firmware, BLE, Zigbee and SDR"}
-		"mastg": {provider: "OWASP", guide: "MASTG", focus: "mobile application testing"}
+		"sec556":         {provider: "SANS", course: "SEC556", focus: "hardware interfaces, firmware, BLE, Zigbee and SDR"}
+		"mastg":          {provider: "OWASP", guide: "MASTG", focus: "mobile application testing"}
 	}
 	// Each domain has its own observable outcome. Course attendance, badges
 	// and certifications cannot satisfy these criteria.
@@ -48,9 +48,17 @@ trainingScope: {
 
 // Normalize to whole UTC seconds for comparable evidence windows.
 #TrainingEvidence: #Evidence & {url: #TrainingURL, observedAt: time.Time & =~"^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}Z$"}
-#TrainingSources: [#TrainingEvidence, ...#TrainingEvidence]
-#TrainingDomain: or([for k, _ in trainingScope.criteria {k}])
-#TrainingBenchmark: or([for k, _ in trainingScope.benchmarks {k}])
+#TrainingSources:  [#TrainingEvidence, ...#TrainingEvidence]
+#TrainingDomain: or([for k, _ in trainingScope.criteria {
+	// TODO(cue-fix): under the old semantics the embedding below closed the
+	// enclosing struct when the comprehension fired; it no longer does.
+	k...
+}])
+#TrainingBenchmark: or([for k, _ in trainingScope.benchmarks {
+	// TODO(cue-fix): under the old semantics the embedding below closed the
+	// enclosing struct when the comprehension fired; it no longer does.
+	k...
+}])
 
 // A primary document verifies what was published, not a learning outcome.
 // Proposals and marketing are insufficient evidence of shipped functionality.
@@ -113,7 +121,7 @@ trainingScope: {
 	status: "unknown" | "marketing" | "planned" | "experimental" | "deployed"
 	if status == "unknown" {reason: #TrainingText}
 	if status != "unknown" {
-		evidence:  #TrainingSources
+		evidence:  #TrainingSources...
 		mechanism: #TrainingText
 		execution: #AIIntegration.execution
 		benefit:   #TrainingText
@@ -129,13 +137,17 @@ trainingScope: {
 }
 
 #TrainingAssessment: {
-	domains: [#TrainingDomain, ...#TrainingDomain] & list.UniqueItems()
+	domains:    [#TrainingDomain, ...#TrainingDomain] & list.UniqueItems()
 	benchmarks: [...#TrainingBenchmark] & list.UniqueItems()
-	maturity: #Development.status
+	maturity:   #Development.status
 	if maturity == "established" || maturity == "emerging" {
-		_observed: true & list.Contains([for f in findings {f.basis}], "verified-observation")
+		_observed: true & list.Contains([for f in findings {
+			// TODO(cue-fix): under the old semantics the embedding below closed the
+			// enclosing struct when the comprehension fired; it no longer does.
+			f.basis...
+		}], "verified-observation")
 	}
-	stage: "proposed" | "merged" | "released" | "production-ready" | "unknown"
+	stage:    "proposed" | "merged" | "released" | "production-ready" | "unknown"
 	findings: [#TrainingClaim, ...#TrainingClaim]
 	if stage == "merged" {merge: #TrainingEvidence & {kind: "repository"}}
 	if stage == "released" || stage == "production-ready" {
@@ -144,9 +156,9 @@ trainingScope: {
 	if stage == "production-ready" {qualification: #TrainingEvidence & {kind: "benchmark"}}
 	momentum:          #TrainingTrend
 	functionalQuality: #TrainingText
-	ai: {native: #TrainingAI, plugin: #TrainingAI, development: #TrainingAI, infrastructure: #TrainingAI}
-	forecasts: [...{
-		#Forecast
+	ai:                {native: #TrainingAI, plugin: #TrainingAI, development: #TrainingAI, infrastructure: #TrainingAI}
+	forecasts: [...__closeAll({
+		#Forecast...
 		basis:       "inferred"
 		claim:       #TrainingText
 		evidence:    #TrainingSources
@@ -155,7 +167,7 @@ trainingScope: {
 		revisitAt:   #TrainingEvidence.observedAt
 		// Revisit after the supporting evidence, preserving forecasts for calibration.
 		_future: [for e in evidence {valid: true & (e.observedAt < revisitAt)}]
-	}]
+	})]
 	competencies: [_, ...] & [...{
 		domain:    #TrainingDomain
 		_inScope:  true & list.Contains(domains, domain)
@@ -163,12 +175,12 @@ trainingScope: {
 		status:    "curriculum-only" | "demonstrated" | "gap"
 		evidence:  #TrainingSources
 		if status == "demonstrated" {
-			lab!:               trainingScope.lab
-			authorizationBasis: "owned" | "explicit-permission"
+			lab!:                  trainingScope.lab
+			authorizationBasis:    "owned" | "explicit-permission"
 			authorizationEvidence: #TrainingEvidence & {kind: "specification" | "benchmark"}
-			artifact: #TrainingEvidence & {kind: "benchmark"}
-			reproduction: #TrainingText
-			result:       #TrainingText
+			artifact:              #TrainingEvidence & {kind: "benchmark"}
+			reproduction:          #TrainingText
+			result:                #TrainingText
 		}
 	}]
 }
@@ -178,35 +190,51 @@ trainingScope: {
 	snapshot: #Landscape & {
 		id: #TrainingID
 		projects: [_, ...] & [...{
-			repository: #TrainingURL
+			repository:   #TrainingURL
 			developments: [...{evidence: #TrainingSources}]
 			compatibility: #Compatibility & {
 				classification: _
 				rationale:      #TrainingText
-				evidence: [...#TrainingEvidence]
-				if classification != "unknown" {evidence: #TrainingSources}
+				evidence:       [...#TrainingEvidence]
+				if classification != "unknown" {evidence: #TrainingSources...}
 			}
 			// Detailed AI and scenarios live in the assessment only.
-			ai?: []
+			ai?:        []
 			forecasts?: []
 		}]
 		convergence?: [...{evidence: #TrainingSources}]
 	}
-	_unique: true & list.UniqueItems([for p in snapshot.projects {p.id}])
+	_unique: true & list.UniqueItems([for p in snapshot.projects {
+		// TODO(cue-fix): under the old semantics the embedding below closed the
+		// enclosing struct when the comprehension fired; it no longer does.
+		p.id...
+	}])
 	training: {
 		version: "1.0.0"
-		offers: [...#TrainingOffer]
+		offers:  [...#TrainingOffer]
 		// Never silently drop an audit lead or infer an absent offering.
 		benchmarkGaps: {[#TrainingBenchmark]: #TrainingText}
-		projects: close({for p in snapshot.projects {(p.id): #TrainingAssessment}})
+		projects:      close({for p in snapshot.projects {(p.id): #TrainingAssessment...}})
 		// Defer completeness checks until a concrete snapshot is supplied.
 		if snapshot.observedAt != "" {
 			_coverage: [for key, _ in trainingScope.benchmarks {
-				reviewed: true & (list.Contains([for o in offers {o.benchmark}], key) !=
-					list.Contains([for k, _ in benchmarkGaps {k}], key))
+				reviewed: true & (list.Contains([for o in offers {
+					// TODO(cue-fix): under the old semantics the embedding below closed the
+					// enclosing struct when the comprehension fired; it no longer does.
+					o.benchmark...
+				}], key) !=
+					list.Contains([for k, _ in benchmarkGaps {
+						// TODO(cue-fix): under the old semantics the embedding below closed the
+						// enclosing struct when the comprehension fired; it no longer does.
+						k...
+					}], key))
 			}]
 			_domains: [for d, _ in trainingScope.criteria {
-				covered: true & list.Contains([for _, p in projects for c in p.competencies {c.domain}], d)
+				covered: true & list.Contains([for _, p in projects for c in p.competencies {
+					// TODO(cue-fix): under the old semantics the embedding below closed the
+					// enclosing struct when the comprehension fired; it no longer does.
+					c.domain...
+				}], d)
 			}]
 		}
 	}

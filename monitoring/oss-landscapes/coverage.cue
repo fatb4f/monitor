@@ -12,6 +12,9 @@ _records: _ @embed(glob=*/registration.json)
 _records: [string]: oss.#Registration
 landscapes: {
 	for path, record in _records {
-		(strings.TrimSuffix(path, "/registration.json")): record
+		// NOTE(cue-fix): the spread operator below may not be needed: it only matters
+		// if the value is a closed struct, or closes a nested struct at a path which
+		// the enclosing struct also declares.
+		(strings.TrimSuffix(path, "/registration.json")): record...
 	}
 }

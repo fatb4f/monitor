@@ -2,7 +2,7 @@ package state
 
 import unit "github.com/fatb4f/monitor/contracts:unit"
 
-#NonEmptyString: string & != ""
+#NonEmptyString: string & !=""
 #RunID:          string & =~"^[0-9]{8}T[0-9]{6}Z$"
 #SHA256:         string & =~"^sha256:[0-9a-f]{64}$"
 
@@ -52,8 +52,8 @@ import unit "github.com/fatb4f/monitor/contracts:unit"
 
 #ComparisonState:
 	#BootstrapComparisonState |
-	#ComparableComparisonState |
-	#InvalidatedComparisonState
+		#ComparableComparisonState |
+		#InvalidatedComparisonState
 
 #BaselinePointer: close({
 	apiVersion: "factory.comparison-state.baseline/v1"

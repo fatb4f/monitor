@@ -9,11 +9,11 @@ package state
 })
 
 #AnalyticalSourceRef: close({
-	id:            #NonEmptyString
+	id:             #NonEmptyString
 	snapshotDigest: #SHA256
-	semanticRef?:  #SemanticRef
-	provenance:    [#NonEmptyString, ...#NonEmptyString]
-	admissibility: #AnalyticalAdmissibility
+	semanticRef?:   #SemanticRef
+	provenance:     [#NonEmptyString, ...#NonEmptyString]
+	admissibility:  #AnalyticalAdmissibility
 })
 
 #AnalyticalGrain: close({
@@ -23,21 +23,21 @@ package state
 
 #OperationKind:
 	"project" |
-	"rename" |
-	"filter" |
-	"join" |
-	"semi-join" |
-	"anti-join" |
-	"distinct" |
-	"union" |
-	"intersect" |
-	"difference" |
-	"group" |
-	"aggregate" |
-	"grain-change" |
-	"order" |
-	"window" |
-	"derive"
+		"rename" |
+		"filter" |
+		"join" |
+		"semi-join" |
+		"anti-join" |
+		"distinct" |
+		"union" |
+		"intersect" |
+		"difference" |
+		"group" |
+		"aggregate" |
+		"grain-change" |
+		"order" |
+		"window" |
+		"derive"
 
 #ProjectOperation: close({
 	kind:   "project"
@@ -113,8 +113,8 @@ package state
 })
 
 #AggregateMeasure: close({
-	id:    #NonEmptyString
-	op:    "count" | "sum" | "min" | "max" | "mean"
+	id:     #NonEmptyString
+	op:     "count" | "sum" | "min" | "max" | "mean"
 	field?: #NonEmptyString
 })
 
@@ -147,8 +147,8 @@ package state
 #WindowOperation: close({
 	kind:        "window"
 	partitionBy: [...#NonEmptyString]
-	orderBy:    [#OrderKey, ...#OrderKey]
-	functions:  [#WindowFunction, ...#WindowFunction]
+	orderBy:     [#OrderKey, ...#OrderKey]
+	functions:   [#WindowFunction, ...#WindowFunction]
 })
 
 #DerivedExpression: close({
@@ -164,21 +164,21 @@ package state
 
 #RelationalOperation:
 	#ProjectOperation |
-	#RenameOperation |
-	#FilterOperation |
-	#JoinOperation |
-	#SemiJoinOperation |
-	#AntiJoinOperation |
-	#DistinctOperation |
-	#UnionOperation |
-	#IntersectOperation |
-	#DifferenceOperation |
-	#GroupOperation |
-	#AggregateOperation |
-	#GrainChangeOperation |
-	#OrderOperation |
-	#WindowOperation |
-	#DeriveOperation
+		#RenameOperation |
+		#FilterOperation |
+		#JoinOperation |
+		#SemiJoinOperation |
+		#AntiJoinOperation |
+		#DistinctOperation |
+		#UnionOperation |
+		#IntersectOperation |
+		#DifferenceOperation |
+		#GroupOperation |
+		#AggregateOperation |
+		#GrainChangeOperation |
+		#OrderOperation |
+		#WindowOperation |
+		#DeriveOperation
 
 #AnalyticalRequest: close({
 	apiVersion: #AnalyticsIRSchema
@@ -195,11 +195,11 @@ package state
 })
 
 #RelationalPlan: close({
-	apiVersion: #AnalyticsIRSchema
-	kind:       "RelationalPlan"
-	id:         #NonEmptyString
-	request:    #AnalyticalRequest
-	steps:      [#RelationalOperation, ...#RelationalOperation]
+	apiVersion:  #AnalyticsIRSchema
+	kind:        "RelationalPlan"
+	id:          #NonEmptyString
+	request:     #AnalyticalRequest
+	steps:       [#RelationalOperation, ...#RelationalOperation]
 	outputGrain: #AnalyticalGrain
 	provenance:  #PlanProvenance
 })

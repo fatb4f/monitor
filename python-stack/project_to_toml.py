@@ -1,6 +1,7 @@
 """Project a concrete independent CUE profile with the native TOML encoder."""
 
 import argparse
+import os
 from pathlib import Path
 import subprocess
 from tempfile import NamedTemporaryFile
@@ -27,9 +28,9 @@ def run(mode: str, module: Path, project: str) -> None:
         if source.is_symlink() or not source.is_file():
             raise ValueError("project CUE inputs must be regular files")
     package = "./" + relative.as_posix()
-    subprocess.run(["cue", "vet", "-c", package, "-"], input=CONSTRAINT, cwd=root, check=True)
+    subprocess.run([os.environ.get("CUE_BIN", "cue"), "vet", "-c", package, "-"], input=CONSTRAINT, cwd=root, check=True)
     rendered = subprocess.check_output(
-        ["cue", "export", package, "-", "-e", "profile.output", "--out", "toml"],
+        [os.environ.get("CUE_BIN", "cue"), "export", package, "-", "-e", "profile.output", "--out", "toml"],
         input=CONSTRAINT, cwd=root
     )
     if mode == "check":

@@ -39,9 +39,9 @@ fixture: catalog.#NormalizedSnapshot & {
 			name:        "Café Aquin"
 			status:      "active"
 			primary_url: "https://portailetudiant.uqam.ca/implication/cafes-etudiants/"
-			location: {room: "A-2030"}
-			audiences: ["student"]
-			evidence: ["obs:student-cafes"]
+			location:    {room: "A-2030"}
+			audiences:   ["student"]
+			evidence:    ["obs:student-cafes"]
 		},
 	]
 	relations: []

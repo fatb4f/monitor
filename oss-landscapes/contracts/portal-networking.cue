@@ -14,18 +14,22 @@ import (
 portalScope: {
 	id: #PortalID
 	projects: {
-		portal: {name: "PORTAL", focus: "Historical OpenWrt/Tor design and obsolete dependencies"}
-		openwrt: {name: "OpenWrt", focus: "ubus, UCI, firewall and package interfaces"}
-		tor: {name: "Tor", focus: "C Tor control protocol, events and SOCKS"}
-		arti: {name: "Arti", focus: "Arti RPC and SOCKS, independently of C Tor"}
-		wireguard: {name: "WireGuard", focus: "wg userspace tools and Linux generic netlink UAPI"}
+		portal:       {name: "PORTAL", focus: "Historical OpenWrt/Tor design and obsolete dependencies"}
+		openwrt:      {name: "OpenWrt", focus: "ubus, UCI, firewall and package interfaces"}
+		tor:          {name: "Tor", focus: "C Tor control protocol, events and SOCKS"}
+		arti:         {name: "Arti", focus: "Arti RPC and SOCKS, independently of C Tor"}
+		wireguard:    {name: "WireGuard", focus: "wg userspace tools and Linux generic netlink UAPI"}
 		modemmanager: {name: "ModemManager", focus: "D-Bus object model, signals and libmm-glib"}
-		pyroute2: {name: "pyroute2", focus: "Python netlink APIs, message schemas and async compatibility"}
-		stem: {name: "Stem", focus: "Python Tor controller, events and supported Python versions"}
+		pyroute2:     {name: "pyroute2", focus: "Python netlink APIs, message schemas and async compatibility"}
+		stem:         {name: "Stem", focus: "Python Tor controller, events and supported Python versions"}
 	}
 }
 
-#PortalProjectID: or([for id, _ in portalScope.projects {id}])
+#PortalProjectID: or([for id, _ in portalScope.projects {
+	// TODO(cue-fix): under the old semantics the embedding below closed the
+	// enclosing struct when the comprehension fired; it no longer does.
+	id...
+}])
 #PortalText: string & =~"[^[:space:]]"
 #PortalEvidence: #Evidence & {
 	url:        string & =~"^https://[^/[:space:]]+/[^[:space:]]+$"
@@ -47,12 +51,15 @@ portalScope: {
 			name:       portalScope.projects[id].name
 			repository: string
 			if id != "wireguard" {
-				_identity: id & strings.ToLower(path.Base(repository))
+				// NOTE(cue-fix): the spread operator below may not be needed: it only matters
+				// if the value is a closed struct, or closes a nested struct at a path which
+				// the enclosing struct also declares.
+				_identity: (id & strings.ToLower(path.Base(repository)))...
 			}
 			if id == "wireguard" {
 				_identity: "wireguard-tools" & path.Base(repository)
 			}
-			developments: [...{evidence: #PortalSources}]
+			developments:  [...{evidence: #PortalSources}]
 			compatibility: #Compatibility & {rationale: #PortalText, evidence: #PortalSources}
 		}]
 	}
@@ -65,19 +72,23 @@ portalScope: {
 					linuxRepository: string & =~"/wireguard-linux$"
 				}
 				maintenance: {
-					#PortalFinding
+					#PortalFinding...
 					if key == "portal" {status: "historical"}
 					if key != "portal" {status: "active" | "limited" | "unmaintained" | "archived" | "unknown"}
 				}
-				security:     #PortalFinding
-				interfaces:   #PortalFinding
-				pythonImpact: #PortalText
+				security:     #PortalFinding...
+				interfaces:   #PortalFinding...
+				pythonImpact: #PortalText...
 			}
 		}})
 	}
 	if snapshot.observedAt != "" {
 		_coverage: [for key, _ in portalScope.projects {
-			count: 1 & len([for p in snapshot.projects if p.id == key {p}])
+			count: 1 & len([for p in snapshot.projects if p.id == key {
+				// TODO(cue-fix): under the old semantics the embedding below closed the
+				// enclosing struct when the comprehension fired; it no longer does.
+				p...
+			}])
 		}]
 	}
 }

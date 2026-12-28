@@ -6,27 +6,27 @@ package industrialconstraints
 
 #IndustrialSurface:
 	"semiconductors" |
-	"advanced-packaging" |
-	"cleanrooms" |
-	"ai-compute" |
-	"transformers-switchgear" |
-	"electricity-grid" |
-	"critical-minerals"
+		"advanced-packaging" |
+		"cleanrooms" |
+		"ai-compute" |
+		"transformers-switchgear" |
+		"electricity-grid" |
+		"critical-minerals"
 
 #InstitutionScope:
 	"government-of-canada" |
-	"government-of-quebec" |
-	"hydro-quebec" |
-	"nrc" |
-	"nserc" |
-	"ised" |
-	"nrcan" |
-	"c2mi" |
-	"cmc"
+		"government-of-quebec" |
+		"hydro-quebec" |
+		"nrc" |
+		"nserc" |
+		"ised" |
+		"nrcan" |
+		"c2mi" |
+		"cmc"
 
-#SelectionClass: "selected-universities" | "selected-operators-suppliers"
-#ExecutionPhase: "event-watch" | "relational-pipeline"
-#EventWatchOutcome: "events_observed" | "no_material_events" | "source_gap"
+#SelectionClass:            "selected-universities" | "selected-operators-suppliers"
+#ExecutionPhase:            "event-watch" | "relational-pipeline"
+#EventWatchOutcome:         "events_observed" | "no_material_events" | "source_gap"
 #RelationalPipelineOutcome: "admitted" | "rejected" | "coverage_gap"
 
 #Scope: close({
@@ -45,27 +45,27 @@ package industrialconstraints
 })
 
 #EventWatchExecution: close({
-	phase:                         "event-watch"
-	admittedState:                 "source-qualified-event-bundles"
-	sourceQualifiedEventTracking:  true
-	relationalProjectionRequired:  false
-	canonicalIdentityRequired:     false
-	graphQualificationEnabled:     false
-	constraintQualificationEnabled: false
+	phase:                             "event-watch"
+	admittedState:                     "source-qualified-event-bundles"
+	sourceQualifiedEventTracking:      true
+	relationalProjectionRequired:      false
+	canonicalIdentityRequired:         false
+	graphQualificationEnabled:         false
+	constraintQualificationEnabled:    false
 	industrialSignalsSnapshotRequired: false
-	outcomes: ["events_observed", "no_material_events", "source_gap"]
+	outcomes:                          ["events_observed", "no_material_events", "source_gap"]
 })
 
 #RelationalPipelineExecution: close({
-	phase:                         "relational-pipeline"
-	admittedState:                 "relational"
-	sourceQualifiedEventTracking:  true
-	relationalProjectionRequired:  true
-	canonicalIdentityRequired:     true
-	graphQualificationEnabled:     true
-	constraintQualificationEnabled: true
+	phase:                             "relational-pipeline"
+	admittedState:                     "relational"
+	sourceQualifiedEventTracking:      true
+	relationalProjectionRequired:      true
+	canonicalIdentityRequired:         true
+	graphQualificationEnabled:         true
+	constraintQualificationEnabled:    true
 	industrialSignalsSnapshotRequired: true
-	outcomes: ["admitted", "rejected", "coverage_gap"]
+	outcomes:                          ["admitted", "rejected", "coverage_gap"]
 })
 
 #Contract: close({

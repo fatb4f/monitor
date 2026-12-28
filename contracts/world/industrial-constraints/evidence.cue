@@ -2,13 +2,13 @@ package industrialconstraints
 
 #EvidenceClass:
 	"source-record" |
-	"measurement" |
-	"event-observation" |
-	"event" |
-	"relation" |
-	"correlation" |
-	"institutional-response" |
-	"coverage-gap"
+		"measurement" |
+		"event-observation" |
+		"event" |
+		"relation" |
+		"correlation" |
+		"institutional-response" |
+		"coverage-gap"
 
 #EvidenceItem: close({
 	record: #RecordRef

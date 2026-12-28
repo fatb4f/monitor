@@ -2,34 +2,34 @@ package state
 
 import unit "github.com/fatb4f/monitor/contracts:unit"
 
-#TrackerSchema: "factory.tracker/v1"
-#TrackerOrigin: "engineering-intent" | "evidence-derived"
-#TrackerState: "backlog" | "ready" | "in-progress" | "blocked" | "done" | "suppressed"
+#TrackerSchema:   "factory.tracker/v1"
+#TrackerOrigin:   "engineering-intent" | "evidence-derived"
+#TrackerState:    "backlog" | "ready" | "in-progress" | "blocked" | "done" | "suppressed"
 #TrackerPriority: "p0" | "p1" | "p2" | "p3"
 
 #TrackedEntityKind:
 	"graph" |
-	"substrate" |
-	"project" |
-	"worker" |
-	"profile" |
-	"contract" |
-	"adapter" |
-	"runtime"
+		"substrate" |
+		"project" |
+		"worker" |
+		"profile" |
+		"contract" |
+		"adapter" |
+		"runtime"
 
 #EngineeringWorkClass:
 	"architecture" |
-	"schema" |
-	"realization" |
-	"projection" |
-	"adapter" |
-	"integration" |
-	"qualification" |
-	"migration" |
-	"documentation" |
-	"investigation"
+		"schema" |
+		"realization" |
+		"projection" |
+		"adapter" |
+		"integration" |
+		"qualification" |
+		"migration" |
+		"documentation" |
+		"investigation"
 
-#Slug: string & =~"^[a-z0-9]+(?:-[a-z0-9]+)*$"
+#Slug:     string & =~"^[a-z0-9]+(?:-[a-z0-9]+)*$"
 #EntityID: string & =~"^[a-z0-9]+(?:[._/-][a-z0-9]+)*$"
 #IssueKey: string & =~"^(engineering|evidence):[a-z0-9][a-z0-9._:/-]*$"
 
@@ -44,7 +44,7 @@ import unit "github.com/fatb4f/monitor/contracts:unit"
 })
 
 #IssueDependency: close({
-	key: #IssueKey
+	key:      #IssueKey
 	relation: "depends-on" | "blocks" | "blocked-by" | "projects-to" | "implements" | "consumes"
 })
 
@@ -81,10 +81,10 @@ import unit "github.com/fatb4f/monitor/contracts:unit"
 	priority:  #TrackerPriority
 	objective: #NonEmptyString
 
-	authority: [#AuthorityRef, ...#AuthorityRef]
+	authority:     [#AuthorityRef, ...#AuthorityRef]
 	dependencies?: [...#IssueDependency]
-	acceptance: [#AcceptanceCriterion, ...#AcceptanceCriterion]
-	references?: [...#TrackerReference]
+	acceptance:    [#AcceptanceCriterion, ...#AcceptanceCriterion]
+	references?:   [...#TrackerReference]
 })
 
 #EvidenceDerivedIssue: close({
@@ -110,7 +110,7 @@ import unit "github.com/fatb4f/monitor/contracts:unit"
 	})
 
 	dependencies?: [...#IssueDependency]
-	references?: [...#TrackerReference]
+	references?:   [...#TrackerReference]
 })
 
 #TrackerIssue: #EngineeringWorkIssue | #EvidenceDerivedIssue

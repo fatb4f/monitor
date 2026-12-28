@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import json
+import os
 from pathlib import Path
 import subprocess
 from typing import Any
@@ -14,7 +15,7 @@ NLP_DIR = Path(__file__).resolve().parent
 def load_activation_manifest(root: Path = ROOT) -> dict[str, Any]:
     """Export the CUE-validated 15-leaf activation and source manifest."""
     raw = subprocess.check_output(
-        ["cue", "export", "./monitoring/nlp", "-e", "activation", "--out", "json"],
+        [os.environ.get("CUE_BIN", "cue"), "export", "./monitoring/nlp", "-e", "activation", "--out", "json"],
         cwd=root,
     )
     return json.loads(raw)

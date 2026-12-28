@@ -2,25 +2,25 @@ package industrialconstraints
 
 #ConstraintState:
 	"unknown" |
-	"latent" |
-	"emerging" |
-	"binding" |
-	"relieving" |
-	"resolved"
+		"latent" |
+		"emerging" |
+		"binding" |
+		"relieving" |
+		"resolved"
 
 #ConstraintMechanism:
 	"capacity" |
-	"lead-time" |
-	"input-availability" |
-	"energy" |
-	"infrastructure" |
-	"logistics" |
-	"workforce" |
-	"capital" |
-	"regulation" |
-	"technology"
+		"lead-time" |
+		"input-availability" |
+		"energy" |
+		"infrastructure" |
+		"logistics" |
+		"workforce" |
+		"capital" |
+		"regulation" |
+		"technology"
 
-#Confidence: "low" | "moderate" | "high"
+#Confidence:      "low" | "moderate" | "high"
 #ConstraintBasis: "single-observation" | "multi-record-correlation"
 
 #RelationRef: close({

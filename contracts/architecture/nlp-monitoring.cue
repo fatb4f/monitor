@@ -29,60 +29,60 @@ import (
 
 #Wave1LeafID:
 	"industrial-signals" |
-	"industrial-constraints" |
-	"engineering-signals" |
-	"canada-clean-energy" |
-	"canada-climate-readiness" |
-	"financial-signals"
+		"industrial-constraints" |
+		"engineering-signals" |
+		"canada-clean-energy" |
+		"canada-climate-readiness" |
+		"financial-signals"
 
 #SourceDomainCategory:
 	"government-policy" |
-	"financial-business" |
-	"engineering-industrial"
+		"financial-business" |
+		"engineering-industrial"
 
 #PriorityTheme:
 	"ai" |
-	"climate-readiness" |
-	"clean-energy" |
-	"electronics-repurposing" |
-	"r-and-d" |
-	"grid-power" |
-	"advanced-packaging" |
-	"critical-minerals"
+		"climate-readiness" |
+		"clean-energy" |
+		"electronics-repurposing" |
+		"r-and-d" |
+		"grid-power" |
+		"advanced-packaging" |
+		"critical-minerals"
 
 #SourceConnectorKind:
 	"json-feed" |
-	"atom-rss" |
-	"csv-bulk" |
-	"html-announcement" |
-	"world-manifest" |
-	"fixture-bundle"
+		"atom-rss" |
+		"csv-bulk" |
+		"html-announcement" |
+		"world-manifest" |
+		"fixture-bundle"
 
 #AdmissionRole:
 	"primary-record" |
-	"asserted-event" |
-	"measurement" |
-	"discovery-only"
+		"asserted-event" |
+		"measurement" |
+		"discovery-only"
 
 #AdmittedEvidenceBasis:
 	"primary-technical-source" |
-	"institutional-pilot-record" |
-	"manufacturer-release"
+		"institutional-pilot-record" |
+		"manufacturer-release"
 
 #EngineeringSurfaceTag:
 	"power-systems" |
-	"power-electronics" |
-	"semiconductors" |
-	"advanced-packaging" |
-	"thermal-management" |
-	"energy-storage" |
-	"grid-control" |
-	"materials" |
-	"manufacturing-process" |
-	"cleanrooms" |
-	"compute-infrastructure" |
-	"sensing-controls" |
-	"electronics-repurposing"
+		"power-electronics" |
+		"semiconductors" |
+		"advanced-packaging" |
+		"thermal-management" |
+		"energy-storage" |
+		"grid-control" |
+		"materials" |
+		"manufacturing-process" |
+		"cleanrooms" |
+		"compute-infrastructure" |
+		"sensing-controls" |
+		"electronics-repurposing"
 
 #SourceSpec: close({
 	id:            #CatalogID
@@ -110,7 +110,7 @@ import (
 	sourceIDs:         [...#CatalogID]
 	pocHandoffAllowed: bool
 	if wave == "wave-1" {
-		leafID: #Wave1LeafID
+		leafID: #Wave1LeafID...
 	}
 	if wave == "deferred" {
 		pocHandoffAllowed: false
@@ -123,12 +123,24 @@ import (
 	leaves:     [#LeafActivationEntry, ...#LeafActivationEntry]
 	sources:    [#SourceSpec, ...#SourceSpec]
 
-	let leafIDs = [for l in leaves {l.leafID}]
-	let sourceIDs = [for s in sources {s.id}]
-	let wave1 = [for l in leaves if l.wave == "wave-1" {l.leafID}]
-	_uniqueLeaves:   true & list.UniqueItems(leafIDs)
-	_uniqueSources:  true & list.UniqueItems(sourceIDs)
-	_hasWave1:       true & (len(wave1) > 0)
+	let leafIDs = [for l in leaves {
+		// TODO(cue-fix): under the old semantics the embedding below closed the
+		// enclosing struct when the comprehension fired; it no longer does.
+		l.leafID...
+	}]
+	let sourceIDs = [for s in sources {
+		// TODO(cue-fix): under the old semantics the embedding below closed the
+		// enclosing struct when the comprehension fired; it no longer does.
+		s.id...
+	}]
+	let wave1 = [for l in leaves if l.wave == "wave-1" {
+		// TODO(cue-fix): under the old semantics the embedding below closed the
+		// enclosing struct when the comprehension fired; it no longer does.
+		l.leafID...
+	}]
+	_uniqueLeaves:  true & list.UniqueItems(leafIDs)
+	_uniqueSources: true & list.UniqueItems(sourceIDs)
+	_hasWave1:      true & (len(wave1) > 0)
 	_leafSourcesExist: [for l in leaves for sid in l.sourceIDs {
 		exists: true & list.Contains(sourceIDs, sid)
 	}]
@@ -154,17 +166,18 @@ import (
 	language:       "en" | "fr" | "bilingual"
 	rawSHA256:      #SHA256Hex
 	admissionRole:  #AdmissionRole
-	metadata?:      [string]: string | number | bool
+	metadata?: [string]: string | number | bool
 })
 
-#IngestionAttempt: A={
-	sourceID:      #CatalogID
-	channel:       #CatalogText
-	connector:     #SourceConnectorKind
-	attemptedAt:   time.Time
-	outcome:       "acquired" | "empty" | "unavailable" | "inaccessible" | "parse-error"
-	itemCount:     int & >=0
-	errorDetail?:  #CatalogText
+#IngestionAttempt: {
+	let A = self
+	sourceID:     #CatalogID
+	channel:      #CatalogText
+	connector:    #SourceConnectorKind
+	attemptedAt:  time.Time
+	outcome:      "acquired" | "empty" | "unavailable" | "inaccessible" | "parse-error"
+	itemCount:    int & >=0
+	errorDetail?: #CatalogText
 	if A.outcome == "acquired" {
 		itemCount: >0
 	}
@@ -173,7 +186,7 @@ import (
 	}
 	if A.outcome != "acquired" && A.outcome != "empty" {
 		itemCount:    0
-		errorDetail!: #CatalogText
+		errorDetail!: #CatalogText...
 	}
 }
 
@@ -189,7 +202,8 @@ import (
 	_uniqueAffected:  true & list.UniqueItems(affectsSignalIDs)
 })
 
-#IngestionBatch: B={
+#IngestionBatch: {
+	let B = self
 	schemaVersion: "factory.nlp-ingestion/v1"
 	runID:         #NLPRunID
 	capturedAt:    time.Time
@@ -197,22 +211,39 @@ import (
 	items:         [...#RawEventRecord]
 	coverageGaps:  [...#CoverageGapReport]
 
-	_validRunID:  time.Parse("20060102T150405Z", B.runID)
-	_uniqueRaw:   true & list.UniqueItems([for item in items {item.rawID}])
-	_uniqueGaps:  true & list.UniqueItems([for g in coverageGaps {g.gapID}])
-	let attemptSources = [for a in attempts {a.sourceID}]
+	_validRunID: time.Parse("20060102T150405Z", B.runID)
+	_uniqueRaw: true & list.UniqueItems([for item in items {
+		// TODO(cue-fix): under the old semantics the embedding below closed the
+		// enclosing struct when the comprehension fired; it no longer does.
+		item.rawID...
+	}])
+	_uniqueGaps: true & list.UniqueItems([for g in coverageGaps {
+		// TODO(cue-fix): under the old semantics the embedding below closed the
+		// enclosing struct when the comprehension fired; it no longer does.
+		g.gapID...
+	}])
+	let attemptSources = [for a in attempts {
+		// TODO(cue-fix): under the old semantics the embedding below closed the
+		// enclosing struct when the comprehension fired; it no longer does.
+		a.sourceID...
+	}]
 	_itemsHaveAttempt: [for item in items {
 		recorded: true & list.Contains(attemptSources, item.sourceID)
 	}]
 	_failedAttemptsHaveGap: [for a in attempts if a.outcome != "acquired" && a.outcome != "empty" {
-		let matching = [for g in coverageGaps if g.sourceID != _|_ && g.sourceID == a.sourceID {g}]
+		let matching = [for g in coverageGaps if g.sourceID != _|_ && g.sourceID == a.sourceID {
+			// TODO(cue-fix): under the old semantics the embedding below closed the
+			// enclosing struct when the comprehension fired; it no longer does.
+			g...
+		}]
 		recorded: true & (len(matching) > 0)
 	}]
 }
 
 // Stage 2: Custom NLP deduplication, classification, and structured extraction
 
-#EvidenceSpan: S={
+#EvidenceSpan: {
+	let S = self
 	quote:     #CatalogText
 	sourceURL: #HTTPURL
 	rawID:     #CatalogID
@@ -229,14 +260,14 @@ import (
 })
 
 #FundingCapitalSignal: close({
-	program?:           #CatalogText
-	instrument:         "grant" | "contribution" | "tax-credit" | "loan" | "loan-guarantee" | "equity" | "procurement" | "private-capital" | "partnership" | "other-public-support"
+	program?:   #CatalogText
+	instrument: "grant" | "contribution" | "tax-credit" | "loan" | "loan-guarantee" | "equity" | "procurement" | "private-capital" | "partnership" | "other-public-support"
 	amount?: close({
 		value:        number & >0
 		currency:     string & =~"^[A-Z]{3}$"
 		approximate?: bool
 	})
-	announcedDate?:     #TimestampOrDay
+	announcedDate?: #TimestampOrDay
 	// Structurally enforces engineering-pocs authority: funding raises priority
 	// weight only and never substitutes for technical mechanism or problem proof.
 	priorityWeightOnly: true
@@ -259,7 +290,8 @@ import (
 	epistemicState: "observed-bottleneck" | "reported-risk" | "follow-through-gap"
 })
 
-#CanonicalEventCluster: C={
+#CanonicalEventCluster: {
+	let C = self
 	clusterID:         #CatalogID
 	canonicalHeadline: #CatalogText
 	primaryRawID:      #CatalogID
@@ -271,22 +303,23 @@ import (
 	_primaryInMembers: true & list.Contains(C.memberRawIDs, C.primaryRawID)
 }
 
-#NLPSignalRecord: R={
-	signalID:                  #CatalogID
-	clusterID:                 #CatalogID
-	runID:                     #NLPRunID
-	leafIDs:                   [#CatalogID, ...#CatalogID]
-	themes:                    [#PriorityTheme, ...#PriorityTheme]
-	headline:                  #CatalogText
-	entities:                  [#ExtractedEntity, ...#ExtractedEntity]
+#NLPSignalRecord: {
+	let R = self
+	signalID:                   #CatalogID
+	clusterID:                  #CatalogID
+	runID:                      #NLPRunID
+	leafIDs:                    [#CatalogID, ...#CatalogID]
+	themes:                     [#PriorityTheme, ...#PriorityTheme]
+	headline:                   #CatalogText
+	entities:                   [#ExtractedEntity, ...#ExtractedEntity]
 	funding_or_capital_signal?: #FundingCapitalSignal
-	engineering_mechanism?:    #EngineeringMechanism
-	reality_constraints:       [...#RealityConstraint]
-	choke_points:              [...#CatalogText]
-	evidence_spans:            [#EvidenceSpan, ...#EvidenceSpan]
-	disposition:               "track" | "investigate" | "poc-candidate" | "low-relevance"
-	priorityScore:             number & >=0 & <=100
-	coverageGapIDs:            [...#CatalogID]
+	engineering_mechanism?:     #EngineeringMechanism
+	reality_constraints:        [...#RealityConstraint]
+	choke_points:               [...#CatalogText]
+	evidence_spans:             [#EvidenceSpan, ...#EvidenceSpan]
+	disposition:                "track" | "investigate" | "poc-candidate" | "low-relevance"
+	priorityScore:              number & >=0 & <=100
+	coverageGapIDs:             [...#CatalogID]
 
 	_uniqueLeaves: true & list.UniqueItems(R.leafIDs)
 	_uniqueThemes: true & list.UniqueItems(R.themes)
@@ -297,19 +330,32 @@ import (
 	// non-funding reality constraint + choke point grounded in evidence spans
 	// are required.
 	if R.disposition == "poc-candidate" {
-		engineering_mechanism!: #EngineeringMechanism
+		engineering_mechanism!: #EngineeringMechanism...
 		reality_constraints:    [#RealityConstraint, ...#RealityConstraint]
 		choke_points:           [#CatalogText, ...#CatalogText]
-		let technicalConstraints = [for c in R.reality_constraints if c.category != "capital-follow-through" {c}]
+		let technicalConstraints = [for c in R.reality_constraints if c.category != "capital-follow-through" {
+			// TODO(cue-fix): under the old semantics the embedding below closed the
+			// enclosing struct when the comprehension fired; it no longer does.
+			c...
+		}]
 		_hasTechnicalConstraint: true & (len(technicalConstraints) > 0)
-		let mechSpans = [for s in R.evidence_spans if s.field == "engineering_mechanism" {s}]
-		let constraintSpans = [for s in R.evidence_spans if s.field == "reality_constraint" || s.field == "choke_point" {s}]
+		let mechSpans = [for s in R.evidence_spans if s.field == "engineering_mechanism" {
+			// TODO(cue-fix): under the old semantics the embedding below closed the
+			// enclosing struct when the comprehension fired; it no longer does.
+			s...
+		}]
+		let constraintSpans = [for s in R.evidence_spans if s.field == "reality_constraint" || s.field == "choke_point" {
+			// TODO(cue-fix): under the old semantics the embedding below closed the
+			// enclosing struct when the comprehension fired; it no longer does.
+			s...
+		}]
 		_hasMechanismSpan:  true & (len(mechSpans) > 0)
 		_hasConstraintSpan: true & (len(constraintSpans) > 0)
 	}
 }
 
-#NLPExtractionBundle: E={
+#NLPExtractionBundle: {
+	let E = self
 	schemaVersion:   "factory.nlp-extraction/v1"
 	runID:           #NLPRunID
 	generatedAt:     time.Time
@@ -328,24 +374,56 @@ import (
 		materialGapCount:  int & >=0
 	})
 
-	_validRunID:        time.Parse("20060102T150405Z", E.runID)
+	_validRunID:         time.Parse("20060102T150405Z", E.runID)
 	_uniqueActiveLeaves: true & list.UniqueItems(E.activeLeaves)
-	_uniqueClusters:    true & list.UniqueItems([for c in clusters {c.clusterID}])
-	_uniqueSignals:     true & list.UniqueItems([for s in signals {s.signalID}])
-	_uniqueGaps:        true & list.UniqueItems([for g in coverageGaps {g.gapID}])
+	_uniqueClusters: true & list.UniqueItems([for c in clusters {
+		// TODO(cue-fix): under the old semantics the embedding below closed the
+		// enclosing struct when the comprehension fired; it no longer does.
+		c.clusterID...
+	}])
+	_uniqueSignals: true & list.UniqueItems([for s in signals {
+		// TODO(cue-fix): under the old semantics the embedding below closed the
+		// enclosing struct when the comprehension fired; it no longer does.
+		s.signalID...
+	}])
+	_uniqueGaps: true & list.UniqueItems([for g in coverageGaps {
+		// TODO(cue-fix): under the old semantics the embedding below closed the
+		// enclosing struct when the comprehension fired; it no longer does.
+		g.gapID...
+	}])
 
-	let clusterIDs = [for c in clusters {c.clusterID}]
-	let gapIDs = [for g in coverageGaps {g.gapID}]
-	let signalIDs = [for s in signals {s.signalID}]
-	let pocCount = len([for s in signals if s.disposition == "poc-candidate" {s}])
-	let matGapCount = len([for g in coverageGaps if g.severity == "material" {g}])
+	let clusterIDs = [for c in clusters {
+		// TODO(cue-fix): under the old semantics the embedding below closed the
+		// enclosing struct when the comprehension fired; it no longer does.
+		c.clusterID...
+	}]
+	let gapIDs = [for g in coverageGaps {
+		// TODO(cue-fix): under the old semantics the embedding below closed the
+		// enclosing struct when the comprehension fired; it no longer does.
+		g.gapID...
+	}]
+	let signalIDs = [for s in signals {
+		// TODO(cue-fix): under the old semantics the embedding below closed the
+		// enclosing struct when the comprehension fired; it no longer does.
+		s.signalID...
+	}]
+	let pocCount = len([for s in signals if s.disposition == "poc-candidate" {
+		// TODO(cue-fix): under the old semantics the embedding below closed the
+		// enclosing struct when the comprehension fired; it no longer does.
+		s...
+	}])
+	let matGapCount = len([for g in coverageGaps if g.severity == "material" {
+		// TODO(cue-fix): under the old semantics the embedding below closed the
+		// enclosing struct when the comprehension fired; it no longer does.
+		g...
+	}])
 	_pocSummaryMatches: true & (summary.pocCandidateCount == pocCount)
 	_gapSummaryMatches: true & (summary.materialGapCount == matGapCount)
-	_dedupConsistent:   true & (summary.rawItemCount == summary.clusterCount + summary.deduplicatedCount)
+	_dedupConsistent:   true & (summary.rawItemCount == summary.clusterCount+summary.deduplicatedCount)
 
 	_signalIntegrity: [for s in signals {
-		sameRun:        s.runID & E.runID
-		clusterExists:  true & list.Contains(clusterIDs, s.clusterID)
+		sameRun:       s.runID & E.runID
+		clusterExists: true & list.Contains(clusterIDs, s.clusterID)
 		gapsExist: [for gid in s.coverageGapIDs {
 			exists: true & list.Contains(gapIDs, gid)
 		}]

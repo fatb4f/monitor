@@ -88,7 +88,7 @@ tasks: close({
 		authority: "contracts/workers/upstream-monitor/profiles_oss_landscapes/contract.cue"
 		agent:     "oss-landscapes/.agents/AGENTS.md"
 		enabled:   true
-		cadence: {frequency: "weekly", weekday: "monday"}
+		cadence:   {frequency: "weekly", weekday: "monday"}
 	}
 	"projects.cyber-incidents.upstream-monitor": unit.#Task & {
 		id:        "projects.cyber-incidents.upstream-monitor"
@@ -106,7 +106,7 @@ tasks: close({
 		authority: "contracts/workers/upstream-monitor/profiles_cyber_incidents/contract.cue"
 		agent:     "projects/cyber-incidents/.agents/ttp-review/AGENTS.md"
 		enabled:   true
-		cadence: {frequency: "weekly", weekday: "monday"}
+		cadence:   {frequency: "weekly", weekday: "monday"}
 	}
 	"world.engineering-signals.monitor": unit.#Task & {
 		id:        "world.engineering-signals.monitor"
@@ -115,7 +115,7 @@ tasks: close({
 		authority: "contracts/world/engineering-signals/contract.cue"
 		agent:     "world/engineering-signals/.agents/AGENTS.md"
 		enabled:   true
-		cadence: {frequency: "weekly", weekday: "monday"}
+		cadence:   {frequency: "weekly", weekday: "monday"}
 	}
 	"world.industrial-signals.monitor": unit.#Task & {
 		id:        "world.industrial-signals.monitor"
@@ -124,7 +124,7 @@ tasks: close({
 		authority: "contracts/world/industrial-signals/contract.cue"
 		agent:     "world/industrial-signals/.agents/AGENTS.md"
 		enabled:   true
-		cadence: {frequency: "weekly", weekday: "monday"}
+		cadence:   {frequency: "weekly", weekday: "monday"}
 	}
 	"world.industrial-constraints.monitor": unit.#Task & {
 		id:        "world.industrial-constraints.monitor"
@@ -133,7 +133,7 @@ tasks: close({
 		authority: "contracts/world/industrial-constraints/contract.cue"
 		agent:     "world/industrial-constraints/.agents/AGENTS.md"
 		enabled:   true
-		cadence: {frequency: "weekly", weekday: "monday"}
+		cadence:   {frequency: "weekly", weekday: "monday"}
 	}
 	"world.canada-clean-energy.monitor": unit.#Task & {
 		id:        "world.canada-clean-energy.monitor"
@@ -142,7 +142,7 @@ tasks: close({
 		authority: "contracts/world/canada-clean-energy/contract.cue"
 		agent:     "world/canada-clean-energy/.agents/AGENTS.md"
 		enabled:   true
-		cadence: {frequency: "weekly", weekday: "monday"}
+		cadence:   {frequency: "weekly", weekday: "monday"}
 	}
 	"world.canada-climate-readiness.monitor": unit.#Task & {
 		id:        "world.canada-climate-readiness.monitor"
@@ -151,27 +151,50 @@ tasks: close({
 		authority: "contracts/world/canada-climate-readiness/contract.cue"
 		agent:     "world/canada-climate-readiness/.agents/AGENTS.md"
 		enabled:   true
-		cadence: {frequency: "weekly", weekday: "monday"}
+		cadence:   {frequency: "weekly", weekday: "monday"}
 	}
 })
 
 _registryIdentity: [for id, registered in units {
-	_value: registered & {id: id}
+	_value: registered & {
+		// NOTE(cue-fix): the spread operator below may not be needed: it only matters
+		// if the value is a closed struct, or closes a nested struct at a path which
+		// the enclosing struct also declares.
+		id: id...
+	}
 	if id =~ "^projects\\." {
-		_kind: registered & {kind: "project"}
+		// NOTE(cue-fix): the spread operator below may not be needed: it only matters
+		// if the value is a closed struct, or closes a nested struct at a path which
+		// the enclosing struct also declares.
+		_kind: (registered & {kind: "project"})...
 	}
 	if id =~ "^academic\\." {
-		_kind: registered & {kind: "academic"}
+		// NOTE(cue-fix): the spread operator below may not be needed: it only matters
+		// if the value is a closed struct, or closes a nested struct at a path which
+		// the enclosing struct also declares.
+		_kind: (registered & {kind: "academic"})...
 	}
 	if id =~ "^world\\." {
-		_kind: registered & {kind: "world"}
+		// NOTE(cue-fix): the spread operator below may not be needed: it only matters
+		// if the value is a closed struct, or closes a nested struct at a path which
+		// the enclosing struct also declares.
+		_kind: (registered & {kind: "world"})...
 	}
 	if id =~ "^personal\\." {
-		_kind: registered & {kind: "personal"}
+		// NOTE(cue-fix): the spread operator below may not be needed: it only matters
+		// if the value is a closed struct, or closes a nested struct at a path which
+		// the enclosing struct also declares.
+		_kind: (registered & {kind: "personal"})...
 	}
 }]
 
 _taskIdentity: [for id, task in tasks {
-	_value: task & {id: id, id: "\(task.unit).\(task.name)"}
+	_value: task & {
+		// NOTE(cue-fix): the spread operator below may not be needed: it only matters
+		// if the value is a closed struct, or closes a nested struct at a path which
+		// the enclosing struct also declares.
+		id: id...
+		id: "\(task.unit).\(task.name)"
+	}
 	_unit: units[task.unit]
 }]

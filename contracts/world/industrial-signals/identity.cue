@@ -34,19 +34,19 @@ package industrialsignals
 })
 
 #Entity: close({
-	kind:       "entity"
-	identity:   #CanonicalEntityIdentity
-	id:         identity.entityID
-	entityKind: identity.entityKind
+	kind:        "entity"
+	identity:    #CanonicalEntityIdentity
+	id:          identity.entityID
+	entityKind:  identity.entityKind
 	provenance?: #Provenance
 })
 
 #ActorRoleAssignment: close({
-	kind:    "actor-role-assignment"
-	id:      #RecordID
-	actor:   #EntityRef
-	role:    #ActorRole
-	surface: #IndustrialSurface
+	kind:      "actor-role-assignment"
+	id:        #RecordID
+	actor:     #EntityRef
+	role:      #ActorRole
+	surface:   #IndustrialSurface
 	facility?: #EntityRef
 	validDuring?: close({
 		start?: #Timestamp

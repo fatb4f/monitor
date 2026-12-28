@@ -3,32 +3,32 @@ package ctrlprofile
 import core "github.com/fatb4f/monitor/contracts/workers/upstream-monitor:upstreammonitor"
 
 #CtrlAcceptedSignal: close({
-	signal_id: "loop_bootstrap_request"
-	profile_id: "ctrl"
-	target_repo: "fatb4f/factory"
+	signal_id:    "loop_bootstrap_request"
+	profile_id:   "ctrl"
+	target_repo:  "fatb4f/factory"
 	context_repo: "fatb4f/ctrl"
-	entrypoint: "projects/ctrl/.agents/AGENTS.md"
-	adapter: "github_app"
+	entrypoint:   "projects/ctrl/.agents/AGENTS.md"
+	adapter:      "github_app"
 })
 
 ctrlAcceptedSignal: #CtrlAcceptedSignal & {
-	signal_id: "loop_bootstrap_request"
-	profile_id: "ctrl"
-	target_repo: "fatb4f/factory"
+	signal_id:    "loop_bootstrap_request"
+	profile_id:   "ctrl"
+	target_repo:  "fatb4f/factory"
 	context_repo: "fatb4f/ctrl"
-	entrypoint: "projects/ctrl/.agents/AGENTS.md"
-	adapter: "github_app"
+	entrypoint:   "projects/ctrl/.agents/AGENTS.md"
+	adapter:      "github_app"
 }
 
 ctrlContext: close({
-	repository: "fatb4f/ctrl"
-	branch: "main"
-	role: "subject_context_not_monitor_authority"
-	semanticAuthority: "spec/"
+	repository:               "fatb4f/ctrl"
+	branch:                   "main"
+	role:                     "subject_context_not_monitor_authority"
+	semanticAuthority:        "spec/"
 	componentOwnershipSource: "control/components.cue"
-	architectureContract: "contracts/workers/upstream-monitor/profiles_ctrl/topology.cue"
-	semanticKernelContract: "contracts/workers/upstream-monitor/profiles_ctrl/semantic-kernel.cue"
-	projectFolders: ["ctrl", "python-intel", "PyPI/wheel/PEP pipeline", "semagrams"]
+	architectureContract:     "contracts/workers/upstream-monitor/profiles_ctrl/topology.cue"
+	semanticKernelContract:   "contracts/workers/upstream-monitor/profiles_ctrl/semantic-kernel.cue"
+	projectFolders:           ["ctrl", "python-intel", "PyPI/wheel/PEP pipeline", "semagrams"]
 	components: [
 		"qualification-spec",
 		"qualification-workflow",
@@ -126,7 +126,7 @@ ctrlWorkflow: close({
 		"manifest_seal",
 		"latest_pointer_update",
 	]
-	terminal: "terminal_success"
+	terminal:      "terminal_success"
 	failureStates: ["terminal_abort", "terminal_deferred", "coverage_gap"]
 })
 

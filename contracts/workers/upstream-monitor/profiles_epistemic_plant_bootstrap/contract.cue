@@ -3,20 +3,20 @@ package epistemicplantprofile
 import core "github.com/fatb4f/monitor/contracts/workers/upstream-monitor:upstreammonitor"
 
 #EpistemicPlantAcceptedSignal: close({
-	signal_id: "loop_bootstrap_request"
-	profile_id: "epistemic-plant-bootstrap"
-	target_repo: "fatb4f/factory"
+	signal_id:    "loop_bootstrap_request"
+	profile_id:   "epistemic-plant-bootstrap"
+	target_repo:  "fatb4f/factory"
 	context_repo: "fatb4f/epistemic-plant-bootstrap"
-	entrypoint: "projects/epistemic-plant-bootstrap/.agents/AGENTS.md"
-	adapter: "github_app"
+	entrypoint:   "projects/epistemic-plant-bootstrap/.agents/AGENTS.md"
+	adapter:      "github_app"
 })
 
 epistemicPlantAcceptedSignal: #EpistemicPlantAcceptedSignal
 
 epistemicPlantContext: close({
 	repository: "fatb4f/epistemic-plant-bootstrap"
-	branch: "main"
-	role: "subject_context_not_monitor_authority"
+	branch:     "main"
+	role:       "subject_context_not_monitor_authority"
 	semanticAuthority: [
 		"BOOTSTRAP_SPEC.md",
 		"HYPOTHESIS_PROBLEM_STATEMENT.md",
@@ -99,21 +99,21 @@ epistemicPlantWorkflow: close({
 		"manifest_seal",
 		"latest_pointer_update",
 	]
-	terminal: "terminal_success"
+	terminal:      "terminal_success"
 	failureStates: ["terminal_abort", "terminal_deferred", "coverage_gap"]
 })
 
 epistemicPlantControlInvariants: close({
-	guacCandidatesAreObservations: true
-	guacProvenanceNeverDecidesAdmission: true
-	pinnedSourceDeclarationRequiredForAdmission: true
-	cueQualificationIsSemanticAuthority: true
-	gemaraProvidesEvidenceVocabulary: true
-	operationalFailureIsInconclusive: true
+	guacCandidatesAreObservations:                         true
+	guacProvenanceNeverDecidesAdmission:                   true
+	pinnedSourceDeclarationRequiredForAdmission:           true
+	cueQualificationIsSemanticAuthority:                   true
+	gemaraProvidesEvidenceVocabulary:                      true
+	operationalFailureIsInconclusive:                      true
 	backendIdentityExcludedFromStableRelationshipIdentity: true
-	freshRunDeterminismRequired: true
-	monitorEvidenceCannotOverrideSubjectAuthority: true
+	freshRunDeterminismRequired:                           true
+	monitorEvidenceCannotOverrideSubjectAuthority:         true
 })
 
-chatgptActuator: core.ChatGPTActuator
+chatgptActuator:           core.ChatGPTActuator
 epistemicPlantOperational: true

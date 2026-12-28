@@ -17,12 +17,12 @@ package engineeringpocs
 	proposition:          string
 	mechanism:
 		"capacity-relief" |
-		"substitution" |
-		"efficiency-improvement" |
-		"resilience-improvement" |
-		"cost-reduction" |
-		"manufacturing-simplification" |
-		"control-improvement"
+			"substitution" |
+			"efficiency-improvement" |
+			"resilience-improvement" |
+			"cost-reduction" |
+			"manufacturing-simplification" |
+			"control-improvement"
 	expectedLearning: [string, ...string]
 	falsifiers:       [string, ...string]
 	state:            #POCState
@@ -45,7 +45,7 @@ package engineeringpocs
 })
 
 contract: #Contract & {
-	id: "projects.engineering-pocs"
+	id:        "projects.engineering-pocs"
 	execution: "contract-only"
 	authority: {
 		semantic:  "contracts/projects/engineering-pocs"

@@ -20,13 +20,13 @@ package industrialconstraints
 		events:       [...#EventObservationRef]
 		coverageGaps: [...#CoverageGap]
 	}) |
-	close({
-		phase:        "event-watch"
-		decision:     "reject"
-		events:       []
-		reasons:      [...string] & [_, ...]
-		coverageGaps: [...#CoverageGap]
-	})
+		close({
+			phase:        "event-watch"
+			decision:     "reject"
+			events:       []
+			reasons:      [...string] & [_, ...]
+			coverageGaps: [...#CoverageGap]
+		})
 
 #RelationalPublicationAdmission:
 	close({
@@ -35,25 +35,25 @@ package industrialconstraints
 		claims:       [...#PublishedClaim]
 		coverageGaps: [...#CoverageGap]
 	}) |
-	close({
-		phase:        "relational-pipeline"
-		decision:     "reject"
-		claims:       []
-		reasons:      [...string] & [_, ...]
-		coverageGaps: [...#CoverageGap]
-	})
+		close({
+			phase:        "relational-pipeline"
+			decision:     "reject"
+			claims:       []
+			reasons:      [...string] & [_, ...]
+			coverageGaps: [...#CoverageGap]
+		})
 
 #PublicationAdmission: #EventWatchPublicationAdmission | #RelationalPublicationAdmission
 
 #EventWatchReport: close({
-	runID:                       string
-	phase:                       "event-watch"
-	observedEvents:               [...#EventObservationRef]
+	runID:                         string
+	phase:                         "event-watch"
+	observedEvents:                [...#EventObservationRef]
 	infrastructureCapacitySignals: [...#EventObservationRef]
-	institutionalResponses:       [...#EventObservationRef]
-	fundingProcurementSignals:    [...#EventObservationRef]
-	coverageGaps:                 [...#CoverageGap]
-	constraintClaims:             []
+	institutionalResponses:        [...#EventObservationRef]
+	fundingProcurementSignals:     [...#EventObservationRef]
+	coverageGaps:                  [...#CoverageGap]
+	constraintClaims:              []
 })
 
 #RelationalPublicReport: close({
@@ -113,7 +113,7 @@ package industrialconstraints
 	publication: #RelationalPublicationAdmission
 })
 
-#RunManifest: #EventWatchRunManifest | #RelationalRunManifest
+#RunManifest:              #EventWatchRunManifest | #RelationalRunManifest
 #EventWatchEvidenceRecord: #Document | #EventObservation
 
 #EventWatchRunBundle: close({

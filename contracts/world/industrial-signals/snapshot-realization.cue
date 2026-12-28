@@ -14,7 +14,7 @@ import state "github.com/fatb4f/monitor/contracts/state"
 
 	projection: close({
 		canonicalization: "json-sort-keys-compact"
-		version:          string & != ""
+		version:          string & !=""
 	})
 
 	snapshot: #IndustrialGraphSnapshot

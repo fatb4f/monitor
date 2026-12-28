@@ -13,18 +13,18 @@ package state
 	kind:       "StorageRequirement"
 	dataset:    #DatasetStorageIdentity
 	required: close({
-		columnar:        bool
+		columnar:          bool
 		immutableSnapshot: bool
-		catalogOptional: bool
+		catalogOptional:   bool
 	})
 })
 
 #StorageFormatCapability: close({
-	id:              #NonEmptyString
-	version:         #NonEmptyString
-	columnar:        bool
-	openTable:       bool
-	immutableFiles:  bool
+	id:             #NonEmptyString
+	version:        #NonEmptyString
+	columnar:       bool
+	openTable:      bool
+	immutableFiles: bool
 })
 
 #StorageCatalogCapability: close({
@@ -40,15 +40,15 @@ package state
 })
 
 #StorageSnapshot: close({
-	apiVersion:       #StorageSchema
-	kind:             "StorageSnapshot"
-	dataset:          #DatasetStorageIdentity
-	version:          #NonEmptyString
-	digest:           #SHA256
-	sourceSnapshot:   #SHA256
-	location:         #StorageLocation
-	format:           #StorageFormatCapability
-	catalog?:         #StorageCatalogCapability
+	apiVersion:     #StorageSchema
+	kind:           "StorageSnapshot"
+	dataset:        #DatasetStorageIdentity
+	version:        #NonEmptyString
+	digest:         #SHA256
+	sourceSnapshot: #SHA256
+	location:       #StorageLocation
+	format:         #StorageFormatCapability
+	catalog?:       #StorageCatalogCapability
 })
 
 #StorageRealization: close({

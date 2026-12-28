@@ -3,55 +3,55 @@ package industrialsignals
 #DomainID: "world.industrial-signals"
 
 #ObservedParty: close({
-	label:      string
-	partyRole?: #ObservedPartyRole
+	label:       string
+	partyRole?:  #ObservedPartyRole
 	externalID?: string
 })
 
 #WatchDetail:
 	close({kind: "signal", signalClass: #SignalClass}) |
-	close({kind: "action", actionKind: #ActionKind}) |
-	close({
-		kind:       "funding-award"
-		instrument: #FundingInstrument
-		program?:   string
-		amount?:    #Money
-	}) |
-	close({
-		kind:          "funding-flow"
-		flowKind:      #FundingFlowKind
-		awardExternalID?: string
-		amount?:       #Money
-		spendCategory?: #SpendCategory
-		basis:         #FundingEvidenceBasis
-	}) |
-	close({
-		kind:          "project-milestone"
-		milestoneKind: #MilestoneKind
-		state:         #MilestoneState
-	}) |
-	close({
-		kind:       "innovation-exposure"
-		technology: string
-		state:      #AdoptionState
-	}) |
-	close({
-		kind:      "outcome"
-		dimension: #OutcomeDimension
-		direction: #OutcomeDirection
-		value?:    #TypedValue
-	})
+		close({kind: "action", actionKind: #ActionKind}) |
+		close({
+			kind:       "funding-award"
+			instrument: #FundingInstrument
+			program?:   string
+			amount?:    #Money
+		}) |
+		close({
+			kind:             "funding-flow"
+			flowKind:         #FundingFlowKind
+			awardExternalID?: string
+			amount?:          #Money
+			spendCategory?:   #SpendCategory
+			basis:            #FundingEvidenceBasis
+		}) |
+		close({
+			kind:          "project-milestone"
+			milestoneKind: #MilestoneKind
+			state:         #MilestoneState
+		}) |
+		close({
+			kind:       "innovation-exposure"
+			technology: string
+			state:      #AdoptionState
+		}) |
+		close({
+			kind:      "outcome"
+			dimension: #OutcomeDimension
+			direction: #OutcomeDirection
+			value?:    #TypedValue
+		})
 
 #IndustrialWatchEvent: close({
-	kind:       "industrial-watch-event"
-	id:         #RecordID
-	headline:   string
-	surface:    #IndustrialSurface
-	actors:     [...#ObservedParty] & [_, ...]
-	detail:     #WatchDetail
+	kind:         "industrial-watch-event"
+	id:           #RecordID
+	headline:     string
+	surface:      #IndustrialSurface
+	actors:       [...#ObservedParty] & [_, ...]
+	detail:       #WatchDetail
 	occurredAt?:  #Timestamp
 	announcedAt?: #Timestamp
-	disposition: #Disposition
+	disposition:  #Disposition
 	provenance: #Provenance & {
 		publisher:       string
 		observedSurface: string
@@ -76,41 +76,41 @@ package industrialsignals
 		acquisition?: [...#IndustrialAcquisitionAttempt]
 		coverageGaps: [...#CoverageGap]
 	}) |
-	close({
-		runID:        string
-		generatedAt:  #Timestamp
-		outcome:      "no_material_events"
-		events:       []
-		acquisition?: [...#IndustrialAcquisitionAttempt]
-		coverageGaps: [...#CoverageGap]
-	}) |
-	close({
-		runID:        string
-		generatedAt:  #Timestamp
-		outcome:      "source_gap"
-		events:       [...#IndustrialWatchEvent]
-		acquisition?: [...#IndustrialAcquisitionAttempt]
-		coverageGaps: [#CoverageGap, ...#CoverageGap]
-	})
+		close({
+			runID:        string
+			generatedAt:  #Timestamp
+			outcome:      "no_material_events"
+			events:       []
+			acquisition?: [...#IndustrialAcquisitionAttempt]
+			coverageGaps: [...#CoverageGap]
+		}) |
+		close({
+			runID:        string
+			generatedAt:  #Timestamp
+			outcome:      "source_gap"
+			events:       [...#IndustrialWatchEvent]
+			acquisition?: [...#IndustrialAcquisitionAttempt]
+			coverageGaps: [#CoverageGap, ...#CoverageGap]
+		})
 
 #EventWatchExecution: close({
-	phase:                            "event-watch"
-	canonicalIdentityRequired:        false
-	graphQualificationEnabled:        false
-	responseAdmissionEnabled:         false
-	fundingAccountabilityEnabled:     false
-	outcomeQualificationEnabled:      false
-	immutableGraphSnapshotsEnabled:   false
+	phase:                          "event-watch"
+	canonicalIdentityRequired:      false
+	graphQualificationEnabled:      false
+	responseAdmissionEnabled:       false
+	fundingAccountabilityEnabled:   false
+	outcomeQualificationEnabled:    false
+	immutableGraphSnapshotsEnabled: false
 })
 
 #IndustrialGraphExecution: close({
-	phase:                            "industrial-graph"
-	canonicalIdentityRequired:        true
-	graphQualificationEnabled:        true
-	responseAdmissionEnabled:         true
-	fundingAccountabilityEnabled:     true
-	outcomeQualificationEnabled:      true
-	immutableGraphSnapshotsEnabled:   true
+	phase:                          "industrial-graph"
+	canonicalIdentityRequired:      true
+	graphQualificationEnabled:      true
+	responseAdmissionEnabled:       true
+	fundingAccountabilityEnabled:   true
+	outcomeQualificationEnabled:    true
+	immutableGraphSnapshotsEnabled: true
 })
 
 #Contract: close({
@@ -134,8 +134,8 @@ package industrialsignals
 })
 
 contract: #Contract & {
-	id: "world.industrial-signals"
-	execution: #EventWatchExecution
+	id:          "world.industrial-signals"
+	execution:   #EventWatchExecution
 	graphTarget: #IndustrialGraphExecution
 	surfaces: [
 		"semiconductors",

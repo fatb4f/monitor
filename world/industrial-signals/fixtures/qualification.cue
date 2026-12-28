@@ -3,15 +3,15 @@ package industrialsignalsfixtures
 import domain "github.com/fatb4f/monitor/contracts/world/industrial-signals:industrialsignals"
 
 award: domain.#FundingAward & {
-	kind:      "funding-award"
-	id:        "fixture.award.1"
-	funder:    {id: "actor.government"}
-	recipient: {id: "actor.manufacturer"}
-	project:   {id: "project.capacity-expansion"}
-	program:   "fixture-program"
-	instrument: "grant"
+	kind:             "funding-award"
+	id:               "fixture.award.1"
+	funder:           {id: "actor.government"}
+	recipient:        {id: "actor.manufacturer"}
+	project:          {id: "project.capacity-expansion"}
+	program:          "fixture-program"
+	instrument:       "grant"
 	authorizedAmount: {amount: 1000000, currency: "CAD"}
-	authorizedAt: "2026-01-15T00:00:00Z"
+	authorizedAt:     "2026-01-15T00:00:00Z"
 	provenance: {
 		source:     "fixture-funder"
 		channel:    "award-record"
@@ -23,12 +23,12 @@ award: domain.#FundingAward & {
 }
 
 disbursement: domain.#FundingFlow & {
-	kind:      "funding-flow"
-	id:        "fixture.flow.disbursement"
-	award:     {kind: "funding-award", id: "fixture.award.1"}
-	recipient: {id: "actor.manufacturer"}
-	flowKind:  "disbursement"
-	amount:    {amount: 500000, currency: "CAD"}
+	kind:       "funding-flow"
+	id:         "fixture.flow.disbursement"
+	award:      {kind: "funding-award", id: "fixture.award.1"}
+	recipient:  {id: "actor.manufacturer"}
+	flowKind:   "disbursement"
+	amount:     {amount: 500000, currency: "CAD"}
 	occurredAt: "2026-03-01T00:00:00Z"
 	basis:      "funder-record"
 	provenance: {
@@ -42,16 +42,16 @@ disbursement: domain.#FundingFlow & {
 }
 
 spend: domain.#FundingFlow & {
-	kind:      "funding-flow"
-	id:        "fixture.flow.spend"
-	award:     {kind: "funding-award", id: "fixture.award.1"}
-	recipient: {id: "actor.manufacturer"}
-	flowKind:  "audited-expenditure"
-	amount:    {amount: 350000, currency: "CAD"}
+	kind:          "funding-flow"
+	id:            "fixture.flow.spend"
+	award:         {kind: "funding-award", id: "fixture.award.1"}
+	recipient:     {id: "actor.manufacturer"}
+	flowKind:      "audited-expenditure"
+	amount:        {amount: 350000, currency: "CAD"}
 	spendCategory: "capital-equipment"
-	purpose:   "production equipment"
-	occurredAt: "2026-06-30T00:00:00Z"
-	basis:      "audited-report"
+	purpose:       "production equipment"
+	occurredAt:    "2026-06-30T00:00:00Z"
+	basis:         "audited-report"
 	provenance: {
 		source:     "fixture-auditor"
 		channel:    "audited-report"
@@ -84,12 +84,12 @@ milestone: domain.#ProjectMilestone & {
 }
 
 outcome: domain.#OutcomeObservation & {
-	kind:      "outcome-observation"
-	id:        "fixture.outcome.1"
-	subject:   {id: "project.capacity-expansion"}
-	dimension: "capacity"
-	direction: "improved"
-	value:     {kind: "number", value: 25}
+	kind:       "outcome-observation"
+	id:         "fixture.outcome.1"
+	subject:    {id: "project.capacity-expansion"}
+	dimension:  "capacity"
+	direction:  "improved"
+	value:      {kind: "number", value: 25}
 	observedAt: "2026-08-31T00:00:00Z"
 	provenance: {
 		source:     "fixture-operator"
@@ -102,10 +102,10 @@ outcome: domain.#OutcomeObservation & {
 }
 
 accountability: domain.#FundingAccountabilityCoverage & {
-	kind:       "funding-accountability-coverage"
-	id:         "fixture.accountability.1"
-	award:      {kind: "funding-award", id: "fixture.award.1"}
-	recipient:  {id: "actor.manufacturer"}
+	kind:              "funding-accountability-coverage"
+	id:                "fixture.accountability.1"
+	award:             {kind: "funding-award", id: "fixture.award.1"}
+	recipient:         {id: "actor.manufacturer"}
 	disbursement:      "evidence-present"
 	expenditure:       "evidence-present"
 	milestoneProgress: "evidence-present"
@@ -140,13 +140,13 @@ watchRun: domain.#RunManifest & {
 		}
 		disposition: "track"
 		provenance: {
-			source:           "fixture-funder"
-			channel:          "award-record"
-			publisher:        "Fixture Government"
-			recordID:         "award-1"
-			revision:         "r1"
-			observedSurface:  "award-record"
-			acquiredAt:       "2026-09-05T00:00:00Z"
+			source:          "fixture-funder"
+			channel:         "award-record"
+			publisher:       "Fixture Government"
+			recordID:        "award-1"
+			revision:        "r1"
+			observedSurface: "award-record"
+			acquiredAt:      "2026-09-05T00:00:00Z"
 		}
 	}]
 	coverageGaps: []

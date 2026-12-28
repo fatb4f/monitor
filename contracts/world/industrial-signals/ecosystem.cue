@@ -14,17 +14,17 @@ package industrialsignals
 })
 
 #IndustrialActionRecord: close({
-	kind:       "industrial-action"
-	id:         #RecordID
-	actionKind: #ActionKind
-	actor:      #EntityRef
-	subjects:   [...#EntityRef] & [_, ...]
-	surface:    #IndustrialSurface
+	kind:         "industrial-action"
+	id:           #RecordID
+	actionKind:   #ActionKind
+	actor:        #EntityRef
+	subjects:     [...#EntityRef] & [_, ...]
+	surface:      #IndustrialSurface
 	announcedAt?: #Timestamp
 	startedAt?:   #Timestamp
 	completedAt?: #Timestamp
-	provenance: #Provenance
-	evidence:   [...#RecordRef] & [_, ...]
+	provenance:   #Provenance
+	evidence:     [...#RecordRef] & [_, ...]
 })
 
 #ResponseHypothesis: close({
@@ -38,13 +38,13 @@ package industrialsignals
 })
 
 #AdmittedResponse: close({
-	kind:   "admitted-response"
-	id:     #RecordID
-	signal: #RecordRef & {kind: "industrial-signal"}
-	action: #RecordRef & {kind: "industrial-action"}
-	basis:  "actor-explicit" | "contractual-link" | "qualified-correlation"
+	kind:     "admitted-response"
+	id:       #RecordID
+	signal:   #RecordRef & {kind: "industrial-signal"}
+	action:   #RecordRef & {kind: "industrial-action"}
+	basis:    "actor-explicit" | "contractual-link" | "qualified-correlation"
 	evidence: [...#RecordRef] & [_, ...]
-	state: "admitted"
+	state:    "admitted"
 })
 
 #InnovationExposure: close({
@@ -61,49 +61,49 @@ package industrialsignals
 })
 
 #OutcomeObservation: close({
-	kind:      "outcome-observation"
-	id:        #RecordID
-	subject:   #EntityRef
-	action?:   #RecordRef & {kind: "industrial-action"}
-	dimension: #OutcomeDimension
-	direction: #OutcomeDirection
-	value?:    #TypedValue
+	kind:       "outcome-observation"
+	id:         #RecordID
+	subject:    #EntityRef
+	action?:    #RecordRef & {kind: "industrial-action"}
+	dimension:  #OutcomeDimension
+	direction:  #OutcomeDirection
+	value?:     #TypedValue
 	observedAt: #Timestamp
 	provenance: #Provenance
 	evidence:   [...#RecordRef] & [_, ...]
 })
 
 #FundingAward: close({
-	kind:       "funding-award"
-	id:         #RecordID
-	funder:     #EntityRef
-	recipient:  #EntityRef
-	project?:   #EntityRef
-	program:    string
-	instrument: #FundingInstrument
-	announcedAmount?: #Money
+	kind:              "funding-award"
+	id:                #RecordID
+	funder:            #EntityRef
+	recipient:         #EntityRef
+	project?:          #EntityRef
+	program:           string
+	instrument:        #FundingInstrument
+	announcedAmount?:  #Money
 	authorizedAmount?: #Money
-	announcedAt?:  #Timestamp
-	authorizedAt?: #Timestamp
-	conditions?: [...string]
-	provenance: #Provenance
-	evidence:   [...#RecordRef] & [_, ...]
+	announcedAt?:      #Timestamp
+	authorizedAt?:     #Timestamp
+	conditions?:       [...string]
+	provenance:        #Provenance
+	evidence:          [...#RecordRef] & [_, ...]
 })
 
 #FundingFlow: close({
-	kind:     "funding-flow"
-	id:       #RecordID
-	award:    #RecordRef & {kind: "funding-award"}
-	recipient: #EntityRef
-	flowKind: #FundingFlowKind
-	amount?:  #Money
+	kind:           "funding-flow"
+	id:             #RecordID
+	award:          #RecordRef & {kind: "funding-award"}
+	recipient:      #EntityRef
+	flowKind:       #FundingFlowKind
+	amount?:        #Money
 	spendCategory?: #SpendCategory
-	purpose?: string
-	counterparty?: #EntityRef
-	occurredAt: #Timestamp
-	basis:      #FundingEvidenceBasis
-	provenance: #Provenance
-	evidence:   [...#RecordRef] & [_, ...]
+	purpose?:       string
+	counterparty?:  #EntityRef
+	occurredAt:     #Timestamp
+	basis:          #FundingEvidenceBasis
+	provenance:     #Provenance
+	evidence:       [...#RecordRef] & [_, ...]
 })
 
 #ProjectMilestone: close({
@@ -120,31 +120,31 @@ package industrialsignals
 })
 
 #FundingAccountabilityCoverage: close({
-	kind:       "funding-accountability-coverage"
-	id:         #RecordID
-	award:      #RecordRef & {kind: "funding-award"}
-	recipient:  #EntityRef
-	disbursement:     #AccountabilityCoverageState
-	expenditure:      #AccountabilityCoverageState
+	kind:              "funding-accountability-coverage"
+	id:                #RecordID
+	award:             #RecordRef & {kind: "funding-award"}
+	recipient:         #EntityRef
+	disbursement:      #AccountabilityCoverageState
+	expenditure:       #AccountabilityCoverageState
 	milestoneProgress: #AccountabilityCoverageState
-	outcome:          #AccountabilityCoverageState
-	evidence:         [...#RecordRef]
-	coverageGaps:     [...string]
+	outcome:           #AccountabilityCoverageState
+	evidence:          [...#RecordRef]
+	coverageGaps:      [...string]
 })
 
 #GraphRecord:
 	#Entity |
-	#ActorRoleAssignment |
-	#IndustrialSignalRecord |
-	#IndustrialActionRecord |
-	#ResponseHypothesis |
-	#AdmittedResponse |
-	#InnovationExposure |
-	#OutcomeObservation |
-	#FundingAward |
-	#FundingFlow |
-	#ProjectMilestone |
-	#FundingAccountabilityCoverage
+		#ActorRoleAssignment |
+		#IndustrialSignalRecord |
+		#IndustrialActionRecord |
+		#ResponseHypothesis |
+		#AdmittedResponse |
+		#InnovationExposure |
+		#OutcomeObservation |
+		#FundingAward |
+		#FundingFlow |
+		#ProjectMilestone |
+		#FundingAccountabilityCoverage
 
 #IndustrialGraphSnapshot: close({
 	snapshotID:      string

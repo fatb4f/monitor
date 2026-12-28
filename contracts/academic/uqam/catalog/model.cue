@@ -2,7 +2,7 @@ package uqamcatalog
 
 import state "github.com/fatb4f/monitor/contracts/state"
 
-#NonEmptyString: string & != ""
+#NonEmptyString: string & !=""
 #URL:            string & =~"^https?://"
 
 #ObservationID: string & =~"^obs:[a-z0-9][a-z0-9._:-]*$"
@@ -22,31 +22,31 @@ import state "github.com/fatb4f/monitor/contracts/state"
 
 #EntityKind:
 	"institution" |
-	"academic-unit" |
-	"academic-program" |
-	"course" |
-	"academic-calendar" |
-	"academic-policy" |
-	"administrative-unit" |
-	"student-association" |
-	"student-group" |
-	"group-category" |
-	"student-media" |
-	"cafe" |
-	"community-space" |
-	"service" |
-	"platform" |
-	"facility" |
-	"resource"
+		"academic-unit" |
+		"academic-program" |
+		"course" |
+		"academic-calendar" |
+		"academic-policy" |
+		"administrative-unit" |
+		"student-association" |
+		"student-group" |
+		"group-category" |
+		"student-media" |
+		"cafe" |
+		"community-space" |
+		"service" |
+		"platform" |
+		"facility" |
+		"resource"
 
 #EntityStatus: "active" | "inactive" | "historical" | "unknown"
 
 #Audience:
 	"student" |
-	"staff" |
-	"researcher" |
-	"alumni" |
-	"public"
+		"staff" |
+		"researcher" |
+		"alumni" |
+		"public"
 
 #Location: close({
 	pavilion?: #NonEmptyString
@@ -71,18 +71,18 @@ import state "github.com/fatb4f/monitor/contracts/state"
 
 #RelationType:
 	"part-of" |
-	"operated-by" |
-	"supported-by" |
-	"represents" |
-	"offers" |
-	"offered-by" |
-	"serves" |
-	"located-at" |
-	"publishes" |
-	"organizes" |
-	"categorized-as" |
-	"accessed-via" |
-	"discoverable-at"
+		"operated-by" |
+		"supported-by" |
+		"represents" |
+		"offers" |
+		"offered-by" |
+		"serves" |
+		"located-at" |
+		"publishes" |
+		"organizes" |
+		"categorized-as" |
+		"accessed-via" |
+		"discoverable-at"
 
 #Relation: close({
 	id:   #RelationID
@@ -95,9 +95,9 @@ import state "github.com/fatb4f/monitor/contracts/state"
 })
 
 #NormalizedSnapshot: close({
-	task_id:     #TaskID
-	schema:      #SchemaID
-	observed_at: #NonEmptyString
+	task_id:      #TaskID
+	schema:       #SchemaID
+	observed_at:  #NonEmptyString
 	observations: [...#SourceObservation]
 	entities:     [...#Entity]
 	relations:    [...#Relation]

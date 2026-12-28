@@ -38,21 +38,21 @@ schemaVersion: "factory.defensive.observations/v1"
 	if kind == "release" || kind == "release-channel-check" {
 		_registered: true & list.Contains(standards.ids, scope)
 		channel:     "releases"
-		source:      cyber.#URL
+		source:      cyber.#URL...
 	}
-	if kind == "release" {revision: worker.#NonEmptyString}
+	if kind == "release" {revision: worker.#NonEmptyString...}
 	if kind == "citation" {
-		scope:    cyber.#Stream
-		source:   cyber.#ID
-		channel:  cyber.#ID
-		revision: worker.#NonEmptyString
+		scope:    cyber.#Stream...
+		source:   cyber.#ID...
+		channel:  cyber.#ID...
+		revision: worker.#NonEmptyString...
 	}
 	if kind == "reference" {
 		entity:   string
 		scope:    "oasis-open" | "misp"
 		channel:  "stix-2.1" | "misp-json"
-		source:   cyber.#URL
-		revision: worker.#NonEmptyString
+		source:   cyber.#URL...
+		revision: worker.#NonEmptyString...
 		if scope == "misp" {channel: "misp-json"}
 		if scope == "oasis-open" {channel: "stix-2.1"}
 	}

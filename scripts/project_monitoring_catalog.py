@@ -3,6 +3,7 @@
 
 import argparse
 import json
+import os
 import subprocess
 import sys
 from pathlib import Path
@@ -16,7 +17,7 @@ OUTPUT = ROOT / "monitoring"
 
 def acquire():
     result = subprocess.run(
-        ["cue", "export", ".", "-e", "monitoringCatalog", "--out", "json"],
+        [os.environ.get("CUE_BIN", "cue"), "export", ".", "-e", "monitoringCatalog", "--out", "json"],
         cwd=ROOT, check=True, capture_output=True, text=True,
     )
     catalog = json.loads(result.stdout)

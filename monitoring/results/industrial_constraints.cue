@@ -12,7 +12,8 @@ import (
 // The domain qualifies the seal, selects the phase and admits the event set.
 // Monitoring selects the one referenced primary document that identifies the
 // event's source record. A record ID can be opaque.
-#ConstraintsWatch: W={
+#ConstraintsWatch: {
+	let W = self
 	target!:      "industrial-constraints"
 	bundle!:      native.#EventWatchSeal
 	artifact!:    #RunFields.artifact
@@ -25,14 +26,44 @@ import (
 		agent:     "world/industrial-constraints/.agents/AGENTS.md"
 	}
 	_gapFields: [for g in m.publication.coverageGaps {id: g.id & #Text, description: g.description & #Text}]
-	_uniqueGaps: true & list.UniqueItems([for g in m.publication.coverageGaps {g.id}])
-	_documents: {for i, r in records if r.kind == "document" {(r.id): {doc: r, index: i}}}
+	_uniqueGaps: true & list.UniqueItems([for g in m.publication.coverageGaps {
+		// TODO(cue-fix): under the old semantics the embedding below closed the
+		// enclosing struct when the comprehension fired; it no longer does.
+		g.id...
+	}])
+	_documents: {for i, r in records if r.kind == "document" {
+		(r.id): {
+			// NOTE(cue-fix): the spread operator below may not be needed: it only matters
+			// if the value is a closed struct, or closes a nested struct at a path which
+			// the enclosing struct also declares.
+			doc: r...
+			// NOTE(cue-fix): the spread operator below may not be needed: it only matters
+			// if the value is a closed struct, or closes a nested struct at a path which
+			// the enclosing struct also declares.
+			index: i...
+		}
+	}}
 	_timing: [for record in records {
 		let p = record.provenance
-		let acquisition = (#UTCOrder & {input: p.acquiredAt}).value
-		_byGeneration: true & (acquisition <= (#UTCOrder & {input: m.generatedAt}).value)
+		let acquisition = (#UTCOrder & {
+			// NOTE(cue-fix): the spread operator below may not be needed: it only matters
+			// if the value is a closed struct, or closes a nested struct at a path which
+			// the enclosing struct also declares.
+			input: p.acquiredAt...
+		}).value
+		_byGeneration: true & (acquisition <= (#UTCOrder & {
+			// NOTE(cue-fix): the spread operator below may not be needed: it only matters
+			// if the value is a closed struct, or closes a nested struct at a path which
+			// the enclosing struct also declares.
+			input: m.generatedAt...
+		}).value)
 		if p.observedAt != _|_ {
-			_byAcquisition: true & ((#EarliestObservationOrder & {input: p.observedAt}).value <= acquisition)
+			_byAcquisition: true & ((#EarliestObservationOrder & {
+				// NOTE(cue-fix): the spread operator below may not be needed: it only matters
+				// if the value is a closed struct, or closes a nested struct at a path which
+				// the enclosing struct also declares.
+				input: p.observedAt...
+			}).value <= acquisition)
 		}
 	}]
 	_sources: {for record in records if record.kind == "document" {
@@ -40,14 +71,26 @@ import (
 		let available = native.sources[p.source].channels
 		let channel = available[p.channel]
 		(p.source): (p.channel): (p.recordID): (p.revision): {
-			uri:       record.uri & #URL
-			publisher: p.publisher & #Text
-			_declaredChannel: true & list.Contains([for k, _ in available {k}], p.channel)
-			_namedPublisher:  true & (p.publisher != _|_)
-			_hasURI:          true & (record.uri != _|_)
-			_channel:         channel.id & p.channel
+			uri:       (record.uri & #URL)...
+			publisher: (p.publisher & #Text)...
+			_declaredChannel: true & list.Contains([for k, _ in available {
+				// TODO(cue-fix): under the old semantics the embedding below closed the
+				// enclosing struct when the comprehension fired; it no longer does.
+				k...
+			}], p.channel)
+			_namedPublisher: true & (p.publisher != _|_)
+			_hasURI:         true & (record.uri != _|_)
+			// NOTE(cue-fix): the spread operator below may not be needed: it only matters
+			// if the value is a closed struct, or closes a nested struct at a path which
+			// the enclosing struct also declares.
+			_channel:         (channel.id & p.channel)...
 			_expectsDocument: true & list.Contains(channel.expectedRecords, "document")
-			if p.recordID =~ "^https?://" {uri: p.recordID}
+			if p.recordID =~ "^https?://" {
+				// NOTE(cue-fix): the spread operator below may not be needed: it only matters
+				// if the value is a closed struct, or closes a nested struct at a path which
+				// the enclosing struct also declares.
+				uri: p.recordID...
+			}
 		}
 	}}
 	run: #RegisteredRun & {
@@ -68,12 +111,23 @@ import (
 		}]
 		results: [for i, event in records if event.kind == "event-observation" {
 			let p = event.provenance
-			let docs = [for ref in event.evidence {W._documents[ref.id]}]
+			let docs = [for ref in event.evidence {
+				// TODO(cue-fix): under the old semantics the embedding below closed the
+				// enclosing struct when the comprehension fired; it no longer does.
+				W._documents[ref.id]...
+			}]
 			_basisRoles: [for ref in docs {
 				let provenance = ref.doc.provenance
-				native.sources[provenance.source].channels[provenance.channel].authorityRole & ("primary-record" | "measurement" | "asserted-event")
+
+				// TODO(cue-fix): under the old semantics the embedding below closed the
+				// enclosing struct when the comprehension fired; it no longer does.
+				(native.sources[provenance.source].channels[provenance.channel].authorityRole & ("primary-record" | "measurement" | "asserted-event"))...
 			}]
-			let primary = [for d in docs if d.doc.provenance.source == p.source && d.doc.provenance.channel == p.channel && d.doc.provenance.recordID == p.recordID {d}]
+			let primary = [for d in docs if d.doc.provenance.source == p.source && d.doc.provenance.channel == p.channel && d.doc.provenance.recordID == p.recordID {
+				// TODO(cue-fix): under the old semantics the embedding below closed the
+				// enclosing struct when the comprehension fired; it no longer does.
+				d...
+			}]
 			_onePrimary: true & (len(primary) == 1)
 			let primaryDoc = primary[0].doc
 			_agrees:    primaryDoc.provenance & p
@@ -96,8 +150,15 @@ import (
 				revision:   p.revision
 				acquiredAt: p.acquiredAt
 			}
-			evidence: list.Concat([[{uri: W.evidenceURI, locator: "/\(i)", role: "basis"}],
-				[for doc in docs {uri: W.evidenceURI, locator: "/\(doc.index)", role: "basis"}]])
+			evidence: list.Concat([[{
+				// NOTE(cue-fix): the spread operator below may not be needed: it only matters
+				// if the value is a closed struct, or closes a nested struct at a path which
+				// the enclosing struct also declares.
+				uri:     W.evidenceURI...
+				locator: "/\(i)"
+				role:    "basis"
+			}],
+			[for doc in docs {uri: W.evidenceURI, locator: "/\(doc.index)", role: "basis"}]])
 		}]
 	}
 }

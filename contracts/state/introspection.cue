@@ -4,9 +4,9 @@ package state
 
 #IntrospectionSpace:
 	"cue" |
-	"python" |
-	"analytics" |
-	"render"
+		"python" |
+		"analytics" |
+		"render"
 
 #ModelSourceRef: close({
 	path:      #NonEmptyString
@@ -17,10 +17,10 @@ package state
 
 #LogicalModelNodeKind:
 	"package" |
-	"import" |
-	"definition" |
-	"field" |
-	"external-definition"
+		"import" |
+		"definition" |
+		"field" |
+		"external-definition"
 
 #LogicalModelNode: close({
 	id:            #NonEmptyString
@@ -35,9 +35,9 @@ package state
 
 #LogicalModelEdgeRelation:
 	"contains" |
-	"imports" |
-	"references" |
-	"conjoins"
+		"imports" |
+		"references" |
+		"conjoins"
 
 #LogicalModelEdge: close({
 	id:       #NonEmptyString
@@ -67,7 +67,7 @@ package state
 
 #PythonModelNodeKind:
 	"type" |
-	"field"
+		"field"
 
 #PythonModelNode: close({
 	id:             #NonEmptyString
@@ -84,8 +84,8 @@ package state
 
 #PythonModelEdgeRelation:
 	"projects-from" |
-	"contains" |
-	"relates-to"
+		"contains" |
+		"relates-to"
 
 #PythonModelEdge: close({
 	id:           #NonEmptyString
@@ -108,10 +108,10 @@ package state
 
 #InspectionEdgeRole:
 	"structural" |
-	"model" |
-	"lineage" |
-	"analytical" |
-	"render"
+		"model" |
+		"lineage" |
+		"analytical" |
+		"render"
 
 #InspectionAttribute: close({
 	key:   #NonEmptyString
@@ -120,10 +120,10 @@ package state
 
 #AnalyticsModelNodeKind:
 	"source" |
-	"request" |
-	"operation" |
-	"output" |
-	"ibis-expression"
+		"request" |
+		"operation" |
+		"output" |
+		"ibis-expression"
 
 #AnalyticsModelNode: close({
 	id:            #NonEmptyString
@@ -168,12 +168,12 @@ package state
 
 #RenderRepresentation:
 	"rich-tree" |
-	"structurizr-dsl"
+		"structurizr-dsl"
 
 #RenderViewKind:
 	"inspection" |
-	"integration" |
-	"lineage"
+		"integration" |
+		"lineage"
 
 #RenderRequest: close({
 	id:             #NonEmptyString
@@ -186,7 +186,7 @@ package state
 
 #RenderModelNodeKind:
 	"view" |
-	"artifact"
+		"artifact"
 
 #RenderModelNode: close({
 	id:            #NonEmptyString
@@ -256,8 +256,8 @@ package state
 
 #InspectionDirection:
 	"outgoing" |
-	"incoming" |
-	"both"
+		"incoming" |
+		"both"
 
 #InspectionRequest: close({
 	id:         #NonEmptyString

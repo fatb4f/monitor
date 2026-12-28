@@ -2,6 +2,7 @@
 
 import argparse
 import json
+import os
 from pathlib import Path
 import subprocess
 import tempfile
@@ -30,7 +31,7 @@ def inspect_folders():
 def acquire_schedule():
     folders = inspect_folders()
     plan = json.loads(subprocess.check_output(
-        ["cue", "export", ".", "-e", "landscapeSchedule"], cwd=ROOT,
+        [os.environ.get("CUE_BIN", "cue"), "export", ".", "-e", "landscapeSchedule"], cwd=ROOT,
     ))
     if folders != set(plan["landscapes"]):
         raise ValueError("scope directories and task coverage disagree")
@@ -56,7 +57,7 @@ def reconcile(plan, key, title, request, sources):
     with tempfile.TemporaryDirectory() as tmp:
         path = Path(tmp) / "candidate.json"
         path.write_text(json.dumps(candidate), encoding="utf-8")
-        subprocess.run(["cue", "vet", "-c", str(path), PROFILE, "-d", "#Schedule"],
+        subprocess.run([os.environ.get("CUE_BIN", "cue"), "vet", "-c", str(path), PROFILE, "-d", "#Schedule"],
                        cwd=ROOT, check=True)
     return entry
 

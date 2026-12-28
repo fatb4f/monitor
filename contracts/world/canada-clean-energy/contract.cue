@@ -1,33 +1,33 @@
 package cleanenergy
 
-#DomainID: "world.canada-clean-energy"
+#DomainID:       "world.canada-clean-energy"
 #ExecutionPhase: "event-watch" | "policy-project-graph"
-#Geography: "canada" | "quebec"
+#Geography:      "canada" | "quebec"
 
 #Surface:
 	"renewable-generation" |
-	"energy-storage" |
-	"transmission" |
-	"distribution" |
-	"grid-modernization" |
-	"clean-electricity-finance" |
-	"electrification" |
-	"interconnection" |
-	"clean-energy-manufacturing"
+		"energy-storage" |
+		"transmission" |
+		"distribution" |
+		"grid-modernization" |
+		"clean-electricity-finance" |
+		"electrification" |
+		"interconnection" |
+		"clean-energy-manufacturing"
 
 #EventKind:
 	"program-launched" |
-	"program-updated" |
-	"funding-awarded" |
-	"tax-incentive-changed" |
-	"project-announced" |
-	"project-approved" |
-	"procurement-issued" |
-	"capacity-target-changed" |
-	"grid-project-milestone" |
-	"policy-changed"
+		"program-updated" |
+		"funding-awarded" |
+		"tax-incentive-changed" |
+		"project-announced" |
+		"project-approved" |
+		"procurement-issued" |
+		"capacity-target-changed" |
+		"grid-project-milestone" |
+		"policy-changed"
 
-#Disposition: "track" | "investigate" | "cross-domain-candidate" | "low-relevance"
+#Disposition:  "track" | "investigate" | "cross-domain-candidate" | "low-relevance"
 #WatchOutcome: "events_observed" | "no_material_events" | "source_gap"
 
 #Provenance: close({
@@ -54,8 +54,8 @@ package cleanenergy
 
 #RunManifest:
 	close({runID: string, generatedAt: string, outcome: "events_observed", events: [#EventObservation, ...#EventObservation], coverageGaps: [...#CoverageGap]}) |
-	close({runID: string, generatedAt: string, outcome: "no_material_events", events: [], coverageGaps: [...#CoverageGap]}) |
-	close({runID: string, generatedAt: string, outcome: "source_gap", events: [...#EventObservation], coverageGaps: [#CoverageGap, ...#CoverageGap]})
+		close({runID: string, generatedAt: string, outcome: "no_material_events", events: [], coverageGaps: [...#CoverageGap]}) |
+		close({runID: string, generatedAt: string, outcome: "source_gap", events: [...#EventObservation], coverageGaps: [#CoverageGap, ...#CoverageGap]})
 
 #EventWatchExecution: close({
 	phase:                     "event-watch"
@@ -84,8 +84,8 @@ package cleanenergy
 })
 
 contract: #Contract & {
-	id: "world.canada-clean-energy"
-	execution: #EventWatchExecution
+	id:          "world.canada-clean-energy"
+	execution:   #EventWatchExecution
 	graphTarget: #PolicyProjectGraphExecution
 	geographies: ["canada", "quebec"]
 	surfaces: [

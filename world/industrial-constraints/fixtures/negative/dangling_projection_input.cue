@@ -20,7 +20,7 @@ danglingProjectionInput: domain.#ProjectionGraphIntegrity & {
 		consumer: domain.#Projection & {
 			id:      "consumer"
 			purpose: "constraint-evidence"
-			inputs: [{kind: "relation", relation: "events", state: "admitted"}]
+			inputs:  [{kind: "relation", relation: "events", state: "admitted"}]
 			outputs: [{relation: "constraint-evidence", state: "derived"}]
 			backend: {read: "memory", write: "memory"}
 		}

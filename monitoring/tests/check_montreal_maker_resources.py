@@ -15,7 +15,7 @@ ROOT = Path(__file__).resolve().parents[2]
 LEAF = ROOT / "monitoring/montreal-maker-resources"
 AS_OF = 1796587200  # 2026-12-06 15:00 in Montréal
 PROVIDERS = json.loads(subprocess.check_output(
-    ["cue", "export", f"./{LEAF.relative_to(ROOT)}", "-e", "watch"],
+    [os.environ.get("CUE_BIN", "cue"), "export", f"./{LEAF.relative_to(ROOT)}", "-e", "watch"],
     cwd=ROOT,
 ))["providers"]
 
@@ -48,7 +48,7 @@ def evaluate(findings=(), baseline=None, *, coverage=None):
         node.write("package montrealmakerresources\nrun: #Run & " + json.dumps(run))
         node.flush()
         result = subprocess.run(
-            ["cue", "export", str(LEAF / "contract.cue"), str(LEAF / "sources.cue"),
+            [os.environ.get("CUE_BIN", "cue"), "export", str(LEAF / "contract.cue"), str(LEAF / "sources.cue"),
              node.name, "-e", "run"], cwd=ROOT, capture_output=True, text=True,
         )
     return json.loads(result.stdout) if not result.returncode else result.stderr

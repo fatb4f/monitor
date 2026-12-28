@@ -53,7 +53,7 @@ def declared_sources(revision, manifest, evidence, pointer):
             raise ValueError("declared Cyber revision lacks the registered authority or procedure")
         (root / "replay.cue").write_text(REPLAY)
         inputs = {"manifest": manifest, "evidence": evidence, "pointer": pointer}
-        raw = subprocess.check_output(["cue", "export", "registry.cue", "replay.cue", "json:", "-", "-d", "#Replay"],
+        raw = subprocess.check_output([os.environ.get("CUE_BIN", "cue"), "export", "registry.cue", "replay.cue", "json:", "-", "-d", "#Replay"],
             cwd=root, env={**os.environ, "CUE_REGISTRY": "none"}, input=encode(inputs))
     checked = decode(raw)
     if any(checked[key] != value for key, value in inputs.items()):

@@ -41,22 +41,22 @@ import (
 	}
 	if status == "observed" {
 		observedAt: time.Time
-		evidence: [#CatalogEvidence, ...#CatalogEvidence]
+		evidence:   [#CatalogEvidence, ...#CatalogEvidence]
 	}
 }
 
 #MonitoringLeaf: {
-	id:     #CatalogID & !~"^(factory|monitoring)$"
-	title:  #CatalogText
-	parent: "monitoring"
-	kind:   "leaf"
-	authorities: [unit.#RepositoryPath, ...unit.#RepositoryPath]
-	procedures: [...unit.#RepositoryPath]
-	content: [unit.#RepositoryPath, ...unit.#RepositoryPath]
-	tracking: [...#CatalogEvidence]
+	id:           #CatalogID & !~"^(factory|monitoring)$"
+	title:        #CatalogText
+	parent:       "monitoring"
+	kind:         "leaf"
+	authorities:  [unit.#RepositoryPath, ...unit.#RepositoryPath]
+	procedures:   [...unit.#RepositoryPath]
+	content:      [unit.#RepositoryPath, ...unit.#RepositoryPath]
+	tracking:     [...#CatalogEvidence]
 	registration: "registered" | "research-only" | "planned"
-	taskRefs: [...unit.#TaskID]
-	execution: #ExecutionObservation
+	taskRefs:     [...unit.#TaskID]
+	execution:    #ExecutionObservation
 	if registration == "registered" {
 		taskRefs: [unit.#TaskID, ...unit.#TaskID]
 	}
@@ -71,26 +71,26 @@ import (
 // These are declared review records. An adapter must independently verify
 // evidence and operation receipts; CUE validation cannot authenticate them.
 #ConsolidationDisposition: {
-	id:      #CatalogID
-	source:  #CatalogID
-	target?: #CatalogID
-	action:  "retain" | "consolidate" | "redirect" | "archive" | "delete"
-	state:   "proposed" | "applied"
-	basis:   "source-inspection" | "verified-supersession" | "retained-history"
+	id:       #CatalogID
+	source:   #CatalogID
+	target?:  #CatalogID
+	action:   "retain" | "consolidate" | "redirect" | "archive" | "delete"
+	state:    "proposed" | "applied"
+	basis:    "source-inspection" | "verified-supersession" | "retained-history"
 	evidence: [#CatalogEvidence, ...#CatalogEvidence]
 	coverage: #InventoryCoverage
 	if action == "archive" || action == "delete" {
 		basis: "verified-supersession"
 		coverage: status: "complete"
-		target: #CatalogID & !=source
+		target: (#CatalogID & !=source)...
 		preservation: close({
-			status: "verified"
+			status:   "verified"
 			evidence: [#CatalogEvidence, ...#CatalogEvidence]
 		})
 		authorization: #CatalogEvidence
 	}
 	if action == "consolidate" || action == "redirect" {
-		target: #CatalogID & !=source
+		target: (#CatalogID & !=source)...
 	}
 	if state == "applied" {
 		receipt: #CatalogEvidence
@@ -99,12 +99,12 @@ import (
 
 #MonitoringCatalog: {
 	apiVersion: "factory.monitoring-catalog/v1"
-	root: close({id: "factory", title: "Factory"})
-	branch: close({id: "monitoring", title: "Monitoring", parent: "factory"})
+	root:       close({id: "factory", title: "Factory"})
+	branch:     close({id: "monitoring", title: "Monitoring", parent: "factory"})
 	// Derived by the constrained instance from registry.cue, never copied by hand.
 	registeredTasks: [unit.#TaskID]: unit.#Task
 	// Keep the requested research leaf as the stable first navigation entry.
-	leaves: [#MonitoringLeaf & {id: "oss-landscapes"}, ...#MonitoringLeaf]
+	leaves:        [#MonitoringLeaf & {id: "oss-landscapes"}, ...#MonitoringLeaf]
 	excludedTasks: [...close({task: unit.#TaskID, reason: #CatalogText})]
 	coverage: close({
 		repositoryTasks:  #InventoryCoverage
@@ -112,17 +112,44 @@ import (
 	})
 	dispositions: [...#ConsolidationDisposition]
 
-	let leafIDs = [for leaf in leaves {leaf.id}]
-	let mappedTasks = [for leaf in leaves for task in leaf.taskRefs {task}]
-	let excludedIDs = [for item in excludedTasks {item.task}]
-	let taskIDs = [for id, _ in registeredTasks {id}]
+	let leafIDs = [for leaf in leaves {
+		// TODO(cue-fix): under the old semantics the embedding below closed the
+		// enclosing struct when the comprehension fired; it no longer does.
+		leaf.id...
+	}]
+	let mappedTasks = [for leaf in leaves for task in leaf.taskRefs {
+		// TODO(cue-fix): under the old semantics the embedding below closed the
+		// enclosing struct when the comprehension fired; it no longer does.
+		task...
+	}]
+	let excludedIDs = [for item in excludedTasks {
+		// TODO(cue-fix): under the old semantics the embedding below closed the
+		// enclosing struct when the comprehension fired; it no longer does.
+		item.task...
+	}]
+	let taskIDs = [for id, _ in registeredTasks {
+		// TODO(cue-fix): under the old semantics the embedding below closed the
+		// enclosing struct when the comprehension fired; it no longer does.
+		id...
+	}]
 	_uniqueLeaves:     true & list.UniqueItems(leafIDs)
 	_uniqueExclusions: true & list.UniqueItems(excludedIDs)
-	_uniqueDispositions: true & list.UniqueItems([for item in dispositions {item.id}])
+	_uniqueDispositions: true & list.UniqueItems([for item in dispositions {
+		// TODO(cue-fix): under the old semantics the embedding below closed the
+		// enclosing struct when the comprehension fired; it no longer does.
+		item.id...
+	}])
 	_taskReferences: [for task in mappedTasks {
 		exists: true & list.Contains(taskIDs, task)
 	}]
-	_registryIdentity: [for key, task in registeredTasks {valid: task & {id: key}}]
+	_registryIdentity: [for key, task in registeredTasks {
+		valid: task & {
+			// NOTE(cue-fix): the spread operator below may not be needed: it only matters
+			// if the value is a closed struct, or closes a nested struct at a path which
+			// the enclosing struct also declares.
+			id: key...
+		}
+	}]
 	_taskBindings: [for leaf in leaves for task in leaf.taskRefs {
 		if registeredTasks[task].authority != _|_ {
 			authorityLinked: true & list.Contains(leaf.authorities, registeredTasks[task].authority)

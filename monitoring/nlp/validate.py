@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import json
+import os
 from pathlib import Path
 import subprocess
 from typing import Any
@@ -17,7 +18,7 @@ def _cue_vet(package_rel: str, definition: str, payload: dict[str, Any], root: P
         json.dumps(payload, indent=2, ensure_ascii=False, sort_keys=True, allow_nan=False) + "\n"
     ).encode("utf-8")
     proc = subprocess.run(
-        ["cue", "vet", "-c", package_rel, "json:", "-", "-d", definition],
+        [os.environ.get("CUE_BIN", "cue"), "vet", "-c", package_rel, "json:", "-", "-d", definition],
         cwd=root,
         input=encoded,
         capture_output=True,

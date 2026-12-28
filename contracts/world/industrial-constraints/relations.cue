@@ -12,11 +12,11 @@ package industrialconstraints
 
 #Record:
 	#Document |
-	#Entity |
-	#Observation |
-	#Event |
-	#Measurement |
-	#Relation |
-	#EvidenceClaim |
-	#Assessment |
-	#ConstraintClaim
+		#Entity |
+		#Observation |
+		#Event |
+		#Measurement |
+		#Relation |
+		#EvidenceClaim |
+		#Assessment |
+		#ConstraintClaim

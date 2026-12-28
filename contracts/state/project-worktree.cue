@@ -12,8 +12,8 @@ import "list"
 	baseline:   "cached-origin-main-or-explicit-ancestor"
 	publish:    "create-only-first-push"
 	checkout: close({
-		default: "sparse"
-		sparseDirs: [#ProjectWorktreePath & project, ...#ProjectWorktreePath] & list.UniqueItems()
+		default:       "sparse"
+		sparseDirs:    [#ProjectWorktreePath & project, ...#ProjectWorktreePath] & list.UniqueItems()
 		requiredFiles: [#ProjectWorktreePath, ...#ProjectWorktreePath] & list.UniqueItems()
 	})
 	environment: close({
@@ -33,11 +33,11 @@ import "list"
 // Opt-in qualification for independently resolved requirements. A compiled
 // closure is not a uv project lock or a workspace membership declaration.
 #WorktreeQualification: {
-	python:  =~"^[0-9]+[.][0-9]+$"
-	closure: #ProjectWorktreePath
+	python:        =~"^[0-9]+[.][0-9]+$"
+	closure:       #ProjectWorktreePath
 	requiredFiles: [#ProjectWorktreePath, ...#ProjectWorktreePath] & list.UniqueItems()
 	suites: [#Slug]: #ProjectWorktreePath
-	imports: [string, ...string] & list.UniqueItems()
+	imports:       [string, ...string] & list.UniqueItems()
 	pydanticMajor: int & >=1
 	tools: [#Slug]: string & !=""
 }
@@ -69,12 +69,13 @@ import "list"
 	suites: [string]: int
 	failure?: string & !=""
 }
-#WorktreeReceipt: R={
-	#WorktreeReceiptFields
+#WorktreeReceipt: {
+	let R = self
+	#WorktreeReceiptFields...
 	if R.qualification == "passed" {
 		provisioning: "ready"
 		revision!:    string
-		inputs!: {plan!: string, manifest!: string, closure!: string, adapter!: string, worktree!: string}
+		inputs!:      {plan!: string, manifest!: string, closure!: string, adapter!: string, worktree!: string}
 		interpreter!: string
 		python!:      string
 		packages!: [string]: string
@@ -86,7 +87,11 @@ import "list"
 	}
 	if R.qualification != "passed" {execution: "blocked", suites: {} & {[string]: _|_}}
 	if R.execution == "failed" {
-		_failed: len([for _, code in R.suites if code != 0 {code}]) & >0
+		_failed: len([for _, code in R.suites if code != 0 {
+			// TODO(cue-fix): under the old semantics the embedding below closed the
+			// enclosing struct when the comprehension fired; it no longer does.
+			code...
+		}]) & >0
 	}
 	if R.execution == "failed" || R.execution == "blocked" {failure!: string}
 	if R.execution == "passed" || R.execution == "not-requested" {failure?: _|_, suites: [string]: 0}

@@ -3,7 +3,7 @@ package state
 import unit "github.com/fatb4f/monitor/contracts:unit"
 
 #RepositoryContextSchema: "factory.repository-context/v1"
-#RepositoryScopePath: "." | unit.#RepositoryPath
+#RepositoryScopePath:     "." | unit.#RepositoryPath
 
 #TypedMarkdownRecord: close({
 	id:           #NonEmptyString

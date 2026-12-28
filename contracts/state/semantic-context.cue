@@ -6,16 +6,16 @@ import unit "github.com/fatb4f/monitor/contracts:unit"
 
 #ContextPlane:
 	"semantic" |
-	"documentary" |
-	"operational" |
-	"structural" |
-	"evidential"
+		"documentary" |
+		"operational" |
+		"structural" |
+		"evidential"
 
 #ContextOnlyPlane:
 	"documentary" |
-	"operational" |
-	"structural" |
-	"evidential"
+		"operational" |
+		"structural" |
+		"evidential"
 
 // Semantic meaning remains owned by the referenced authority. The repository
 // path locates that authority; it does not identify subjects within it.
@@ -43,11 +43,11 @@ import unit "github.com/fatb4f/monitor/contracts:unit"
 
 #SourceKind:
 	"repository" |
-	"document" |
-	"github-issue" |
-	"run" |
-	"evidence" |
-	"other"
+		"document" |
+		"github-issue" |
+		"run" |
+		"evidence" |
+		"other"
 
 #SourceIdentity: close({
 	kind: #SourceKind
@@ -95,10 +95,10 @@ import unit "github.com/fatb4f/monitor/contracts:unit"
 		kind:     "semantic"
 		semantic: #SemanticRef
 	}) |
-	close({
-		kind:     "artifact"
-		artifact: #ContextArtifactRef
-	})
+		close({
+			kind:     "artifact"
+			artifact: #ContextArtifactRef
+		})
 
 #RelationBasis: close({
 	occurrences: [#NonEmptyString, ...#NonEmptyString]
@@ -152,9 +152,9 @@ import unit "github.com/fatb4f/monitor/contracts:unit"
 
 #ContextRelation:
 	#DocumentaryRelation |
-	#OperationalRelation |
-	#StructuralRelation |
-	#EvidentialRelation
+		#OperationalRelation |
+		#StructuralRelation |
+		#EvidentialRelation
 
 #AnalyzerVersion: close({
 	name:             #NonEmptyString
@@ -187,10 +187,10 @@ import unit "github.com/fatb4f/monitor/contracts:unit"
 // grammar, compiler, acquisition, or canonicalization change capable of
 // changing output must alter the manifest and therefore the snapshot digest.
 #SnapshotInputManifest: close({
-	rootRepository: #RootRepositoryRevision
-	occurrences:    [#OccurrenceIdentity, ...#OccurrenceIdentity]
-	compiler:       #SnapshotCompiler
-	acquisition:    #AcquisitionConfiguration
+	rootRepository:   #RootRepositoryRevision
+	occurrences:      [#OccurrenceIdentity, ...#OccurrenceIdentity]
+	compiler:         #SnapshotCompiler
+	acquisition:      #AcquisitionConfiguration
 	canonicalization: #CanonicalizationVersion
 	analyzers:        [...#AnalyzerVersion]
 

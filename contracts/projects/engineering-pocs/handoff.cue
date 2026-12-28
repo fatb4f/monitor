@@ -17,11 +17,11 @@ import (
 //      test, expected learning, falsifiers, an admit decision, and confirmation
 //      that no material source-domain coverage gap invalidates the rationale.
 
-#SlugID:    string & =~"^[a-z0-9]+(-[a-z0-9]+)*$"
-#NonBlank:  string & =~"[^[:space:]]"
+#SlugID:     string & =~"^[a-z0-9]+(-[a-z0-9]+)*$"
+#NonBlank:   string & =~"[^[:space:]]"
 #HandoffURL: string & =~"^https?://[A-Za-z0-9.-]+(:[0-9]+)?([/?#][^[:space:]<>]*)?$"
-#RunID:     string & =~"^[0-9]{8}T[0-9]{6}Z$"
-#SHA256:    string & =~"^[a-f0-9]{64}$"
+#RunID:      string & =~"^[0-9]{8}T[0-9]{6}Z$"
+#SHA256:     string & =~"^[a-f0-9]{64}$"
 
 #BoundedTestSpec: close({
 	objective:           #NonBlank
@@ -73,7 +73,8 @@ import (
 
 // Stage 4 entry payload produced by the monitoring NLP pipeline.
 // Locked to entryDisposition: "poc-candidate" and pocState: "proposed".
-#POCCandidateHandoff: C={
+#POCCandidateHandoff: {
+	let C = self
 	schemaVersion:             "factory.poc-candidate-handoff/v1"
 	candidateID:               #SlugID
 	sourceSignalID:            #SlugID
@@ -92,9 +93,17 @@ import (
 	downstreamContext?:        #DownstreamContextRef
 
 	_validRunID: time.Parse("20060102T150405Z", C.runID)
-	let materialGaps = [for g in C.coverageGaps if g.severity == "material" {g}]
+	let materialGaps = [for g in C.coverageGaps if g.severity == "material" {
+		// TODO(cue-fix): under the old semantics the embedding below closed the
+		// enclosing struct when the comprehension fired; it no longer does.
+		g...
+	}]
 	_materialFlagConsistent: true & (C.hasMaterialCoverageGap == (len(materialGaps) > 0))
-	_uniqueGapIDs:           true & list.UniqueItems([for g in C.coverageGaps {g.gapID}])
+	_uniqueGapIDs: true & list.UniqueItems([for g in C.coverageGaps {
+		// TODO(cue-fix): under the old semantics the embedding below closed the
+		// enclosing struct when the comprehension fired; it no longer does.
+		g.gapID...
+	}])
 }
 
 #GatedRejectionRecord: close({
@@ -103,18 +112,27 @@ import (
 	reason:      #NonBlank
 })
 
-#POCHandoffBundle: B={
-	schemaVersion:                      "factory.poc-handoff-bundle/v1"
-	runID:                              #RunID
-	generatedAt:                        time.Time
-	sourceExtractionSHA256:             #SHA256
-	candidates:                         [...#POCCandidateHandoff]
+#POCHandoffBundle: {
+	let B = self
+	schemaVersion:                        "factory.poc-handoff-bundle/v1"
+	runID:                                #RunID
+	generatedAt:                          time.Time
+	sourceExtractionSHA256:               #SHA256
+	candidates:                           [...#POCCandidateHandoff]
 	rejectedForMissingMechanismOrProblem: [...#GatedRejectionRecord]
-	coverageGaps:                       [...#CoverageGapAnnotation]
+	coverageGaps:                         [...#CoverageGapAnnotation]
 
-	_validRunID:      time.Parse("20060102T150405Z", B.runID)
-	_uniqueCandidates: true & list.UniqueItems([for c in candidates {c.candidateID}])
-	_uniqueRejections: true & list.UniqueItems([for r in rejectedForMissingMechanismOrProblem {r.signalID}])
+	_validRunID: time.Parse("20060102T150405Z", B.runID)
+	_uniqueCandidates: true & list.UniqueItems([for c in candidates {
+		// TODO(cue-fix): under the old semantics the embedding below closed the
+		// enclosing struct when the comprehension fired; it no longer does.
+		c.candidateID...
+	}])
+	_uniqueRejections: true & list.UniqueItems([for r in rejectedForMissingMechanismOrProblem {
+		// TODO(cue-fix): under the old semantics the embedding below closed the
+		// enclosing struct when the comprehension fired; it no longer does.
+		r.signalID...
+	}])
 	_sameRun: [for c in candidates {
 		runID: c.runID & B.runID
 	}]
@@ -122,7 +140,8 @@ import (
 
 // Explicit promotion gate from proposed -> prototype-ready.
 // Cannot be minted automatically by the ingestion/NLP pipeline.
-#PrototypeReadyPromotionGate: P={
+#PrototypeReadyPromotionGate: {
+	let P = self
 	schemaVersion:    "factory.poc-prototype-ready-gate/v1"
 	candidateID:      #SlugID
 	promotedAt:       time.Time
@@ -136,5 +155,9 @@ import (
 		advancementClaim:        #NonBlank
 	})
 
-	_uniqueGapIDs: true & list.UniqueItems([for g in P.coverageGaps {g.gapID}])
+	_uniqueGapIDs: true & list.UniqueItems([for g in P.coverageGaps {
+		// TODO(cue-fix): under the old semantics the embedding below closed the
+		// enclosing struct when the comprehension fired; it no longer does.
+		g.gapID...
+	}])
 }

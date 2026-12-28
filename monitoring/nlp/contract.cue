@@ -19,8 +19,16 @@ import (
 // Bind the concrete activation manifest mechanically to the live 15-leaf
 // catalog so every catalog leaf has an explicit activation wave and no
 // unknown leaf ID can drift into the NLP pipeline configuration.
-let _catalogLeafIDs = [for l in catalog.monitoringCatalog.leaves {l.id}]
-let _manifestLeafIDs = [for l in activation.leaves {l.leafID}]
+let _catalogLeafIDs = [for l in catalog.monitoringCatalog.leaves {
+	// TODO(cue-fix): under the old semantics the embedding below closed the
+	// enclosing struct when the comprehension fired; it no longer does.
+	l.id...
+}]
+let _manifestLeafIDs = [for l in activation.leaves {
+	// TODO(cue-fix): under the old semantics the embedding below closed the
+	// enclosing struct when the comprehension fired; it no longer does.
+	l.leafID...
+}]
 _sameLeafCount: true & (len(_catalogLeafIDs) == len(_manifestLeafIDs))
 _allCatalogLeavesMapped: [for lid in _catalogLeafIDs {
 	mapped: true & list.Contains(_manifestLeafIDs, lid)

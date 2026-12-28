@@ -3,6 +3,7 @@
 from datetime import datetime, timezone
 import hashlib
 import json
+import os
 from pathlib import Path
 import subprocess
 from zoneinfo import ZoneInfo
@@ -14,11 +15,11 @@ PACKAGE = "./monitoring/defensive"
 
 
 def export(package, expression):
-    return json.loads(subprocess.check_output(["cue", "export", str(package), "-e", expression]))
+    return json.loads(subprocess.check_output([os.environ.get("CUE_BIN", "cue"), "export", str(package), "-e", expression]))
 
 
 def vet(value, definition):
-    subprocess.run(["cue", "vet", "-c", PACKAGE, "json:", "-", "-d", definition],
+    subprocess.run([os.environ.get("CUE_BIN", "cue"), "vet", "-c", PACKAGE, "json:", "-", "-d", definition],
                    input=json.dumps(value).encode(), check=True)
 
 

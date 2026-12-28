@@ -8,20 +8,20 @@ import state "github.com/fatb4f/monitor/contracts/state"
 
 #RequiredSourceID:
 	"uqam-student-services" |
-	"uqam-student-life" |
-	"uqam-student-associations" |
-	"uqam-student-groups" |
-	"uqam-student-cafes" |
-	"uqam-student-media"
+		"uqam-student-life" |
+		"uqam-student-associations" |
+		"uqam-student-groups" |
+		"uqam-student-cafes" |
+		"uqam-student-media"
 
 #GroupCategoryID:
 	"community" |
-	"entrepreneurship-management" |
-	"student-media" |
-	"multicultural" |
-	"science-technology" |
-	"sports" |
-	"cultural"
+		"entrepreneurship-management" |
+		"student-media" |
+		"multicultural" |
+		"science-technology" |
+		"sports" |
+		"cultural"
 
 #CompleteAcquisitionCoverage: close({
 	complete: true
@@ -46,7 +46,7 @@ import state "github.com/fatb4f/monitor/contracts/state"
 })
 
 #IncompleteAcquisitionCoverage: close({
-	complete: false
+	complete:                   false
 	observed_sources:           [...#RequiredSourceID]
 	traversed_group_categories: [...#GroupCategoryID]
 	gaps:                       [...#NonEmptyString] & [_, ...]
@@ -54,7 +54,7 @@ import state "github.com/fatb4f/monitor/contracts/state"
 
 #AcquisitionCoverage:
 	#CompleteAcquisitionCoverage |
-	#IncompleteAcquisitionCoverage
+		#IncompleteAcquisitionCoverage
 
 #CatalogRunReference: state.#RunReference & {
 	task:   #TaskID
@@ -63,20 +63,20 @@ import state "github.com/fatb4f/monitor/contracts/state"
 }
 
 #CatalogBaselinePointer: state.#BaselinePointer & {
-	task:   #TaskID
-	scope:  #ScopeID
-	schema: #SchemaID
+	task:     #TaskID
+	scope:    #ScopeID
+	schema:   #SchemaID
 	baseline: {run: #CatalogRunReference}
 }
 
 #EntityChangeKind:
 	"identity" |
-	"status" |
-	"category" |
-	"details" |
-	"location" |
-	"audience" |
-	"evidence"
+		"status" |
+		"category" |
+		"details" |
+		"location" |
+		"audience" |
+		"evidence"
 
 #RelationChangeKind: "topology" | "details" | "evidence"
 
@@ -108,28 +108,28 @@ import state "github.com/fatb4f/monitor/contracts/state"
 	removed_relation_ids: []
 }
 
-#AddedEntityDelta: #Delta & {added_entity_ids: [...#EntityID] & [_, ...]}
-#ChangedEntityDelta: #Delta & {changed_entities: [...#ChangedEntity] & [_, ...]}
-#RemovedEntityDelta: #Delta & {removed_entity_ids: [...#EntityID] & [_, ...]}
-#AddedRelationDelta: #Delta & {added_relation_ids: [...#RelationID] & [_, ...]}
+#AddedEntityDelta:     #Delta & {added_entity_ids: [...#EntityID] & [_, ...]}
+#ChangedEntityDelta:   #Delta & {changed_entities: [...#ChangedEntity] & [_, ...]}
+#RemovedEntityDelta:   #Delta & {removed_entity_ids: [...#EntityID] & [_, ...]}
+#AddedRelationDelta:   #Delta & {added_relation_ids: [...#RelationID] & [_, ...]}
 #ChangedRelationDelta: #Delta & {changed_relations: [...#ChangedRelation] & [_, ...]}
 #RemovedRelationDelta: #Delta & {removed_relation_ids: [...#RelationID] & [_, ...]}
 
 #ChangedDelta:
 	#AddedEntityDelta |
-	#ChangedEntityDelta |
-	#RemovedEntityDelta |
-	#AddedRelationDelta |
-	#ChangedRelationDelta |
-	#RemovedRelationDelta
+		#ChangedEntityDelta |
+		#RemovedEntityDelta |
+		#AddedRelationDelta |
+		#ChangedRelationDelta |
+		#RemovedRelationDelta
 
 #Outcome:
 	"baseline_established" |
-	"no_change" |
-	"catalog_changed" |
-	"source_gap" |
-	"comparison_gap" |
-	"state_conflict"
+		"no_change" |
+		"catalog_changed" |
+		"source_gap" |
+		"comparison_gap" |
+		"state_conflict"
 
 #Decision: close({
 	outcome:              #Outcome
@@ -198,7 +198,7 @@ import state "github.com/fatb4f/monitor/contracts/state"
 	pointer: #PointerAdvance & {
 		transition: {
 			expected_generation: 0
-			next: {baseline: {run: currentRun}}
+			next:                {baseline: {run: currentRun}}
 		}
 	}
 })
@@ -224,7 +224,7 @@ import state "github.com/fatb4f/monitor/contracts/state"
 	pointer: #PointerAdvance & {
 		transition: {
 			expected_generation: int & >=1
-			next: {baseline: {run: currentRun}}
+			next:                {baseline: {run: currentRun}}
 		}
 	}
 })
@@ -248,7 +248,7 @@ import state "github.com/fatb4f/monitor/contracts/state"
 	pointer: #PointerAdvance & {
 		transition: {
 			expected_generation: int & >=1
-			next: {baseline: {run: currentRun}}
+			next:                {baseline: {run: currentRun}}
 		}
 	}
 })
@@ -299,11 +299,11 @@ import state "github.com/fatb4f/monitor/contracts/state"
 
 #DecisionArtifact:
 	#BootstrapDecisionArtifact |
-	#ComparableNoChangeDecisionArtifact |
-	#ComparableChangedDecisionArtifact |
-	#SourceGapDecisionArtifact |
-	#ComparisonGapDecisionArtifact |
-	#StateConflictDecisionArtifact
+		#ComparableNoChangeDecisionArtifact |
+		#ComparableChangedDecisionArtifact |
+		#SourceGapDecisionArtifact |
+		#ComparisonGapDecisionArtifact |
+		#StateConflictDecisionArtifact
 
 #AuthorityBoundary: close({
 	semantic:        "contracts/academic/uqam/catalog"

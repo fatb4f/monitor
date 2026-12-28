@@ -1,33 +1,33 @@
 package climatereadiness
 
-#DomainID: "world.canada-climate-readiness"
+#DomainID:       "world.canada-climate-readiness"
 #ExecutionPhase: "event-watch" | "resilience-graph"
-#Geography: "canada" | "quebec"
+#Geography:      "canada" | "quebec"
 
 #Surface:
 	"flood-resilience" |
-	"wildfire-resilience" |
-	"extreme-heat" |
-	"storm-resilience" |
-	"water-resilience" |
-	"electrical-resilience" |
-	"building-infrastructure" |
-	"transport-infrastructure" |
-	"climate-design-standards" |
-	"adaptation-finance"
+		"wildfire-resilience" |
+		"extreme-heat" |
+		"storm-resilience" |
+		"water-resilience" |
+		"electrical-resilience" |
+		"building-infrastructure" |
+		"transport-infrastructure" |
+		"climate-design-standards" |
+		"adaptation-finance"
 
 #EventKind:
 	"adaptation-program-launched" |
-	"adaptation-program-updated" |
-	"resilience-funding-awarded" |
-	"standard-code-changed" |
-	"hazard-guidance-changed" |
-	"resilience-project-announced" |
-	"resilience-project-milestone" |
-	"risk-requirement-changed" |
-	"procurement-issued"
+		"adaptation-program-updated" |
+		"resilience-funding-awarded" |
+		"standard-code-changed" |
+		"hazard-guidance-changed" |
+		"resilience-project-announced" |
+		"resilience-project-milestone" |
+		"risk-requirement-changed" |
+		"procurement-issued"
 
-#Disposition: "track" | "investigate" | "cross-domain-candidate" | "low-relevance"
+#Disposition:  "track" | "investigate" | "cross-domain-candidate" | "low-relevance"
 #WatchOutcome: "events_observed" | "no_material_events" | "source_gap"
 
 #Provenance: close({
@@ -54,8 +54,8 @@ package climatereadiness
 
 #RunManifest:
 	close({runID: string, generatedAt: string, outcome: "events_observed", events: [#EventObservation, ...#EventObservation], coverageGaps: [...#CoverageGap]}) |
-	close({runID: string, generatedAt: string, outcome: "no_material_events", events: [], coverageGaps: [...#CoverageGap]}) |
-	close({runID: string, generatedAt: string, outcome: "source_gap", events: [...#EventObservation], coverageGaps: [#CoverageGap, ...#CoverageGap]})
+		close({runID: string, generatedAt: string, outcome: "no_material_events", events: [], coverageGaps: [...#CoverageGap]}) |
+		close({runID: string, generatedAt: string, outcome: "source_gap", events: [...#EventObservation], coverageGaps: [#CoverageGap, ...#CoverageGap]})
 
 #EventWatchExecution: close({
 	phase:                     "event-watch"
@@ -84,8 +84,8 @@ package climatereadiness
 })
 
 contract: #Contract & {
-	id: "world.canada-climate-readiness"
-	execution: #EventWatchExecution
+	id:          "world.canada-climate-readiness"
+	execution:   #EventWatchExecution
 	graphTarget: #ResilienceGraphExecution
 	geographies: ["canada", "quebec"]
 	surfaces: [

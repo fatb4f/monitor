@@ -26,13 +26,13 @@ qualificationProjectionPath: close({
 
 	claims: domain.projections["derive-constraint-claims"] & {
 		purpose: "claim"
-		inputs: [{kind: "relation", relation: "constraint-evidence", state: "derived"}]
+		inputs:  [{kind: "relation", relation: "constraint-evidence", state: "derived"}]
 		outputs: [{relation: "claims", state: "derived"}]
 	}
 
 	assessments: domain.projections["assess-constraint-claims"] & {
 		purpose: "assessment"
-		inputs: [{kind: "relation", relation: "claims", state: "derived"}]
+		inputs:  [{kind: "relation", relation: "claims", state: "derived"}]
 		outputs: [{relation: "assessments", state: "derived"}]
 	}
 
