@@ -1,0 +1,39 @@
+{
+  "repository": "https://github.com/fatb4f/monitor.git",
+  "integrationBranch": "integration/main",
+  "worktrees": [
+    {
+      "path": "/home/dev/src/monitor",
+      "role": "main",
+      "branch": "main",
+      "headCommit": "0520bf063fc73db83a69531865b33c52e9c7be6e",
+      "locked": false,
+      "prunable": false,
+      "clean": true,
+      "mergedIntoIntegration": false,
+      "mergedIntoMain": false
+    },
+    {
+      "path": "/home/dev/src/worktrees/monitor/integration-main",
+      "role": "integration",
+      "branch": "integration/main",
+      "headCommit": "0520bf063fc73db83a69531865b33c52e9c7be6e",
+      "locked": true,
+      "prunable": false,
+      "clean": true,
+      "mergedIntoIntegration": false,
+      "mergedIntoMain": false
+    },
+    {
+      "path": "/home/dev/src/worktrees/monitor/feat-synthetic-upstream-monitor",
+      "role": "feature",
+      "branch": "feat/synthetic-upstream-monitor",
+      "headCommit": "b222222222222222222222222222222222222222",
+      "locked": false,
+      "prunable": false,
+      "clean": true,
+      "mergedIntoIntegration": false,
+      "mergedIntoMain": false
+    }
+  ]
+}

@@ -1,0 +1,224 @@
+{
+  "conversation": {
+    "seedId": "seed-monitor-synthetic-001",
+    "conversation": {
+      "conversationId": "conv-monitor-synthetic-001",
+      "surface": "cli",
+      "promptDigest": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "execution": {
+      "conversationId": "conv-monitor-synthetic-001",
+      "surface": "cli",
+      "promptDigest": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "events": [
+        {
+          "event": "result",
+          "result": {
+            "conversation_id": "conv-monitor-synthetic-001",
+            "status": "success",
+            "response": "Validated synthetic upstream-monitor contract and gates.",
+            "duration_seconds": 1.8,
+            "num_turns": 1,
+            "usage": {
+              "input_tokens": 120,
+              "output_tokens": 45,
+              "thinking_tokens": 0,
+              "cache_read_tokens": 0,
+              "total_tokens": 165
+            }
+          }
+        }
+      ],
+      "result": {
+        "conversation_id": "conv-monitor-synthetic-001",
+        "status": "success",
+        "response": "Validated synthetic upstream-monitor contract and gates.",
+        "duration_seconds": 1.8,
+        "num_turns": 1,
+        "usage": {
+          "input_tokens": 120,
+          "output_tokens": 45,
+          "thinking_tokens": 0,
+          "cache_read_tokens": 0,
+          "total_tokens": 165
+        }
+      }
+    },
+    "headCommit": "b222222222222222222222222222222222222222"
+  },
+  "planning": {
+    "milestone": {
+      "graphqlMilestone": {
+        "number": 1,
+        "state": "OPEN",
+        "title": "Monitor Contract Spine"
+      }
+    },
+    "parentIssue": {
+      "graphqlIssue": {
+        "id": "I_mon_001",
+        "number": 10,
+        "state": "OPEN",
+        "title": "Establish contract-first upstream monitoring spine"
+      },
+      "milestone": {
+        "number": 1,
+        "state": "OPEN",
+        "title": "Monitor Contract Spine"
+      }
+    },
+    "subIssues": [
+      {
+        "parentIssueNumber": 10,
+        "graphqlIssue": {
+          "id": "I_mon_002",
+          "number": 11,
+          "state": "OPEN",
+          "title": "Qualify synthetic upstream-monitor template"
+        },
+        "milestone": {
+          "number": 1,
+          "state": "OPEN",
+          "title": "Monitor Contract Spine"
+        }
+      }
+    ],
+    "activeSubIssueNumber": 11
+  },
+  "worktree": {
+    "seed": {
+      "seedId": "seed-monitor-synthetic-001",
+      "conversation": {
+        "conversationId": "conv-monitor-synthetic-001",
+        "surface": "cli",
+        "promptDigest": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "repository": "https://github.com/fatb4f/monitor.git",
+      "baseRef": "refs/heads/integration/main",
+      "baseCommit": "0520bf063fc73db83a69531865b33c52e9c7be6e",
+      "targetRole": "feature",
+      "targetBranch": "feat/synthetic-upstream-monitor",
+      "worktreePath": "/home/dev/src/worktrees/monitor/feat-synthetic-upstream-monitor",
+      "locked": false,
+      "storage": "filesystem",
+      "treeSnapshot": {
+        "repo": "https://github.com/fatb4f/monitor.git",
+        "ref": "refs/heads/integration/main",
+        "commitOID": "0520bf063fc73db83a69531865b33c52e9c7be6e",
+        "entries": [
+          {"path": "contracts/governance/agy_tree_policy.cue", "kind": "file", "mode": "0644"},
+          {"path": "semconv/model/monitor.yaml", "kind": "file", "mode": "0644"}
+        ],
+        "untracked": [],
+        "ignoredDirty": []
+      }
+    },
+    "topology": {
+      "repository": "https://github.com/fatb4f/monitor.git",
+      "integrationBranch": "integration/main",
+      "worktrees": [
+        {
+          "path": "/home/dev/src/monitor",
+          "role": "main",
+          "branch": "main",
+          "headCommit": "0520bf063fc73db83a69531865b33c52e9c7be6e",
+          "locked": false,
+          "prunable": false,
+          "clean": true,
+          "mergedIntoIntegration": false,
+          "mergedIntoMain": false
+        },
+        {
+          "path": "/home/dev/src/worktrees/monitor/integration-main",
+          "role": "integration",
+          "branch": "integration/main",
+          "headCommit": "0520bf063fc73db83a69531865b33c52e9c7be6e",
+          "locked": true,
+          "prunable": false,
+          "clean": true,
+          "mergedIntoIntegration": false,
+          "mergedIntoMain": false
+        },
+        {
+          "path": "/home/dev/src/worktrees/monitor/feat-synthetic-upstream-monitor",
+          "role": "feature",
+          "branch": "feat/synthetic-upstream-monitor",
+          "headCommit": "b222222222222222222222222222222222222222",
+          "locked": false,
+          "prunable": false,
+          "clean": true,
+          "mergedIntoIntegration": false,
+          "mergedIntoMain": false
+        }
+      ]
+    }
+  },
+  "pullRequest": {
+    "repository": "fatb4f/monitor",
+    "number": 101,
+    "headBranch": "feat/synthetic-upstream-monitor",
+    "baseBranch": "integration/main",
+    "headCommit": "b222222222222222222222222222222222222222",
+    "baseCommit": "0520bf063fc73db83a69531865b33c52e9c7be6e",
+    "draft": false,
+    "state": "OPEN",
+    "graphqlPR": {
+      "number": 101,
+      "title": "feat: qualify synthetic upstream-monitor template",
+      "state": "OPEN",
+      "headRefName": "feat/synthetic-upstream-monitor",
+      "baseRefName": "integration/main",
+      "headRefOid": "b222222222222222222222222222222222222222",
+      "baseRefOid": "0520bf063fc73db83a69531865b33c52e9c7be6e",
+      "isDraft": false,
+      "mergeable": "MERGEABLE",
+      "mergeStateStatus": "CLEAN"
+    },
+    "cliView": {
+      "number": 101,
+      "title": "feat: qualify synthetic upstream-monitor template",
+      "state": "OPEN",
+      "headRefName": "feat/synthetic-upstream-monitor",
+      "baseRefName": "integration/main",
+      "headRefOid": "b222222222222222222222222222222222222222",
+      "baseRefOid": "0520bf063fc73db83a69531865b33c52e9c7be6e",
+      "isDraft": false
+    },
+    "reviews": [
+      {
+        "review": {
+          "id": "PRR_mon_001",
+          "state": "APPROVED",
+          "commit": {
+            "oid": "b222222222222222222222222222222222222222"
+          }
+        }
+      }
+    ],
+    "closingIssueNumbers": [11]
+  },
+  "status": "approved",
+  "telemetrySpan": {
+    "spanName": "agy.contract.validate contracts/basic_workflow",
+    "attributes": {
+      "agy.surface": "cli",
+      "agy.contract.package": "contracts/basic_workflow",
+      "agy.contract.admitted": true,
+      "agy.conversation.id": "conv-monitor-synthetic-001"
+    }
+  },
+  "stageSpans": [
+    {
+      "stage": "conversation",
+      "span": {
+        "spanName": "agy.workflow.conversation conv-monitor-synthetic-001",
+        "attributes": {
+          "agy.surface": "cli",
+          "agy.conversation.id": "conv-monitor-synthetic-001",
+          "agy.conversation.prompt_digest": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "agy.workflow.stage": "conversation"
+        }
+      }
+    }
+  ]
+}

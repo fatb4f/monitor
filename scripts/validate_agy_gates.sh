@@ -167,7 +167,8 @@ mutations = {
     "seed-disallowed-root.json": lambda d: d["treeSnapshot"]["entries"].append({"path": "rogue/file.txt", "kind": "file", "mode": "0644"}),
     "seed-host-plugins.json": lambda d: d["treeSnapshot"]["entries"].append({"path": ".agents/plugins.json", "kind": "file", "mode": "0644"}),
     "seed-commit-mismatch.json": lambda d: d.__setitem__("baseCommit", "9" * 40),
-    "seed-unlocked-integration.json": lambda d: (d.__setitem__("targetRole", "integration"), d.__setitem__("targetBranch", "integration/main"), d.__setitem__("locked", False)),
+    "seed-worker-from-main.json": lambda d: (d.__setitem__("baseRef", "refs/heads/main"), d["treeSnapshot"].__setitem__("ref", "refs/heads/main")),
+    "seed-unlocked-integration.json": lambda d: (d.__setitem__("baseRef", "refs/heads/main"), d["treeSnapshot"].__setitem__("ref", "refs/heads/main"), d.__setitem__("targetRole", "integration"), d.__setitem__("targetBranch", "integration/main"), d.__setitem__("locked", False)),
 }
 for name, fn in mutations.items():
     data = copy.deepcopy(base)
@@ -175,10 +176,26 @@ for name, fn in mutations.items():
     (out / name).write_text(json.dumps(data, indent=2) + "\n")
 PY
 
-for bad in seed-dirty.json seed-secret.json seed-disallowed-root.json seed-host-plugins.json seed-commit-mismatch.json seed-unlocked-integration.json; do
+for bad in seed-dirty.json seed-secret.json seed-disallowed-root.json seed-host-plugins.json seed-commit-mismatch.json seed-worker-from-main.json seed-unlocked-integration.json; do
   expect_fail "G2 adversarial ${bad}" \
     "${AGY_ADMIN_BIN}" guard seed --input "${TMP_DIR}/${bad}" --policy "${TREE_POLICY_JSON}"
 done
+
+# --- G2b: Worktree Topology Hygiene ---
+expect_pass "G2b valid worktree topology" \
+  "${AGY_ADMIN_BIN}" guard topology --input "${FIXTURES}/agy-topology-valid.json"
+
+python3 - "${FIXTURES}/agy-topology-valid.json" "${TMP_DIR}" <<'PY'
+import copy, json, pathlib, sys
+base = json.loads(pathlib.Path(sys.argv[1]).read_text())
+out = pathlib.Path(sys.argv[2])
+unpruned = copy.deepcopy(base)
+unpruned["worktrees"][2]["mergedIntoIntegration"] = True
+(out / "topo-unpruned-merged.json").write_text(json.dumps(unpruned, indent=2) + "\n")
+PY
+
+expect_fail "G2b adversarial unpruned merged worker worktree" \
+  "${AGY_ADMIN_BIN}" guard topology --input "${TMP_DIR}/topo-unpruned-merged.json"
 
 # --- G4: Weaver V2 Semconv, Formatted CUE Projection & Live-Check ---
 expect_pass "G4 Weaver V2 registry check (--future)" \
@@ -283,33 +300,36 @@ expect_fail "G5 adversarial gen_ai.completion leak" \
 expect_fail "G5 adversarial gen_ai.tool.call.arguments leak" \
   "${AGY_ADMIN_BIN}" guard span --input "${TMP_DIR}/span-args.json" --redaction=true
 
-# --- G10: GitHub Implementation Envelope & CI Merge Readiness ---
-expect_pass "G10 valid implementation envelope" \
-  "${AGY_ADMIN_BIN}" guard implementation --input "${FIXTURES}/agy-impl-valid.json"
+# --- G10: Basic Workflow Envelope & CI Merge Readiness ---
+expect_pass "G10 valid basic workflow envelope" \
+  "${AGY_ADMIN_BIN}" guard workflow --input "${FIXTURES}/agy-workflow-valid.json"
 expect_pass "G10 valid CI merge readiness (ALLOW_MERGE)" \
   "${AGY_ADMIN_BIN}" guard merge --input "${FIXTURES}/agy-ci-merge-valid.json" --policy "${GATE_POLICY_JSON}"
 
-python3 - "${FIXTURES}/agy-impl-valid.json" "${FIXTURES}/agy-ci-merge-valid.json" "${TMP_DIR}" <<'PY'
+python3 - "${FIXTURES}/agy-workflow-valid.json" "${FIXTURES}/agy-ci-merge-valid.json" "${TMP_DIR}" <<'PY'
 import copy, json, pathlib, sys
-impl_base = json.loads(pathlib.Path(sys.argv[1]).read_text())
+wf_base = json.loads(pathlib.Path(sys.argv[1]).read_text())
 ci_base = json.loads(pathlib.Path(sys.argv[2]).read_text())
 out = pathlib.Path(sys.argv[3])
 
-impl_sha_bad = copy.deepcopy(impl_base)
-impl_sha_bad["pullRequest"]["headCommit"] = "c" * 40
-impl_sha_bad["pullRequest"]["graphqlPR"]["headRefOid"] = "c" * 40
-impl_sha_bad["pullRequest"]["cliView"]["headRefOid"] = "c" * 40
-(out / "impl-sha-mismatch.json").write_text(json.dumps(impl_sha_bad, indent=2) + "\n")
+wf_sha_bad = copy.deepcopy(wf_base)
+wf_sha_bad["pullRequest"]["headCommit"] = "c" * 40
+wf_sha_bad["pullRequest"]["graphqlPR"]["headRefOid"] = "c" * 40
+wf_sha_bad["pullRequest"]["cliView"]["headRefOid"] = "c" * 40
+(out / "wf-sha-mismatch.json").write_text(json.dumps(wf_sha_bad, indent=2) + "\n")
 
-impl_span_bad = copy.deepcopy(impl_base)
-impl_span_bad["telemetrySpan"]["attributes"]["gen_ai.prompt"] = "raw prompt leak"
-(out / "impl-span-leak.json").write_text(json.dumps(impl_span_bad, indent=2) + "\n")
+wf_span_bad = copy.deepcopy(wf_base)
+wf_span_bad["telemetrySpan"]["attributes"]["gen_ai.prompt"] = "raw prompt leak"
+(out / "wf-span-leak.json").write_text(json.dumps(wf_span_bad, indent=2) + "\n")
+
+wf_no_milestone = copy.deepcopy(wf_base)
+del wf_no_milestone["planning"]["parentIssue"]["milestone"]
+(out / "wf-missing-milestone.json").write_text(json.dumps(wf_no_milestone, indent=2) + "\n")
 
 ci_draft = copy.deepcopy(ci_base)
-ci_draft["impl"]["pullRequest"]["draft"] = True
-ci_draft["impl"]["pullRequest"]["graphqlPR"]["isDraft"] = True
-ci_draft["impl"]["pullRequest"]["cliView"]["isDraft"] = True
-ci_draft["impl"]["pullRequest"]["createRequest"]["draft"] = True
+ci_draft["workflow"]["pullRequest"]["draft"] = True
+ci_draft["workflow"]["pullRequest"]["graphqlPR"]["isDraft"] = True
+ci_draft["workflow"]["pullRequest"]["cliView"]["isDraft"] = True
 (out / "ci-draft-hold.json").write_text(json.dumps(ci_draft, indent=2) + "\n")
 
 ci_missing_check = copy.deepcopy(ci_base)
@@ -326,10 +346,12 @@ ci_unredacted["telemetry"]["redactionClean"] = False
 (out / "ci-unredacted.json").write_text(json.dumps(ci_unredacted, indent=2) + "\n")
 PY
 
-expect_fail "G10 adversarial impl SHA mismatch" \
-  "${AGY_ADMIN_BIN}" guard implementation --input "${TMP_DIR}/impl-sha-mismatch.json"
-expect_fail "G10 adversarial impl span redaction leak" \
-  "${AGY_ADMIN_BIN}" guard implementation --input "${TMP_DIR}/impl-span-leak.json"
+expect_fail "G10 adversarial workflow SHA mismatch" \
+  "${AGY_ADMIN_BIN}" guard workflow --input "${TMP_DIR}/wf-sha-mismatch.json"
+expect_fail "G10 adversarial workflow span redaction leak" \
+  "${AGY_ADMIN_BIN}" guard workflow --input "${TMP_DIR}/wf-span-leak.json"
+expect_fail "G10 adversarial workflow missing parent milestone" \
+  "${AGY_ADMIN_BIN}" guard workflow --input "${TMP_DIR}/wf-missing-milestone.json"
 expect_fail "G10 adversarial draft PR (HOLD)" \
   "${AGY_ADMIN_BIN}" guard merge --input "${TMP_DIR}/ci-draft-hold.json" --policy "${GATE_POLICY_JSON}"
 expect_fail "G10 adversarial missing required check" \

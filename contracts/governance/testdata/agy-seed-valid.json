@@ -6,8 +6,8 @@
     "promptDigest": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
   },
   "repository": "https://github.com/fatb4f/monitor.git",
-  "baseRef": "refs/heads/main",
-  "baseCommit": "a11c30a111111111111111111111111111111111",
+  "baseRef": "refs/heads/integration/main",
+  "baseCommit": "0520bf063fc73db83a69531865b33c52e9c7be6e",
   "targetRole": "feature",
   "targetBranch": "feat/synthetic-upstream-monitor",
   "worktreePath": "/home/dev/src/worktrees/monitor/feat-synthetic-upstream-monitor",
@@ -15,8 +15,8 @@
   "storage": "filesystem",
   "treeSnapshot": {
     "repo": "https://github.com/fatb4f/monitor.git",
-    "ref": "refs/heads/main",
-    "commitOID": "a11c30a111111111111111111111111111111111",
+    "ref": "refs/heads/integration/main",
+    "commitOID": "0520bf063fc73db83a69531865b33c52e9c7be6e",
     "entries": [
       {"path": "AGENTS.md", "kind": "file", "mode": "0644"},
       {"path": "monitoring.cue", "kind": "file", "mode": "0644"},
