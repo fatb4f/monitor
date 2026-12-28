@@ -1,0 +1,52 @@
+# semconv/templates/registry/report/weaver.yaml
+params:
+  profile:
+    id: ""
+    task: ""
+    publication: ""
+    focus: ""
+    api_version: ""
+    kind: ""
+  run:
+    run_id: ""
+    profile_id: ""
+    checked_at: ""
+    authority_revision: ""
+    subject_revision: ""
+    previous_run: null
+    terminal_state: ""
+    qualification_state: ""
+    fsm_state: ""
+    resolved_count: 0
+    gap_count: 0
+    item_count: 0
+    record_count: 0
+  telemetry:
+    conversation_id: ""
+    prompt_digest: ""
+    surface: ""
+    semconv_schema_url: ""
+    redaction_clean: true
+    emitted_spans: []
+  provenance:
+    profile_id: ""
+    run_id: ""
+    authority_revision: ""
+    terminal_state: ""
+    qualification_state: ""
+    semconv_schema_url: ""
+    evidence_sha256: ""
+    redaction_clean: true
+  items: []
+  records: []
+  coverage_gaps: []
+
+templates:
+  - template: "report.md.j2"
+    filter: '{schema_url: .schema_url, attributes: ((.registry.attributes // []) | unique_by(.key) | sort_by(.key)), spans: ((.registry.spans // []) | unique_by(.type) | sort_by(.type)), metrics: ((.registry.metrics // []) | unique_by(.name) | sort_by(.name))}'
+    application_mode: single
+    file_name: "report.md"
+  - template: "summary.md.j2"
+    filter: '{schema_url: .schema_url, attributes: ((.registry.attributes // []) | unique_by(.key) | sort_by(.key)), spans: ((.registry.spans // []) | unique_by(.type) | sort_by(.type)), metrics: ((.registry.metrics // []) | unique_by(.name) | sort_by(.name))}'
+    application_mode: single
+    file_name: "summary.md"

@@ -1,7 +1,8 @@
 # Native OSS monitoring history
 
-Use `python3 scripts/landscape_baselines.py` in a full checkout to verify the
-committed history and obtain the comparison run for each registered scope.
+Use `python3 monitoring/tests/check_landscapes.py` (or `bash scripts/validate.sh`)
+in a full checkout to verify the schedule, registrations, and run contracts
+before selecting the comparison baseline for each registered scope.
 The latest native run can contain coverage gaps.
 
 ## December 9 defensive projection correction

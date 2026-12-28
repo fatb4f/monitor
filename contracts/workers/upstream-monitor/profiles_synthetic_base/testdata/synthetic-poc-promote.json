@@ -1,0 +1,72 @@
+{
+  "schemaVersion": "factory.poc-prototype-ready-gate/v1",
+  "candidateID": "poc-synthetic-thermal-controller",
+  "promotedAt": "2026-12-28T15:00:00Z",
+  "hypothesis": {
+    "id": "hyp-synthetic-thermal-controller",
+    "engineeringPath": {
+      "domain": "world.engineering-signals",
+      "snapshot": "20261227T120000Z",
+      "record": "sig-synthetic-thermal-controller"
+    },
+    "industrialProblem": {
+      "domain": "world.industrial-constraints",
+      "snapshot": "20261227T120000Z",
+      "record": "sig-synthetic-thermal-controller:energy"
+    },
+    "initiativeDemand": [
+      {
+        "domain": "world.canada-clean-energy",
+        "snapshot": "20261227T120000Z",
+        "record": "sig-synthetic-thermal-controller"
+      }
+    ],
+    "proposition": "Test whether a closed-loop PWM thermal-load controller using isolated current sensing can reduce winter peak feeder thermal excursion during bounded bench validation.",
+    "mechanism": "control-improvement",
+    "expectedLearning": [
+      "Measure closed-loop thermal excursion damping margin across a deterministic stepped load profile.",
+      "Quantify sensor latency, failsafe trip thresholds, and calibration drift under bench cycling."
+    ],
+    "falsifiers": [
+      "Controller fails to reduce peak temperature excursion by at least 15 percent within the 21-day bench protocol.",
+      "Sensor drift or fault-handling latency violates failsafe shutdown limits under injected disturbance."
+    ],
+    "state": "prototype-ready"
+  },
+  "boundedTest": {
+    "objective": "Validate thermal-excursion damping margin and failsafe cutoff determinism on an isolated bench load.",
+    "benchScope": "Offline single-phase synthetic resistive-inductive bench fixture with fault injection.",
+    "successMetrics": [
+      "Peak temperature excursion reduced by >= 15% over open-loop baseline",
+      "Failsafe trip completes within 50 ms across 100 injected fault cycles"
+    ],
+    "boundedDurationDays": 21,
+    "materialsOrStack": [
+      "STM32 nucleo controller",
+      "isolated Hall-effect current sensor",
+      "thermocouple logger"
+    ]
+  },
+  "coverageGaps": [
+    {
+      "gapID": "gap-synthetic-financial-corroboration",
+      "sourceDomain": "world.financial-signals",
+      "severity": "material",
+      "description": "Capital-market issuer filing corroboration remains outside this zero-network synthetic fixture.",
+      "invalidatesRationale": false
+    }
+  ],
+  "reviewerDecision": {
+    "hypothesis": "hyp-synthetic-thermal-controller",
+    "decision": "admit",
+    "reasons": [
+      "Explicit proposition, bounded 21-day bench test, expected learning, and quantitative falsifiers are complete.",
+      "Recorded coverage gap does not invalidate the engineering rationale (invalidatesRationale: false)."
+    ]
+  },
+  "grantEvidencePackage": {
+    "technicalUncertainty": "Whether isolated current-sensed PWM damping maintains stability and <50 ms failsafe trip behavior across stepped synthetic winter load profiles.",
+    "systematicInvestigation": "Controlled 21-day bench test protocol sweeping load steps, thermal soak, and injected sensor/actuator faults against stated falsifiers.",
+    "advancementClaim": "Establishes reproducible control-margin and fault-response limits for compact feeder thermal-load damping without switchgear replacement."
+  }
+}

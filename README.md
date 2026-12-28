@@ -20,7 +20,7 @@ Dedicated CUE-validated signal, engineering monitoring, and gated POC-candidate 
 
 ## Quickstart
 
-Requires CUE `v0.16.1+`, Python `3.12+`, and `uv`.
+Requires pinned bleeding-edge CUE `v0.19.0` (`bash scripts/install_cue_master.sh`, pinned in `scripts/cue_pin.env`; `cue.mod/module.cue` deliberately sets `v0.19.0` as a canary ratchet), Python `3.12+`, and `uv`.
 
 ```bash
 # Run full CUE, packaging, catalog, NLP, and monitoring validation

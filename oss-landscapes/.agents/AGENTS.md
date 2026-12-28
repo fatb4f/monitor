@@ -100,8 +100,9 @@ Acquire all three channels for both trees. Reuse acquisitions across scopes.
   Review public upstream evidence only. This scope grants no device access
   and makes no Mobile qualification, deployment or anonymity decision.
 
-Run `python3 scripts/landscape_baselines.py` from a full checkout before
-comparison. It checks each committed latest-pointer transition against the
-retained bundle and its pinned CUE schedule, then returns the most recent
-successful run for each currently registered source set. A null entry needs a
-first complete acquisition. A failed verification blocks comparison.
+Run `python3 monitoring/tests/check_landscapes.py` (or `bash scripts/validate.sh`)
+from a full checkout before comparison. Verify the committed latest-pointer
+transition against the retained bundle and its pinned CUE schedule to locate
+the most recent successful baseline for each currently registered source set.
+A missing baseline needs a first complete acquisition. A failed verification
+blocks comparison.

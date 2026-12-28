@@ -1,0 +1,5 @@
+{
+  "gen_ai.operation.name": "execute_tool",
+  "gen_ai.tool.name": "upstream_monitor_acquire",
+  "gen_ai.prompt": "LEAKED RAW PROMPT PAYLOAD MUST FAIL CLOSED"
+}

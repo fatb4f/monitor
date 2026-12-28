@@ -1,0 +1,32 @@
+{
+  "seedId": "seed-monitor-synthetic-001",
+  "conversation": {
+    "conversationId": "conv-monitor-synthetic-001",
+    "surface": "cli",
+    "promptDigest": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "repository": "https://github.com/fatb4f/monitor.git",
+  "baseRef": "refs/heads/main",
+  "baseCommit": "a11c30a111111111111111111111111111111111",
+  "targetRole": "feature",
+  "targetBranch": "feat/synthetic-upstream-monitor",
+  "worktreePath": "/home/dev/src/worktrees/monitor/feat-synthetic-upstream-monitor",
+  "locked": false,
+  "storage": "filesystem",
+  "treeSnapshot": {
+    "repo": "https://github.com/fatb4f/monitor.git",
+    "ref": "refs/heads/main",
+    "commitOID": "a11c30a111111111111111111111111111111111",
+    "entries": [
+      {"path": "AGENTS.md", "kind": "file", "mode": "0644"},
+      {"path": "monitoring.cue", "kind": "file", "mode": "0644"},
+      {"path": "registry.cue", "kind": "file", "mode": "0644"},
+      {"path": ".agents/agy-admin.cue", "kind": "file", "mode": "0644"},
+      {"path": "contracts/governance/agy_tree_policy.cue", "kind": "file", "mode": "0644"},
+      {"path": "semconv/model/monitor.yaml", "kind": "file", "mode": "0644"},
+      {"path": "projects/synthetic-monitor-template/.agents/AGENTS.md", "kind": "file", "mode": "0644"}
+    ],
+    "untracked": [],
+    "ignoredDirty": []
+  }
+}

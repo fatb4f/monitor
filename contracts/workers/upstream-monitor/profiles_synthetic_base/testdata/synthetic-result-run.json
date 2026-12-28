@@ -1,0 +1,45 @@
+{
+  "artifact": {
+    "sha256": "505424acc945a5b09dc38cd69c17a98a0a6f6182435230fa00444340265d4f87",
+    "uri": "https://monitor.synthetic.example/bundles/20261227T120000Z/manifest.json"
+  },
+  "coverage": "complete",
+  "gaps": [],
+  "generatedAt": "2026-12-27T12:00:00Z",
+  "publication": "admitted",
+  "results": [
+    {
+      "assessment": "unassessed",
+      "evidence": [
+        {
+          "locator": "/events/0",
+          "role": "basis",
+          "uri": "https://monitor.synthetic.example/bundles/20261227T120000Z/evidence.json"
+        }
+      ],
+      "itemID": "event.synthetic.spec-1-1-0.2026-12-20",
+      "kind": "observation",
+      "observedAt": "2026-12-27T12:00:00Z",
+      "runID": "20261227T120000Z",
+      "schemaVersion": "factory.monitoring-result/v1",
+      "source": {
+        "acquiredAt": "2026-12-27T12:00:00Z",
+        "channel": "releases",
+        "publishedAt": "2026-12-20",
+        "publisher": "spec-authority",
+        "recordID": "SPEC-1.1.0",
+        "revision": "v1.1.0",
+        "uri": "https://spec.synthetic.example/releases/v1.1.0"
+      },
+      "summary": "Primary release SPEC-1.1.0 specifies deterministic Weaver V2 MiniJinja double-render verification and fail-closed redaction checks.",
+      "targetID": "synthetic-base",
+      "taskID": "projects.synthetic-monitor-template.upstream-monitor",
+      "title": "Spec authority v1.1.0 mandates deterministic double-render parity"
+    }
+  ],
+  "runID": "20261227T120000Z",
+  "schemaVersion": "factory.monitoring-run/v1",
+  "targetID": "synthetic-base",
+  "taskID": "projects.synthetic-monitor-template.upstream-monitor",
+  "upstreamOutcome": "events_observed"
+}

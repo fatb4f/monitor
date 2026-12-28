@@ -1,0 +1,123 @@
+{%- macro cell(v) -%}{{ (v | default("", true) | string) | replace("|", "\\|") | replace("\r\n", " ") | replace("\n", " ") }}{%- endmacro -%}
+{%- set profile = params.profile | default({}) -%}
+{%- set run = params.run | default({}) -%}
+{%- set telemetry = params.telemetry | default({}) -%}
+{%- set prov = params.provenance | default({}) -%}
+{%- set items = params.items | default([]) -%}
+{%- set records = params.records | default([]) -%}
+{%- set gaps = params.coverage_gaps | default([]) -%}
+{%- set profile_id = prov.profile_id | default(run.profile_id | default(profile.id | default("unknown", true), true), true) -%}
+{%- set run_id = prov.run_id | default(run.run_id | default("unknown", true), true) -%}
+{%- set schema_url = prov.semconv_schema_url | default(ctx.schema_url, true) -%}
+{%- set emitted_spans = telemetry.emitted_spans | default([]) -%}
+<!-- Generated deterministically by Weaver V2 (`weaver registry generate --v2`). DO NOT HAND-EDIT. -->
+# Upstream Monitor Report: {{ profile_id }} (`{{ run_id }}`)
+
+## Provenance
+
+| Field | Value |
+| --- | --- |
+| `profile_id` | `{{ cell(profile_id) }}` |
+| `run_id` | `{{ cell(run_id) }}` |
+| `authority_revision` | `{{ cell(prov.authority_revision | default(run.authority_revision, true)) }}` |
+| `terminal_state` | `{{ cell(prov.terminal_state | default(run.terminal_state, true)) }}` |
+| `qualification_state` | `{{ cell(prov.qualification_state | default(run.qualification_state, true)) }}` |
+| `semconv_schema_url` | `{{ cell(schema_url) }}` |
+| `evidence_sha256` | `{{ cell(prov.evidence_sha256) }}` |
+| `redaction_clean` | `{{ "true" if prov.redaction_clean else "false" }}` |
+
+## Run Identity & Authority
+
+- **Profile ID**: `{{ profile_id }}`
+{%- if profile.task %}
+- **Task**: `{{ profile.task }}`
+{%- endif %}
+{%- if profile.publication %}
+- **Publication Root**: `{{ profile.publication }}`
+{%- endif %}
+{%- if profile.focus %}
+- **Focus**: {{ profile.focus }}
+{%- endif %}
+{%- if profile.api_version %}
+- **Contract API Version**: `{{ profile.api_version }}`
+{%- endif %}
+{%- if profile.kind %}
+- **Contract Kind**: `{{ profile.kind }}`
+{%- endif %}
+{%- if run.checked_at %}
+- **Checked At**: `{{ run.checked_at }}`
+{%- endif %}
+{%- if run.subject_revision %}
+- **Subject Revision**: `{{ run.subject_revision }}`
+{%- endif %}
+- **Previous Run**: `{{ run.previous_run if run.previous_run else "none" }}`
+{%- if run.fsm_state %}
+- **FSM State**: `{{ run.fsm_state }}`
+{%- endif %}
+- **Counts**: {{ run.item_count | default(items | length) }} items, {{ run.record_count | default(records | length) }} records, {{ run.resolved_count | default(records | length) }} resolved, {{ run.gap_count | default(gaps | length) }} coverage gaps
+
+## Admitted Items
+
+{% if items | length == 0 -%}
+_No admitted items recorded in this run._
+{% else -%}
+| ID | Title | Stream | Disposition | Decision | Severity | Summary |
+| --- | --- | --- | --- | --- | --- | --- |
+{% for item in items -%}
+| `{{ cell(item.id) }}` | {{ cell(item.title) }} | {{ cell(item.stream | default("-")) }} | {{ cell(item.disposition | default("-")) }} | {{ cell(item.decision | default("-")) }} | {{ cell(item.severity | default("-")) }} | {{ cell(item.summary) }} |
+{% endfor -%}
+{% endif %}
+## Evidence Records
+
+{% if records | length == 0 -%}
+_No evidence records recorded in this run._
+{% else -%}
+| ID | Source | Channel | Origin | Record | Revision | Source Date | Selector | URL |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+{% for rec in records -%}
+| `{{ cell(rec.id) }}` | `{{ cell(rec.source) }}` | `{{ cell(rec.channel) }}` | `{{ cell(rec.origin) }}` | {{ cell(rec.record) }} | `{{ cell(rec.revision) }}` | `{{ cell(rec.source_date | default("-")) }}` | {{ cell(rec.selector) }} | {{ cell(rec.url) }} |
+{% endfor -%}
+{% endif %}
+## Coverage Gaps
+
+{% if gaps | length == 0 -%}
+_No coverage gaps recorded._
+{% else -%}
+| Source | Channel | Severity | Invalidates Rationale | Reason | Next Action |
+| --- | --- | --- | --- | --- | --- |
+{% for gap in gaps -%}
+| `{{ cell(gap.source) }}` | `{{ cell(gap.channel) }}` | `{{ cell(gap.severity | default("material", true)) }}` | `{{ "true" if gap.invalidates_rationale else "false" }}` | {{ cell(gap.reason) }} | {{ cell(gap.next) }} |
+{% endfor -%}
+{% endif %}
+## Telemetry & Semconv Conformance
+
+- **Resolved Registry Schema URL**: `{{ ctx.schema_url }}`
+{%- if telemetry.surface %}
+- **Execution Surface**: `{{ telemetry.surface }}`
+{%- endif %}
+{%- if telemetry.conversation_id %}
+- **Conversation ID**: `{{ telemetry.conversation_id }}`
+{%- endif %}
+{%- if telemetry.prompt_digest %}
+- **Prompt Digest (SHA-256)**: `{{ telemetry.prompt_digest }}`
+{%- endif %}
+- **Redaction Clean**: `{{ "true" if (telemetry.redaction_clean and prov.redaction_clean) else "false" }}`
+- **Emitted Spans**: {% if emitted_spans | length > 0 %}{% for s in emitted_spans %}`{{ s }}`{% if not loop.last %}, {% endif %}{% endfor %}{% else %}_none recorded_{% endif %}
+
+### Registered V2 Spans (`{{ ctx.schema_url }}`)
+
+| Span Type | Kind | Stability | Required Attributes | Emitted |
+| --- | --- | --- | --- | --- |
+{% for span in ctx.spans | default([]) -%}
+{%- set req_attrs = span.attributes | default([]) | selectattr("requirement_level", "equalto", "required") | list | sort(attribute='key') -%}
+| `{{ span.type }}` | `{{ span.kind }}` | `{{ span.stability }}` | {% for attr in req_attrs %}`{{ attr.key }}`{% if not loop.last %}, {% endif %}{% endfor %} | `{{ "yes" if span.type in emitted_spans else "no" }}` |
+{% endfor %}
+### Registered V2 Metrics (`{{ ctx.schema_url }}`)
+
+| Metric Name | Instrument | Unit | Stability | Required Attributes |
+| --- | --- | --- | --- | --- |
+{% for metric in ctx.metrics | default([]) -%}
+{%- set req_attrs = metric.attributes | default([]) | selectattr("requirement_level", "equalto", "required") | list | sort(attribute='key') -%}
+| `{{ metric.name }}` | `{{ metric.instrument }}` | `{{ metric.unit }}` | `{{ metric.stability }}` | {% for attr in req_attrs %}`{{ attr.key }}`{% if not loop.last %}, {% endif %}{% endfor %} |
+{% endfor %}
+

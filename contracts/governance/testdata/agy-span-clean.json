@@ -1,0 +1,7 @@
+{
+  "gen_ai.operation.name": "execute_tool",
+  "gen_ai.tool.name": "upstream_monitor_acquire",
+  "agy.surface": "cli",
+  "agy.conversation.id": "conv-monitor-synthetic-001",
+  "agy.conversation.prompt_digest": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+}

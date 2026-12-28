@@ -1,0 +1,127 @@
+{
+  "schemaVersion": "factory.poc-handoff-bundle/v1",
+  "runID": "20261227T120000Z",
+  "generatedAt": "2026-12-27T12:00:00Z",
+  "sourceExtractionSHA256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+  "candidates": [
+    {
+      "schemaVersion": "factory.poc-candidate-handoff/v1",
+      "candidateID": "poc-synthetic-thermal-controller",
+      "sourceSignalID": "sig-synthetic-thermal-controller",
+      "runID": "20261227T120000Z",
+      "generatedAt": "2026-12-27T12:00:00Z",
+      "entryDisposition": "poc-candidate",
+      "pocState": "proposed",
+      "priorityScore": 82.5,
+      "hypothesis": {
+        "id": "hyp-synthetic-thermal-controller",
+        "engineeringPath": {
+          "domain": "world.engineering-signals",
+          "snapshot": "20261227T120000Z",
+          "record": "sig-synthetic-thermal-controller"
+        },
+        "industrialProblem": {
+          "domain": "world.industrial-constraints",
+          "snapshot": "20261227T120000Z",
+          "record": "sig-synthetic-thermal-controller:energy"
+        },
+        "initiativeDemand": [
+          {
+            "domain": "world.canada-clean-energy",
+            "snapshot": "20261227T120000Z",
+            "record": "sig-synthetic-thermal-controller"
+          }
+        ],
+        "proposition": "Test whether a closed-loop PWM thermal-load controller using isolated current sensing can reduce winter peak feeder thermal excursion during bounded bench validation.",
+        "mechanism": "control-improvement",
+        "expectedLearning": [
+          "Measure closed-loop thermal excursion damping margin across a deterministic stepped load profile.",
+          "Quantify sensor latency, failsafe trip thresholds, and calibration drift under bench cycling."
+        ],
+        "falsifiers": [
+          "Controller fails to reduce peak temperature excursion by at least 15 percent within the 21-day bench protocol.",
+          "Sensor drift or fault-handling latency violates failsafe shutdown limits under injected disturbance."
+        ],
+        "state": "proposed"
+      },
+      "engineeringMechanism": {
+        "summary": "Isolated Hall-effect current sensing coupled to a deterministic microcontroller PWM thermal-load regulator.",
+        "surface": "power-electronics-control",
+        "technicalStack": [
+          "STM32 MCU",
+          "isolated Hall-effect current sensor",
+          "closed-loop PWM load regulator"
+        ],
+        "admittedBasis": "primary-technical-source",
+        "evidenceQuotes": [
+          "Primary technical release documents deterministic closed-loop PWM regulation with isolated current feedback across synthetic thermal load steps."
+        ],
+        "sourceURLs": [
+          "https://spec.synthetic.example/releases/v1.1.0"
+        ]
+      },
+      "industrialProblemEvidence": {
+        "chokePoint": "Peak winter feeder thermal overload under constrained substation equipment lead times",
+        "constraintCategory": "energy",
+        "epistemicState": "observed-bottleneck",
+        "evidenceQuotes": [
+          "Observed thermal overload ceiling limits peak feeder utilization before capital switchgear upgrades can be delivered."
+        ],
+        "sourceURLs": [
+          "https://spec.synthetic.example/advisories/thermal-bottleneck-2026"
+        ]
+      },
+      "priorityBoost": {
+        "fundingProgram": "Synthetic Clean Grid Pilot Envelope",
+        "instrument": "grant",
+        "amountCAD": 250000,
+        "priorityWeightOnly": true,
+        "note": "Funding signal adjusts triage priority weight only and never substitutes for admitted mechanism or industrial problem evidence."
+      },
+      "coverageGaps": [
+        {
+          "gapID": "gap-synthetic-financial-corroboration",
+          "sourceDomain": "world.financial-signals",
+          "severity": "material",
+          "description": "Capital-market issuer filing corroboration remains outside this zero-network synthetic fixture.",
+          "invalidatesRationale": false
+        }
+      ],
+      "hasMaterialCoverageGap": true,
+      "boundedTestDraft": {
+        "objective": "Validate thermal-excursion damping margin and failsafe cutoff determinism on an isolated bench load.",
+        "benchScope": "Offline single-phase synthetic resistive-inductive bench fixture with fault injection.",
+        "successMetrics": [
+          "Peak temperature excursion reduced by >= 15% over open-loop baseline",
+          "Failsafe trip completes within 50 ms across 100 injected fault cycles"
+        ],
+        "boundedDurationDays": 21,
+        "materialsOrStack": [
+          "STM32 nucleo controller",
+          "isolated Hall-effect current sensor",
+          "thermocouple logger"
+        ]
+      },
+      "downstreamContext": {
+        "benchTrackRef": "monitoring/montreal-maker-resources (offline bench prototyping reference)",
+        "grantEvidenceNotes": "Proposition, bounded test, expected learning, and falsifiers remain auditable if promoted."
+      }
+    }
+  ],
+  "rejectedForMissingMechanismOrProblem": [
+    {
+      "signalID": "sig-synthetic-funding-only",
+      "disposition": "track",
+      "reason": "Funding demand signal lacked an admitted engineering mechanism and explicit industrial problem evidence; priorityWeightOnly preserved."
+    }
+  ],
+  "coverageGaps": [
+    {
+      "gapID": "gap-synthetic-financial-corroboration",
+      "sourceDomain": "world.financial-signals",
+      "severity": "material",
+      "description": "Capital-market issuer filing corroboration remains outside this zero-network synthetic fixture.",
+      "invalidatesRationale": false
+    }
+  ]
+}

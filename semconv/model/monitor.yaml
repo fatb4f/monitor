@@ -1,0 +1,358 @@
+# semconv/model/monitor.yaml
+# Monitor and defensive telemetry semantic conventions (Weaver V2 definition/2).
+file_format: definition/2
+
+attributes:
+  - key: monitor.profile_id
+    type: string
+    brief: Identifier of the upstream-monitor profile executing the run.
+    stability: development
+    examples: ["synthetic-base", "biochemical-wearables", "ctrl"]
+
+  - key: monitor.run_id
+    type: string
+    brief: UTC run identifier formatted as YYYYMMDDTHHMMSSZ.
+    stability: development
+    examples: ["20261227T120000Z"]
+
+  - key: monitor.fsm.state
+    type:
+      members:
+        - id: discovered
+          value: DISCOVERED
+          brief: Run dispatched and authority metadata discovered.
+          stability: development
+        - id: seeded
+          value: SEEDED
+          brief: Worktree and baseline state verified by admission guard.
+          stability: development
+        - id: collecting
+          value: COLLECTING
+          brief: Acquiring source-qualified upstream observations.
+          stability: development
+        - id: normalized
+          value: NORMALIZED
+          brief: Evidence normalized and validated against profile CUE contracts.
+          stability: development
+        - id: rendered
+          value: RENDERED
+          brief: Report and summary deterministically rendered from validated inputs.
+          stability: development
+        - id: gated
+          value: GATED
+          brief: Promotion, redaction, and bundle-sealing gates evaluated.
+          stability: development
+        - id: promoted
+          value: PROMOTED
+          brief: Run bundle sealed and promoted to latest pointer.
+          stability: development
+        - id: held
+          value: HELD
+          brief: Run held pending human review, coverage resolution, or lease release.
+          stability: development
+        - id: failed
+          value: FAILED
+          brief: Run terminated fail-closed on a violated contract or gate.
+          stability: development
+        - id: recovering
+          value: RECOVERING
+          brief: Run executing bounded retry or lease recovery after a disturbance.
+          stability: development
+    brief: Current macro finite-state-machine state of the monitoring plant.
+    stability: development
+    examples: ["DISCOVERED", "RENDERED", "PROMOTED"]
+
+  - key: monitor.terminal_state
+    type:
+      members:
+        - id: terminal_success
+          value: terminal_success
+          brief: Run completed with all required sources resolved.
+          stability: development
+        - id: terminal_abort
+          value: terminal_abort
+          brief: Run aborted fail-closed due to an invariant or gate failure.
+          stability: development
+        - id: terminal_deferred
+          value: terminal_deferred
+          brief: Run deferred without publishing a new terminal bundle.
+          stability: development
+        - id: coverage_gap
+          value: coverage_gap
+          brief: Run completed with one or more recorded material coverage gaps.
+          stability: development
+    brief: Terminal outcome classification recorded in the run bundle manifest.
+    stability: development
+    examples: ["terminal_success", "coverage_gap"]
+
+  - key: monitor.qualification_state
+    type:
+      members:
+        - id: observation_only
+          value: observation_only
+          brief: Observations validated without downstream executable verification.
+          stability: development
+        - id: executable_validated
+          value: executable_validated
+          brief: Subject executable validation passed.
+          stability: development
+        - id: executable_failed
+          value: executable_failed
+          brief: Subject executable validation failed.
+          stability: development
+    brief: Executable qualification status orthogonal to macro FSM terminal state.
+    stability: development
+    examples: ["observation_only", "executable_validated"]
+
+  - key: monitor.authority_revision
+    type: string
+    brief: 40-character hexadecimal Git commit SHA of the pre-publication authority snapshot.
+    stability: development
+    examples: ["aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"]
+
+  - key: monitor.publication_revision
+    type: string
+    brief: 40-character hexadecimal Git commit SHA that seals manifest.json (never self-referential).
+    stability: development
+    examples: ["bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"]
+
+  - key: monitor.coverage.resolved_count
+    type: int
+    brief: Count of source-qualified observations or channels resolved during the run.
+    stability: development
+    examples: [5]
+
+  - key: monitor.coverage.gap_count
+    type: int
+    brief: Count of recorded coverage gaps during the run.
+    stability: development
+    examples: [0, 1]
+
+  - key: monitor.dag.node
+    type: string
+    brief: Scheduled task DAG node identifier executing this stage.
+    stability: development
+    examples: ["N0", "N4", "N5", "N6"]
+
+  - key: monitor.gate.name
+    type: string
+    brief: Identifier of the contract, telemetry, render, or promotion gate evaluated.
+    stability: development
+    examples: ["G1_cue_core", "G4_weaver", "G5_span_redaction", "G6_render", "G7_bundle_seal"]
+
+  - key: monitor.gate.admitted
+    type: boolean
+    brief: Whether the evaluated fail-closed gate admitted the run artifact or transition.
+    stability: development
+    examples: [true, false]
+
+  - key: monitor.redaction.clean
+    type: boolean
+    brief: Whether telemetry and rendered outputs passed forbidden-key redaction checks.
+    stability: development
+    examples: [true]
+
+  - key: factory.monitoring.kind
+    type:
+      members:
+        - id: release
+          value: release
+          brief: Published release.
+          stability: development
+        - id: release_channel_check
+          value: release-channel-check
+          brief: Release channel checked without a known version.
+          stability: development
+        - id: citation
+          value: citation
+          brief: Public citation.
+          stability: development
+        - id: reference
+          value: reference
+          brief: Structured report.
+          stability: development
+        - id: collection
+          value: collection
+          brief: Public collection.
+          stability: development
+    brief: Observation category without source or subject identifiers.
+    stability: development
+    examples: ["release", "citation"]
+
+entities:
+  - type: monitor.profile
+    stability: development
+    brief: Monitoring profile configuration and contract authority identity.
+    identity:
+      - ref: monitor.profile_id
+    description:
+      - ref: monitor.authority_revision
+        requirement_level: recommended
+
+  - type: monitor.run
+    stability: development
+    brief: Single deterministic execution of a scheduled monitoring profile.
+    identity:
+      - ref: monitor.run_id
+    description:
+      - ref: monitor.authority_revision
+        requirement_level: recommended
+      - ref: monitor.terminal_state
+        requirement_level: recommended
+      - ref: monitor.qualification_state
+        requirement_level: recommended
+      - ref: monitor.publication_revision
+        requirement_level: opt_in
+
+spans:
+  - type: monitor.run.stage
+    entity_associations:
+      - all_of:
+          - monitor.profile
+          - monitor.run
+    name:
+      note: Span name identifying the monitoring FSM stage and DAG node.
+      templates:
+        - "monitor.run.stage"
+        - "monitor.run.stage {monitor.dag.node}"
+    kind: internal
+    stability: development
+    brief: Executes a single stage transition of a scheduled monitoring run.
+    attributes:
+      - ref: monitor.profile_id
+        requirement_level: required
+      - ref: monitor.run_id
+        requirement_level: required
+      - ref: monitor.fsm.state
+        requirement_level: required
+      - ref: monitor.dag.node
+        requirement_level: required
+      - ref: monitor.authority_revision
+        requirement_level: required
+      - ref: monitor.terminal_state
+        requirement_level: recommended
+      - ref: monitor.qualification_state
+        requirement_level: recommended
+      - ref: monitor.redaction.clean
+        requirement_level: recommended
+
+  - type: monitor.source.acquire
+    entity_associations:
+      - all_of:
+          - monitor.profile
+          - monitor.run
+    name:
+      note: Span name describing bounded upstream source acquisition.
+      templates:
+        - "monitor.source.acquire"
+    kind: internal
+    stability: development
+    brief: Acquires source-qualified observations and records resolved and coverage-gap counts.
+    attributes:
+      - ref: monitor.profile_id
+        requirement_level: required
+      - ref: monitor.run_id
+        requirement_level: required
+      - ref: monitor.authority_revision
+        requirement_level: required
+      - ref: monitor.coverage.resolved_count
+        requirement_level: required
+      - ref: monitor.coverage.gap_count
+        requirement_level: required
+      - ref: monitor.dag.node
+        requirement_level: recommended
+
+  - type: monitor.report.render
+    entity_associations:
+      - all_of:
+          - monitor.profile
+          - monitor.run
+    name:
+      note: Span name describing deterministic Weaver V2 report and summary rendering.
+      templates:
+        - "monitor.report.render"
+    kind: internal
+    stability: development
+    brief: Deterministically renders report.md and summary.md from validated CUE and evidence inputs.
+    attributes:
+      - ref: monitor.profile_id
+        requirement_level: required
+      - ref: monitor.run_id
+        requirement_level: required
+      - ref: monitor.authority_revision
+        requirement_level: required
+      - ref: monitor.redaction.clean
+        requirement_level: required
+      - ref: monitor.dag.node
+        requirement_level: recommended
+      - ref: monitor.terminal_state
+        requirement_level: recommended
+
+  - type: monitor.bundle.seal
+    entity_associations:
+      - all_of:
+          - monitor.profile
+          - monitor.run
+    name:
+      note: Span name describing immutable run bundle sealing and latest pointer publication.
+      templates:
+        - "monitor.bundle.seal"
+    kind: internal
+    stability: development
+    brief: Seals an immutable run bundle directory, verifies Git blob SHAs, and binds latest.json.
+    attributes:
+      - ref: monitor.profile_id
+        requirement_level: required
+      - ref: monitor.run_id
+        requirement_level: required
+      - ref: monitor.authority_revision
+        requirement_level: required
+      - ref: monitor.publication_revision
+        requirement_level: required
+      - ref: monitor.terminal_state
+        requirement_level: required
+      - ref: monitor.qualification_state
+        requirement_level: required
+      - ref: monitor.coverage.resolved_count
+        requirement_level: recommended
+      - ref: monitor.coverage.gap_count
+        requirement_level: recommended
+
+  - type: monitor.gate.evaluate
+    entity_associations:
+      - all_of:
+          - monitor.profile
+          - monitor.run
+    name:
+      note: Span name describing fail-closed contract, telemetry, or promotion gate evaluation.
+      templates:
+        - "monitor.gate.evaluate"
+        - "monitor.gate.evaluate {monitor.gate.name}"
+    kind: internal
+    stability: development
+    brief: Evaluates a fail-closed admission or promotion gate for a monitoring run.
+    attributes:
+      - ref: monitor.profile_id
+        requirement_level: required
+      - ref: monitor.run_id
+        requirement_level: required
+      - ref: monitor.gate.name
+        requirement_level: required
+      - ref: monitor.gate.admitted
+        requirement_level: required
+      - ref: monitor.redaction.clean
+        requirement_level: required
+      - ref: monitor.dag.node
+        requirement_level: recommended
+      - ref: monitor.fsm.state
+        requirement_level: recommended
+
+metrics:
+  - name: factory.monitoring.observations
+    brief: Number of validated observations processed by the weekly projection.
+    instrument: counter
+    unit: "{observation}"
+    stability: development
+    attributes:
+      - ref: factory.monitoring.kind
+        requirement_level: required

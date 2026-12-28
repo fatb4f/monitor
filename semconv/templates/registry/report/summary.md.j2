@@ -1,0 +1,67 @@
+{%- macro cell(v) -%}{{ (v | default("", true) | string) | replace("|", "\\|") | replace("\r\n", " ") | replace("\n", " ") }}{%- endmacro -%}
+{%- set profile = params.profile | default({}) -%}
+{%- set run = params.run | default({}) -%}
+{%- set telemetry = params.telemetry | default({}) -%}
+{%- set prov = params.provenance | default({}) -%}
+{%- set items = params.items | default([]) -%}
+{%- set records = params.records | default([]) -%}
+{%- set gaps = params.coverage_gaps | default([]) -%}
+{%- set profile_id = prov.profile_id | default(run.profile_id | default(profile.id | default("unknown", true), true), true) -%}
+{%- set run_id = prov.run_id | default(run.run_id | default("unknown", true), true) -%}
+{%- set schema_url = prov.semconv_schema_url | default(ctx.schema_url, true) -%}
+{%- set emitted_spans = telemetry.emitted_spans | default([]) -%}
+<!-- Generated deterministically by Weaver V2 (`weaver registry generate --v2`). DO NOT HAND-EDIT. -->
+# Run Summary: {{ profile_id }} (`{{ run_id }}`)
+
+## Provenance
+
+| Field | Value |
+| --- | --- |
+| `profile_id` | `{{ cell(profile_id) }}` |
+| `run_id` | `{{ cell(run_id) }}` |
+| `authority_revision` | `{{ cell(prov.authority_revision | default(run.authority_revision, true)) }}` |
+| `terminal_state` | `{{ cell(prov.terminal_state | default(run.terminal_state, true)) }}` |
+| `qualification_state` | `{{ cell(prov.qualification_state | default(run.qualification_state, true)) }}` |
+| `semconv_schema_url` | `{{ cell(schema_url) }}` |
+| `evidence_sha256` | `{{ cell(prov.evidence_sha256) }}` |
+| `redaction_clean` | `{{ "true" if prov.redaction_clean else "false" }}` |
+
+## Snapshot
+
+{% if run.checked_at -%}
+- **Checked At**: `{{ run.checked_at }}`
+{% endif -%}
+{% if run.fsm_state -%}
+- **FSM State**: `{{ run.fsm_state }}`
+{% endif -%}
+- **Previous Run**: `{{ run.previous_run if run.previous_run else "none" }}`
+- **Items**: {{ run.item_count | default(items | length) }}
+- **Records**: {{ run.record_count | default(records | length) }}
+- **Resolved Sources/Records**: {{ run.resolved_count | default(records | length) }}
+- **Coverage Gaps**: {{ run.gap_count | default(gaps | length) }}
+
+## Item Highlights
+
+{% if items | length == 0 -%}
+_No admitted items recorded in this run._
+{% else -%}
+{% for item in items -%}
+- **`{{ item.id }}`** — {{ item.title }}{% if item.stream %} (`{{ item.stream }}`){% endif %}{% if item.disposition %} [{{ item.disposition }}]{% endif %}{% if item.decision %} [decision: `{{ item.decision }}`]{% endif %}{% if item.severity %} [severity: `{{ item.severity }}`]{% endif %}{% if item.summary %}: {{ item.summary }}{% endif %}
+{% endfor -%}
+{% endif %}
+## Coverage Gaps
+
+{% if gaps | length == 0 -%}
+_No coverage gaps recorded._
+{% else -%}
+{% for gap in gaps -%}
+- **`{{ gap.source }}/{{ gap.channel }}`** (`{{ gap.severity | default("material", true) }}`, invalidates rationale: `{{ "true" if gap.invalidates_rationale else "false" }}`): {{ gap.reason }} — Next: {{ gap.next }}
+{% endfor -%}
+{% endif %}
+## Telemetry & Semconv Summary
+
+- **Registry Schema URL**: `{{ ctx.schema_url }}`
+- **Registered V2 Spans**: {{ ctx.spans | default([]) | length }} ({% for span in ctx.spans | default([]) %}`{{ span.type }}`{% if not loop.last %}, {% endif %}{% endfor %})
+- **Registered V2 Metrics**: {{ ctx.metrics | default([]) | length }} ({% for metric in ctx.metrics | default([]) %}`{{ metric.name }}`{% if not loop.last %}, {% endif %}{% endfor %})
+- **Emitted Spans**: {{ emitted_spans | length }}{% if emitted_spans | length > 0 %} ({% for s in emitted_spans %}`{{ s }}`{% if not loop.last %}, {% endif %}{% endfor %}){% endif %}
+- **Redaction Clean**: `{{ "true" if (telemetry.redaction_clean and prov.redaction_clean) else "false" }}`

@@ -1,0 +1,31 @@
+{
+  "apiVersion": "factory.upstream-monitor.run-bundle/v3",
+  "kind": "UpstreamMonitorRunBundle",
+  "run_id": "20261227T120000Z",
+  "profile_id": "synthetic-base",
+  "authority_revision": "1111111111111111111111111111111111111111",
+  "subject_revision": "2222222222222222222222222222222222222222",
+  "terminal_state": "terminal_success",
+  "qualification_state": "executable_validated",
+  "export_unit": "directory",
+  "artifacts": [
+    {
+      "kind": "report",
+      "filename": "report.md",
+      "mediaType": "text/markdown",
+      "gitBlobSHA": "049772309b04b1ba7048d001b1d8c2576af0ab85"
+    },
+    {
+      "kind": "summary",
+      "filename": "summary.md",
+      "mediaType": "text/markdown",
+      "gitBlobSHA": "aebc550055240204cfd7415f1c5f389ce0f393ec"
+    },
+    {
+      "kind": "evidence",
+      "filename": "evidence.json",
+      "mediaType": "application/json",
+      "gitBlobSHA": "4ae7e04d621b5d6a2bef7743961982f95a789ec5"
+    }
+  ]
+}

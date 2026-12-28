@@ -1,0 +1,68 @@
+[
+  {
+    "resource": {
+      "attributes": [
+        {
+          "name": "monitor.profile_id",
+          "value": "synthetic-base"
+        },
+        {
+          "name": "monitor.run_id",
+          "value": "20261227T120000Z"
+        },
+        {
+          "name": "monitor.authority_revision",
+          "value": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+        },
+        {
+          "name": "monitor.terminal_state",
+          "value": "terminal_success"
+        },
+        {
+          "name": "monitor.qualification_state",
+          "value": "observation_only"
+        }
+      ]
+    }
+  },
+  {
+    "span": {
+      "name": "monitor.run.stage",
+      "kind": "internal",
+      "attributes": [
+        {
+          "name": "monitor.profile_id",
+          "value": "synthetic-base"
+        },
+        {
+          "name": "monitor.run_id",
+          "value": "20261227T120000Z"
+        },
+        {
+          "name": "monitor.fsm.state",
+          "value": "RENDERED"
+        },
+        {
+          "name": "monitor.dag.node",
+          "value": "N5"
+        },
+        {
+          "name": "monitor.authority_revision",
+          "value": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+        },
+        {
+          "name": "monitor.terminal_state",
+          "value": "terminal_success"
+        },
+        {
+          "name": "monitor.qualification_state",
+          "value": "observation_only"
+        },
+        {
+          "name": "monitor.redaction.clean",
+          "value": true
+        }
+      ]
+    }
+  }
+]

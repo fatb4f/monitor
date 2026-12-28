@@ -1,0 +1,37 @@
+# semconv/live-check.weaver.toml
+# Deterministic Weaver V2 live-check configuration for monitor.* spans and resources.
+# Passed explicitly via `--config semconv/live-check.weaver.toml` so non-live-check
+# Weaver commands (`check`, `generate`) remain unaffected by config auto-discovery.
+
+[live-check]
+search_all_attributes = true
+
+[[live-check.matchers]]
+id = "monitor.run.stage"
+sample_type = "span"
+when = 'name == "monitor.run.stage" || name.startsWith("monitor.run.stage ")'
+signal = "monitor.run.stage"
+
+[[live-check.matchers]]
+id = "monitor.source.acquire"
+sample_type = "span"
+when = 'name == "monitor.source.acquire" || name.startsWith("monitor.source.acquire ")'
+signal = "monitor.source.acquire"
+
+[[live-check.matchers]]
+id = "monitor.report.render"
+sample_type = "span"
+when = 'name == "monitor.report.render" || name.startsWith("monitor.report.render ")'
+signal = "monitor.report.render"
+
+[[live-check.matchers]]
+id = "monitor.bundle.seal"
+sample_type = "span"
+when = 'name == "monitor.bundle.seal" || name.startsWith("monitor.bundle.seal ")'
+signal = "monitor.bundle.seal"
+
+[[live-check.matchers]]
+id = "monitor.gate.evaluate"
+sample_type = "span"
+when = 'name == "monitor.gate.evaluate" || name.startsWith("monitor.gate.evaluate ")'
+signal = "monitor.gate.evaluate"

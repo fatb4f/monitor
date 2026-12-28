@@ -1,0 +1,191 @@
+{
+  "schema": "factory.synthetic-base.upstream-watch/v1",
+  "profile_id": "synthetic-base",
+  "run_id": "20261227T120000Z",
+  "checkedAt": "2026-12-27T12:00:00Z",
+  "authority_revision": "1111111111111111111111111111111111111111",
+  "subject_revision": "2222222222222222222222222222222222222222",
+  "previous_run": "20261220T120000Z",
+  "terminal_state": "terminal_success",
+  "qualification_state": "executable_validated",
+  "records": {
+    "pinned-v1": {
+      "source": "pinned-schema",
+      "channel": "contract",
+      "origin": "schema-consortium",
+      "url": "https://schema.synthetic.example/v1/contract#bundle-v3",
+      "record": "SCHEMA-V3",
+      "revision": "v3.0.0",
+      "selector": "RunBundleManifestV3 non-self-referential seal invariant",
+      "sourceDate": "2026-11-05"
+    },
+    "signal-lead": {
+      "source": "signal-feed",
+      "channel": "announcements",
+      "origin": "community-digest",
+      "url": "https://signals.synthetic.example/announcements/2026-12-26",
+      "record": "ANN-2026-12-26",
+      "revision": "2026-12-26",
+      "selector": "Draft v1.2 cadence proposal notice",
+      "sourceDate": "2026-12-26"
+    },
+    "spec-v1": {
+      "source": "spec-authority",
+      "channel": "releases",
+      "origin": "working-group-alpha",
+      "url": "https://spec.synthetic.example/releases/v1.0.0",
+      "record": "SPEC-1.0.0",
+      "revision": "v1.0.0",
+      "selector": "Section 2.1 baseline deterministic bundle contract",
+      "sourceDate": "2026-10-15"
+    },
+    "spec-v2": {
+      "source": "spec-authority",
+      "channel": "releases",
+      "origin": "working-group-beta",
+      "url": "https://spec.synthetic.example/releases/v1.1.0",
+      "record": "SPEC-1.1.0",
+      "revision": "v1.1.0",
+      "selector": "Section 4.3 Weaver V2 MiniJinja double-render requirement",
+      "sourceDate": "2026-12-20"
+    }
+  },
+  "items": {
+    "baseline-pinned-bundle-schema": {
+      "stream": "baseline",
+      "disposition": "baseline",
+      "title": "Pinned V3 bundle manifest schema remains stable",
+      "summary": "Pinned external semantics contract v3.0.0 confirms exact three-role bundle sealing without publication_revision inside manifest.json.",
+      "decision": "none",
+      "severity": "none",
+      "sources": ["pinned-schema"],
+      "refs": ["pinned-v1"]
+    },
+    "changed-render-determinism-spec": {
+      "stream": "changed",
+      "disposition": "changed",
+      "title": "Spec authority v1.1.0 mandates double-render SHA-256 parity",
+      "summary": "Primary release SPEC-1.1.0 adds mandatory double-render SHA-256 byte equality checks and strict pre/post-render redaction scanning.",
+      "decision": "contract-update",
+      "severity": "high",
+      "sources": ["spec-authority"],
+      "refs": ["spec-v2"]
+    },
+    "lead-draft-cadence-notice": {
+      "stream": "changed",
+      "disposition": "lead",
+      "title": "Discovery feed notes upcoming v1.2 schedule cadence proposal",
+      "summary": "Unverified discovery announcement references a future cadence revision; retained strictly as a lead pending primary release confirmation.",
+      "decision": "note",
+      "severity": "note",
+      "sources": ["signal-feed"],
+      "refs": ["signal-lead"]
+    },
+    "trend-deterministic-sealing-adoption": {
+      "stream": "trend",
+      "disposition": "changed",
+      "title": "Independent working groups converge on deterministic bundle sealing",
+      "summary": "Two independent primary origins progressed from baseline manifest structure (v1.0.0) to full double-render deterministic verification (v1.1.0).",
+      "decision": "note",
+      "severity": "note",
+      "sources": ["spec-authority"],
+      "refs": ["spec-v1", "spec-v2"],
+      "trend": {
+        "indicator": "Independent primary deterministic-sealing releases",
+        "earlier": "spec-v1",
+        "later": "spec-v2",
+        "change": "Working group alpha established baseline bundle structure in October 2026; working group beta added deterministic double-render verification in December 2026."
+      }
+    }
+  },
+  "coverageGaps": [],
+  "plantState": {
+    "state": "PROMOTED",
+    "authority_revision": "1111111111111111111111111111111111111111",
+    "subject_revision": "2222222222222222222222222222222222222222",
+    "terminal_state": "terminal_success",
+    "qualification_state": "executable_validated",
+    "previous_run": "20261220T120000Z",
+    "transitions": [
+      {
+        "from": "DISCOVERED",
+        "event": "E_SEED_OK",
+        "to": "SEEDED",
+        "observedAt": "2026-12-27T12:00:01Z",
+        "guard": "agy-admin guard seed admitted clean worktree"
+      },
+      {
+        "from": "SEEDED",
+        "event": "E_ACQUIRE_START",
+        "to": "COLLECTING",
+        "observedAt": "2026-12-27T12:00:02Z",
+        "guard": "authority CUE vetted prior to acquisition"
+      },
+      {
+        "from": "COLLECTING",
+        "event": "E_ACQUIRE_DONE",
+        "to": "NORMALIZED",
+        "observedAt": "2026-12-27T12:00:05Z",
+        "guard": "all required RFC 2606 channels resolved"
+      },
+      {
+        "from": "NORMALIZED",
+        "event": "E_NORMALIZE_OK",
+        "to": "RENDERED",
+        "observedAt": "2026-12-27T12:00:07Z",
+        "guard": "cue vet -c -d #RunEvidence passed"
+      },
+      {
+        "from": "RENDERED",
+        "event": "E_RENDER_OK",
+        "to": "GATED",
+        "observedAt": "2026-12-27T12:00:10Z",
+        "guard": "Weaver V2 double-render SHA-256 parity passed"
+      },
+      {
+        "from": "GATED",
+        "event": "E_GATE_PASS",
+        "to": "PROMOTED",
+        "observedAt": "2026-12-27T12:00:14Z",
+        "guard": "verify_run_bundle and promotion gates admitted"
+      }
+    ],
+    "invariants": {
+      "readsAuthorityBeforeEvidence": true,
+      "writeOrderStrict": true,
+      "nonSelfReferentialPublicationRevision": true,
+      "terminalAndQualificationDecoupled": true,
+      "operationalFailureMapsToCoverageGap": true,
+      "fundingSignalsPriorityWeightOnly": true,
+      "pocHandoffLockedToProposed": true,
+      "redactionFailClosed": true,
+      "runtimeAntiWindupOutOfGit": true
+    },
+    "gates": {
+      "policyOK": true,
+      "seedAdmitted": true,
+      "cueVetOK": true,
+      "weaverOK": true,
+      "renderDeterministic": true,
+      "spanRedactionClean": true,
+      "bundleIntegrityOK": true,
+      "implOK": true,
+      "mergeDecision": "ALLOW_MERGE"
+    }
+  },
+  "telemetry": {
+    "conversation_id": "conv-synthetic-base-20261227T120000Z",
+    "prompt_digest": "0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef",
+    "surface": "cli",
+    "semconv_schema_url": "https://github.com/fatb4f/monitor/schemas/0.1.0",
+    "redaction_clean": true,
+    "emitted_spans": [
+      "monitor.run.stage",
+      "monitor.source.acquire",
+      "monitor.report.render",
+      "monitor.gate.evaluate",
+      "monitor.bundle.seal"
+    ],
+    "live_check_passed": true
+  }
+}

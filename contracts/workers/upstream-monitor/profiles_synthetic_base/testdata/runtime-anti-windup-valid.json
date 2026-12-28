@@ -1,0 +1,16 @@
+{
+  "storage": "out-of-git-local-state",
+  "committedToGit": false,
+  "ledgerPathHint": "$XDG_STATE_HOME/monitor/runtime-ledger/projects.synthetic-monitor-template.upstream-monitor.json",
+  "task_id": "projects.synthetic-monitor-template.upstream-monitor",
+  "activeLeaseRunID": "20261227T120000Z",
+  "leaseAcquiredAt": "2026-12-27T12:00:00Z",
+  "leaseExpiresAt": "2026-12-27T12:15:00Z",
+  "leaseTTLSeconds": 900,
+  "maxRetries": 2,
+  "retryCount": 1,
+  "circuitBreakerLimit": 3,
+  "consecutiveFailures": 0,
+  "circuitOpen": false,
+  "lastUpdatedAt": "2026-12-27T12:01:00Z"
+}

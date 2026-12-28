@@ -1,0 +1,6 @@
+# semconv/model/manifest.yaml
+# Self-contained local Weaver V2 semantic convention registry for monitor (100% offline).
+file_format: definition_manifest/2.0
+schema_url: https://github.com/fatb4f/monitor/schemas/0.1.0
+stability: development
+description: Custom monitor.* and factory.monitoring.* telemetry conventions for deterministic monitoring runs and gated POC handoffs.

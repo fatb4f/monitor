@@ -76,9 +76,8 @@ private data into catalog strings, test fixtures or generated outputs.
 
 Catalog lifecycle records concern logical repository leaves and use public
 repository evidence. Private native-resource moves need their own private
-records. There is no lifecycle executor in this catalog. The existing
-[Spaces R0 adapter](../spaces/README.md) still produces reviewed
-offline previews/plans only; native supervised organization is a separate
+records. There is no lifecycle executor in this catalog. Any native supervised
+organization of external Spaces or Projects is a separate out-of-repo
 authorized workflow.
 
 ## Implementation and validation
@@ -95,8 +94,8 @@ overlap, incomplete enumeration, invented observed execution and unsupported
 destructive dispositions. Synthetic evidence URLs demonstrate shape validation,
 not authentication or authorization.
 
-`scripts/validate-contracts.sh` includes this gate and validates the OSS landscape
-and shared Python-stack CUE packages. Preserve the intentionally tested
-`.agents/workers/upstream-monitor/AGENTS.md` compatibility pointer and all
+`bash scripts/validate.sh` includes this gate and validates the OSS landscape,
+upstream-monitor, and shared Python-stack CUE packages. Preserve the shared
+`contracts/workers/upstream-monitor/AGENTS.md` worker procedure and all
 historical run directories.
 
