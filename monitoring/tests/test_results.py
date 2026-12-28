@@ -5,6 +5,7 @@ from copy import deepcopy
 from hashlib import sha256
 from pathlib import Path
 import os
+import re
 import shutil
 import subprocess
 import tempfile
@@ -127,8 +128,14 @@ class Results(unittest.TestCase):
         subprocess.run(["git", "clone", "-q", "--local", "--no-hardlinks", str(p.ROOT), str(repo)], check=True)
         shutil.copytree(p.STORE, repo / "monitoring/results", dirs_exist_ok=True)
         contract = repo / "contracts/world/engineering-signals/contract.cue"
-        contract.write_text(contract.read_text().replace("execution: #EventWatchExecution\n",
-                                                        "execution: #EngineeringGraphExecution\n"))
+        original = contract.read_text()
+        updated, count = re.subn(
+            r"execution:\s+#EventWatchExecution\n",
+            "execution:   #EngineeringGraphExecution\n",
+            original,
+        )
+        self.assertEqual(count, 1)
+        contract.write_text(updated)
         with patch.object(p, "ROOT", repo), self.assertRaises(subprocess.CalledProcessError):
             p.project(TARGET, NEW)
 
@@ -269,6 +276,69 @@ class Results(unittest.TestCase):
         manifest["coverageGaps"][0]["description"] = " "
         with self.assertRaises(subprocess.CalledProcessError):
             p.cue_export("#Watch", {"manifest": manifest, "artifact": self.run_data["artifact"], "target": TARGET})
+
+    def test_rejects_unexpected_extra_fields_on_run_and_result(self):
+        # Normalized #Run / #RegisteredRun fail-closed checks
+        run_cases = [
+            ("run-top-level", lambda d: d.update(inventedField=True)),
+            ("run-artifact", lambda d: d["artifact"].update(inventedField=True)),
+            ("run-result-item", lambda d: d["results"][0].update(inventedField=True)),
+            ("run-result-source", lambda d: d["results"][0]["source"].update(inventedField=True)),
+            ("run-result-evidence", lambda d: d["results"][0]["evidence"][0].update(inventedField=True)),
+        ]
+        for label, mutate in run_cases:
+            with self.subTest(case=label):
+                bad = deepcopy(self.run_data)
+                mutate(bad)
+                self.reject(bad)
+                with self.assertRaises(subprocess.CalledProcessError):
+                    p.cue_export("#Run", bad)
+
+        # Standalone #Result fail-closed checks
+        result_cases = [
+            ("result-top-level", lambda r: r.update(inventedField=True)),
+            ("result-source", lambda r: r["source"].update(inventedField=True)),
+            ("result-evidence", lambda r: r["evidence"][0].update(inventedField=True)),
+        ]
+        for label, mutate in result_cases:
+            with self.subTest(case=label):
+                bad_item = deepcopy(self.item)
+                mutate(bad_item)
+                with self.assertRaises(subprocess.CalledProcessError):
+                    p.cue_export("#Result", bad_item)
+
+        # Industrial-signals #Run and #Result (industrialDetail: signals.#WatchDetail)
+        ind_run = p.project("industrial-signals", NEW)
+        bad_ind_run = deepcopy(ind_run)
+        bad_ind_run["industrial"]["inventedField"] = True
+        self.reject(bad_ind_run)
+        with self.assertRaises(subprocess.CalledProcessError):
+            p.cue_export("#Run", bad_ind_run)
+
+        bad_detail_run = deepcopy(ind_run)
+        bad_detail_run["results"][0]["industrialDetail"]["inventedField"] = True
+        self.reject(bad_detail_run)
+        with self.assertRaises(subprocess.CalledProcessError):
+            p.cue_export("#Result", bad_detail_run["results"][0])
+
+    def test_rejects_unexpected_extra_fields_on_watch_bound_runs(self):
+        for target in (TARGET, "canada-clean-energy", "canada-climate-readiness"):
+            run_data = p.project(target, NEW)
+            manifest = p.decode((p.ROOT / f"world/{target}/runs/{NEW}/manifest.json").read_bytes())
+            base = {"target": target, "manifest": manifest, "artifact": run_data["artifact"]}
+            watch_cases = [
+                ("watch-top-level", lambda w: w.update(inventedField=True)),
+                ("watch-artifact", lambda w: w["artifact"].update(inventedField=True)),
+                ("watch-manifest", lambda w: w["manifest"].update(inventedField=True)),
+                ("watch-manifest-event", lambda w: w["manifest"]["events"][0].update(inventedField=True)),
+                ("watch-manifest-provenance", lambda w: w["manifest"]["events"][0]["provenance"].update(inventedField=True)),
+            ]
+            for label, mutate in watch_cases:
+                with self.subTest(target=target, case=label):
+                    bad = deepcopy(base)
+                    mutate(bad)
+                    with self.assertRaises(subprocess.CalledProcessError):
+                        p.cue_export("#Watch", bad)
 
     def test_collections_comparison(self):
         a, b = p.project(TARGET, OLD), self.run_data

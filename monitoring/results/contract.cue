@@ -43,20 +43,21 @@ import (
 		status:       #Text
 		disposition:  daily.#Disposition
 		delta:        #Text
-		unknowns!: [...#Text]
-		next: #Text
-		fact: daily.#Fact
-		channels!: [daily.#Channel, ...daily.#Channel]
+		unknowns!:    [...#Text]
+		next:         #Text
+		fact:         daily.#Fact
+		channels!:    [daily.#Channel, ...daily.#Channel]
 	}
-	source: #Source
-	evidence: [#Evidence, ...#Evidence]
+	source:       #Source
+	evidence:     [#Evidence, ...#Evidence]
 	kind:         "observation" | "assessment" | "inferred-relationship" | "supported-claim"
 	assessment:   "unassessed" | "supported" | "contradicted" | "insufficient-evidence"
 	decisionRef?: #URL
 	title:        #Text
 	summary:      #Text
 }
-#Result: Item={
+#Result: {
+	let Item = self
 	#ResultFields
 	if Item.schemaVersion == "factory.monitoring-result/v1" {
 		taskID:      !=daily.profile.task & !=daily.weeklyTask
@@ -71,7 +72,7 @@ import (
 		cyber!:      _
 		kind:        "observation"
 		observedAt?: _|_
-		source: {acquiredAt?: _|_, publishedAt?: _|_}
+		source:      {acquiredAt?: _|_, publishedAt?: _|_}
 	}
 	if Item.targetID != "industrial-signals" {industrialDetail?: _|_}
 	if Item.targetID == "industrial-signals" {
@@ -95,7 +96,7 @@ import (
 	schemaVersion!: "factory.monitoring-run/v1" | "factory.monitoring-run/v2"
 	industrial?: {
 		providers!: [string]: #Text
-		acquisition!: [...signals.#IndustrialAcquisitionAttempt]
+		acquisition!:  [...signals.#IndustrialAcquisitionAttempt]
 		coverageGaps!: [...signals.#CoverageGap]
 	}
 	upstreamOutcome: #Text
@@ -105,29 +106,30 @@ import (
 		uri:    #URL
 		sha256: string & =~"^[a-f0-9]{64}$"
 	}
-	coverage: "complete" | "partial" | "blocked"
-	gaps!: [...#Text]
+	coverage:    "complete" | "partial" | "blocked"
+	gaps!:       [...#Text]
 	publication: "candidate" | "admitted"
-	results!: [...#ResultFields]
+	results!:    [...#ResultFields]
 }
-#Run: R={
+#Run: {
+	let R = self
 	#RunFields
 	if R.schemaVersion == "factory.monitoring-run/v1" {
 		taskID:       !=daily.profile.task & !=daily.weeklyTask
 		generatedAt!: time.Time
 		checkedAt?:   _|_
-		results: [...{schemaVersion: "factory.monitoring-result/v1"}]
+		results:      [...{schemaVersion: "factory.monitoring-result/v1"}]
 	}
 	if R.schemaVersion == "factory.monitoring-run/v2" {
 		taskID:       daily.profile.task
 		checkedAt!:   time.Time
 		generatedAt?: _|_
-		results: [...{schemaVersion: "factory.monitoring-result/v2"}]
+		results:      [...{schemaVersion: "factory.monitoring-result/v2"}]
 	}
 	if R.targetID != "industrial-signals" {industrial?: _|_}
 	if R.targetID == "industrial-signals" {industrial!: _}
 	_validRunID: time.Parse("20060102T150405Z", R.runID)
-	results: [...#Result & {taskID: R.taskID, targetID: R.targetID, runID: R.runID}]
+	results:     [...#Result & {taskID: R.taskID, targetID: R.targetID, runID: R.runID}]
 	if R.coverage == "complete" {gaps: []}
 	if R.coverage != "complete" {gaps: [#Text, ...#Text]}
 	if R.coverage == "blocked" {results: []}

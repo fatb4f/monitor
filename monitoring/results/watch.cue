@@ -10,12 +10,14 @@ import (
 
 // These native manifests share a provenance vocabulary. Keep all input
 // validation with the task package selected by the catalog.
-#RegisteredRun: R={
+#RegisteredRun: {
+	let R = self
 	#Run
 	_registered: true & list.Contains([for l in catalog.monitoringCatalog.leaves if list.Contains(l.taskRefs, R.taskID) {l.id}], R.targetID)
 }
 
-#Watch: W={
+#Watch: {
+	let W = self
 	target: "engineering-signals" | "canada-clean-energy" | "canada-climate-readiness"
 	let selectedTask = "world.\(target).monitor"
 	let contractPath = "contracts/world/\(target)/contract.cue"
@@ -51,7 +53,7 @@ import (
 		generatedAt:     m.generatedAt
 		artifact:        W.artifact
 		publication:     "admitted"
-		gaps: [for g in m.coverageGaps {"\(g.id) — \(g.description)"}]
+		gaps:            [for g in m.coverageGaps {"\(g.id) — \(g.description)"}]
 		if len(m.coverageGaps) == 0 {coverage: "complete"}
 		if len(m.coverageGaps) > 0 {coverage: "partial"}
 		results: [for i, event in m.events {

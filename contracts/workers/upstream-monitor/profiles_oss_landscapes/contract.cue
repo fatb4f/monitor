@@ -14,10 +14,10 @@ import (
 #Title:  string & =~"^[A-Za-z0-9][A-Za-z0-9 .+/#(),&_-]*$" & strings.MaxRunes(140)
 #Source: string & =~"^https://[a-zA-Z0-9.-]+(/[A-Za-z0-9_-][A-Za-z0-9._-]*)+$"
 #Registration: {
-	id:    #ID
-	title: #Title
+	id:       #ID
+	title:    #Title
 	requests: [#ID, ...#ID] & list.UniqueItems()
-	sources: [#Source, ...#Source] & list.UniqueItems()
+	sources:  [#Source, ...#Source] & list.UniqueItems()
 }
 
 profile: {
@@ -28,7 +28,7 @@ profile: {
 	reportTemplate: "oss-landscapes/.agents/report-template.md"
 	publication:    "oss-landscapes/upstream-monitor"
 	root:           "monitoring/oss-landscapes"
-	channels: ["releases", "pending", "advisories"]
+	channels:       ["releases", "pending", "advisories"]
 }
 
 // One dispatcher invocation fans out over all distinct registered scopes.
@@ -40,23 +40,24 @@ profile: {
 		authority: profile.authority
 		agent:     profile.agent
 		enabled:   true
-		cadence: {frequency: "weekly", weekday: "monday"}
+		cadence:   {frequency: "weekly", weekday: "monday"}
 	}
-	landscapes: struct.MinFields(1) & {[key=#ID]: #Registration & {id: key}}
+	landscapes:      struct.MinFields(1) & {[#ID]~(key,_): #Registration & {id: key}}
 	_uniqueRequests: true & list.UniqueItems([for _, r in landscapes for request in r.requests {request}])
-	_uniqueTitles: true & list.UniqueItems([for _, r in landscapes {strings.ToLower(strings.TrimSpace(r.title))}])
+	_uniqueTitles:   true & list.UniqueItems([for _, r in landscapes {strings.ToLower(strings.TrimSpace(r.title))}])
 }
 
 #RegisteredSnapshot: research.#Landscape & {
 	id:         #ID
 	observedAt: time.Time
-	scope: [core.#NonEmptyString, ...core.#NonEmptyString]
-	projects: [research.#Project, ...research.#Project]
+	scope:      [core.#NonEmptyString, ...core.#NonEmptyString]
+	projects:   [research.#Project, ...research.#Project]
 	monitoring: {status: "registered", reference: "\(profile.root)/\(id)/registration.json"}
 }
 
 // Manual receipts and successful weekly results share the same scope checks.
-#ReviewData: Review={
+#ReviewData: {
+	let Review = self
 	#Sources: [...#Source]
 	snapshot: #RegisteredSnapshot
 	if snapshot.id == research.#PortalID {
@@ -79,7 +80,8 @@ profile: {
 
 // Bind each successful research snapshot to its actual coverage reference.
 // Missing evidence stays explicit and cannot manufacture an unchanged result.
-#Result: Result={
+#Result: {
+	let Result = self
 	registration: #Registration
 	let scope = registration
 	status: "baseline" | "changed" | "unchanged" | "coverage_gap"
@@ -87,7 +89,10 @@ profile: {
 		reason: core.#NonEmptyString
 	}
 	if status != "coverage_gap" {
-		#ReviewData
+		// Open #ReviewData explicitly so #Result's sibling fields (registration,
+		// status, observations, baselineRun) unify; the enclosing #Result
+		// definition keeps the full payload closed fail-closed.
+		#ReviewData...
 		snapshot: {id: scope.id, name: scope.title}
 		#Sources: scope.sources
 		if scope.id == research.#PortalID && status != "changed" {
@@ -124,7 +129,8 @@ profile: {
 
 // Bind the shared wire formats to this profile's retained files. The reader
 // verifies the original blob bytes and the authority's historical schedule.
-#SealedRun: S={
+#SealedRun: {
+	let S = self
 	evidence!: #RunEvidence
 	let e = S.evidence
 	_validUTC: time.Parse("20060102T150405Z", e.run_id)
@@ -142,7 +148,9 @@ profile: {
 		terminal_state:      e.terminal_state
 		qualification_state: "executable_validated"
 	}
-	if pointer.authority_revision != _|_ {pointer: authority_revision: e.authority_revision}
+	if pointer.authority_revision != _|_ {
+		pointer: authority_revision: e.authority_revision
+	}
 	let roles = {report: "report.md", summary: "summary.md", evidence: "evidence.json"}
 	_count:    3 & len(manifest.artifacts)
 	_distinct: true & list.UniqueItems([for a in manifest.artifacts {a.kind}])

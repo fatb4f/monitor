@@ -2,6 +2,7 @@
 
 from copy import deepcopy
 import json
+import os
 from pathlib import Path
 import shutil
 import subprocess
@@ -13,6 +14,10 @@ COVERAGE = Path("monitoring/oss-landscapes")
 counts = [0, 0]
 
 
+def _cue_bin():
+    return os.environ.get("CUE_BIN", "cue")
+
+
 def run(*args, valid=True, cwd=ROOT):
     result = subprocess.run(args, cwd=cwd, text=True, capture_output=True, timeout=30)
     assert (result.returncode == 0) == valid, (args, result.stdout, result.stderr)
@@ -21,7 +26,7 @@ def run(*args, valid=True, cwd=ROOT):
 
 
 def check_portal(data, vet, evidence):
-    scope = json.loads(run("cue", "export", "./oss-landscapes/contracts", "-e", "portalScope"))
+    scope = json.loads(run(_cue_bin(), "export", "./oss-landscapes/contracts", "-e", "portalScope"))
     result = data["results"][scope["id"]]
     registration = result["registration"]
     request = "portal-networking-upstreams"
@@ -60,16 +65,32 @@ def check_portal(data, vet, evidence):
         lambda ps, a: a["modemmanager"]["interfaces"]["evidence"][0].update(observedAt="undated"),
         lambda ps, a: a["pyroute2"].update(pythonImpact=" "),
         lambda ps, a: a["wireguard"].update(linuxRepository="https://example.org/wireguard-linux"),
+        lambda ps, a: ps[0].update(unexpectedField=True),
+        lambda ps, a: a["tor"].update(unexpectedField=True),
+        lambda ps, a: a["tor"]["maintenance"].update(unexpectedField=True),
+        lambda ps, a: a["tor"]["security"].update(unexpectedField=True),
     ):
         bad = deepcopy(receipt)
         change(bad["snapshot"]["projects"], bad["portal"]["projects"])
         vet(bad, False, "#LandscapeReview")
+    vet({**receipt, "unexpectedField": True}, False, "#LandscapeReview")
+    vet({**receipt, "portal": {**receipt["portal"], "unexpectedField": True}}, False, "#LandscapeReview")
+    vet({**receipt, "snapshot": {**receipt["snapshot"], "unexpectedField": True}}, False, "#LandscapeReview")
 
     comparison = deepcopy(data)
     row = comparison["results"][scope["id"]]
     row.update(status="changed", baselineRun="20261128T000000Z")
     row["portal"]["projects"]["tor"]["changes"] = ["security", "interfaces"]
     vet(comparison, True, "#LandscapeRun")
+    for mutate in (
+        lambda r: r.update(unexpectedField=True),
+        lambda r: r["portal"].update(unexpectedField=True),
+        lambda r: r["portal"]["projects"]["tor"].update(unexpectedField=True),
+        lambda r: r["snapshot"].update(unexpectedField=True),
+    ):
+        bad_run = deepcopy(comparison)
+        mutate(bad_run["results"][scope["id"]])
+        vet(bad_run, False, "#LandscapeRun")
     row["status"] = "unchanged"
     vet(comparison, False, "#LandscapeRun")
     row["portal"]["projects"]["tor"]["changes"] = []
@@ -79,13 +100,13 @@ def check_portal(data, vet, evidence):
 
 
 def main(tmp):
-    plan = json.loads(run("cue", "export", ".", "-e", "landscapeSchedule"))
+    plan = json.loads(run(_cue_bin(), "export", ".", "-e", "landscapeSchedule"))
     assert plan == json.loads((ROOT / COVERAGE / "schedule.json").read_text())
-    profile = json.loads(run("cue", "export", PROFILE, "-e", "profile"))
+    profile = json.loads(run(_cue_bin(), "export", PROFILE, "-e", "profile"))
     assert (ROOT / profile["reportTemplate"]).is_file()
     assert plan["task"]["id"] == profile["task"]
-    standards = json.loads(run("cue", "export", ".", "-e", "securityStandards"))
-    catalog = json.loads(run("cue", "export", ".", "-e", "monitoringCatalog"))
+    standards = json.loads(run(_cue_bin(), "export", ".", "-e", "securityStandards"))
+    catalog = json.loads(run(_cue_bin(), "export", ".", "-e", "monitoringCatalog"))
     leaf, = [row for row in catalog["leaves"] if row["id"] == "security-standards"]
     assert leaf["taskRefs"] == [plan["task"]["id"]]
     assert set(standards) == {"mitre", "nist", "owasp", "oasis-open", "misp"}
@@ -99,7 +120,7 @@ def main(tmp):
     def vet(data, valid=False, definition="#Schedule"):
         path = tmp / "input.json"
         path.write_text(json.dumps(data))
-        run("cue", "vet", "-c", "." if definition.startswith("#Landscape") else PROFILE, str(path),
+        run(_cue_bin(), "vet", "-c", "." if definition.startswith("#Landscape") else PROFILE, str(path),
             "-d", definition, valid=valid)
 
     scopes_file = tmp / "scopes.json"
@@ -107,7 +128,7 @@ def main(tmp):
         broken = deepcopy(standards)
         broken["mitre"].update(change)
         scopes_file.write_text(json.dumps(broken))
-        run("cue", "vet", "-c", "./monitoring/security-standards", str(scopes_file),
+        run(_cue_bin(), "vet", "-c", "./monitoring/security-standards", str(scopes_file),
             "-d", "#Scopes", valid=False)
     vet(plan, True)
     for change in ({"enabled": False}, {"cadence": {"frequency": "hourly"}},
@@ -126,6 +147,9 @@ def main(tmp):
     }
     vet(data, True, "#LandscapeRun")
     vet({**data, "terminal_state": "terminal_success"}, False, "#LandscapeRun")
+    gap_extra = deepcopy(data)
+    gap_extra["results"][key]["unexpectedField"] = True
+    vet(gap_extra, False, "#LandscapeRun")
     missing = deepcopy(data)
     del missing["results"][key]
     vet(missing, False, "#LandscapeRun")
@@ -140,7 +164,7 @@ def main(tmp):
                          "monitoring": {"status": "registered", "reference": f"{COVERAGE}/{i}/registration.json"}},
         }
     # Synthetic declarations exercise the scope boundary, never live findings.
-    scope = json.loads(run("cue", "export", "./oss-landscapes/contracts", "-e", "trainingScope"))
+    scope = json.loads(run(_cue_bin(), "export", "./oss-landscapes/contracts", "-e", "trainingScope"))
     training_id = scope["id"]
     review = data["results"][training_id]
     sources = review["registration"]["sources"]
@@ -239,11 +263,29 @@ def main(tmp):
         lambda t, a: a["competencies"][0].update(status="demonstrated"),
         lambda t, a: a["competencies"][0].update(lab, lab={**scope["lab"], "transmit": True}),
         lambda t, a: a["competencies"][0].update(lab, lab={**scope["lab"], "liveTargets": True}),
+        lambda t, a: t.update(unexpectedField=True),
+        lambda t, a: a.update(unexpectedField=True),
+        lambda t, a: t["offers"][0].update(unexpectedField=True),
     ):
         check_training(change)
+    vet({**manual, "unexpectedField": True}, False, "#LandscapeReview")
+    vet({**manual, "snapshot": {**manual["snapshot"], "unexpectedField": True}}, False, "#LandscapeReview")
+    for mutate in (
+        lambda r: r.update(unexpectedField=True),
+        lambda r: r["training"].update(unexpectedField=True),
+        lambda r: r["training"]["projects"]["project-0"].update(unexpectedField=True),
+    ):
+        bad_training = deepcopy(data)
+        mutate(bad_training["results"][training_id])
+        vet(bad_training, False, "#LandscapeRun")
 
     receipt = {"request": entry["requests"][0], "snapshot": data["results"][key]["snapshot"]}
     vet(receipt, True, "#LandscapeReview")
+    vet({**receipt, "unexpectedField": True}, False, "#LandscapeReview")
+    vet({**receipt, "snapshot": {**receipt["snapshot"], "unexpectedField": True}}, False, "#LandscapeReview")
+    vet({**receipt, "snapshot": {**receipt["snapshot"], "projects": [{**receipt["snapshot"]["projects"][0], "unexpectedField": True}]}},
+        False, "#LandscapeReview")
+    vet({"snapshot": receipt["snapshot"], "unexpectedField": True}, False, "#ReviewData")
     vet({**receipt, "training": review["training"]}, False, "#LandscapeReview")
     vet({**receipt, "request": "unregistered-review"}, False, "#LandscapeReview")
     vet({**receipt, "snapshot": {**receipt["snapshot"], "id": "unregistered-scope"}},
@@ -252,7 +294,11 @@ def main(tmp):
                    lambda x: x["snapshot"].update(projects=[]),
                    lambda x: x["observations"].pop(),
                    lambda x: x["observations"][0].update(status="unresolved"),
-                   lambda x: x["snapshot"]["monitoring"].update(reference="wrong")):
+                   lambda x: x["snapshot"]["monitoring"].update(reference="wrong"),
+                   lambda x: x.update(unexpectedField=True),
+                   lambda x: x.update(reason="unexpected-on-baseline"),
+                   lambda x: x["snapshot"].update(unexpectedField=True),
+                   lambda x: x["observations"][0].update(unexpectedField=True)):
         bad = deepcopy(data)
         mutate(bad["results"][key])
         vet(bad, False, "#LandscapeRun")
