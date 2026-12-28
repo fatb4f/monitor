@@ -2,15 +2,15 @@
 
 Local-first, CUE-validated four-stage pipeline turning government/policy, financial/business, and engineering/industrial streams into structured intelligence (`monitoring/results/nlp-pipeline/`) and gated `poc-candidate` hypotheses (`projects/engineering-pocs/candidates/`).
 
-## 15-Leaf Activation Audit (`sources.cue`)
+## 14-Leaf Activation Audit (`sources.cue`)
 
-Rather than automating all 15 catalog leaves at once, `sources.cue` binds every leaf in `monitoring.cue` via CUE (`#CatalogBoundActivation`) to an explicit activation wave:
+Rather than automating all 14 catalog leaves at once, `sources.cue` binds every leaf in `monitoring.cue` via CUE (`#CatalogBoundActivation`) to an explicit activation wave:
 
 | Wave | Leaves | Purpose |
 | --- | --- | --- |
 | **Wave 1 (Active NLP Core — 6 leaves)** | `industrial-signals`, `industrial-constraints`, `engineering-signals`, `canada-clean-energy`, `canada-climate-readiness`, `financial-signals` | Highest-signal government funding, industrial bottlenecks, engineering mechanisms, clean energy, climate readiness, and capital-allocation tracking. (`financial-signals` stays `research-only` in `registry.cue` and emits a material coverage gap until its initial issuer universe is admitted.) |
 | **Wave 2 (Local Maker & OSS — 2 leaves)** | `montreal-maker-resources`, `oss-landscapes` | Downstream local bench/repurposing execution context (FOULAB, LESPACEMAKER, Benny Fab, Repair Café Montréal) and 13-scope OSS compatibility monitoring. |
-| **Deferred (Dedicated Authorities — 7 leaves)** | `security-standards`, `global-cyber-incidents`, `canadian-surveillance`, `ctrl-upstreams`, `epistemic-plant`, `biochemical-wearables`, `uqam-catalog` | Keep their existing dedicated defensive watch and research contracts without bloating the Wave 1 refactor. |
+| **Deferred (Dedicated Authorities — 6 leaves)** | `security-standards`, `global-cyber-incidents`, `canadian-surveillance`, `ctrl-upstreams`, `epistemic-plant`, `biochemical-wearables` | Keep their existing dedicated defensive watch and research contracts without bloating the Wave 1 refactor. |
 
 ## Four-Stage Architecture
 

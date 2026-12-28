@@ -131,14 +131,6 @@ activation: #PipelineActivationManifest & {
 			sourceIDs:         []
 			pocHandoffAllowed: false
 		},
-		{
-			leafID:            "uqam-catalog"
-			wave:              "deferred"
-			category:          "specialized-research"
-			rationale:         "Academic catalog baseline with its own institutional graph contract."
-			sourceIDs:         []
-			pocHandoffAllowed: false
-		},
 	]
 
 	sources: [

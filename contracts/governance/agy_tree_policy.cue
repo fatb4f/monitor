@@ -16,7 +16,6 @@ monitorTreePolicy: #TreePolicy & {
 	allowedRoots: [
 		"AGENTS.md",
 		"README.md",
-		"academic",
 		"contracts",
 		"cue.mod",
 		"landscape-schedule.cue",

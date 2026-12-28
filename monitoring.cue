@@ -129,19 +129,6 @@ monitoringCatalog: architecture.#MonitoringCatalog & {
 			execution:    {status: "not-observed", reason: "Registry configuration does not establish current hosted execution."}
 		},
 		{
-			id:           "uqam-catalog"
-			title:        "UQAM catalog"
-			parent:       "monitoring"
-			kind:         "leaf"
-			registration: "research-only"
-			taskRefs:     []
-			authorities:  ["contracts/academic/uqam/catalog/contract.cue"]
-			procedures:   ["academic/uqam/.agents/catalog/AGENTS.md"]
-			content:      ["academic/uqam/catalog"]
-			tracking:     []
-			execution:    {status: "not-observed", reason: "Registry configuration does not establish current hosted execution."}
-		},
-		{
 			id:           "engineering-signals"
 			title:        "Engineering signals"
 			parent:       "monitoring"

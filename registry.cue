@@ -33,11 +33,6 @@ units: close({
 		kind:   "project"
 		agents: "projects/engineering-pocs/.agents"
 	}
-	"academic.uqam": unit.#Unit & {
-		id:     "academic.uqam"
-		kind:   "academic"
-		agents: "academic/uqam/.agents"
-	}
 	"world.engineering-signals": unit.#Unit & {
 		id:     "world.engineering-signals"
 		kind:   "world"

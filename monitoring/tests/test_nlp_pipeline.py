@@ -42,13 +42,13 @@ class NLPPipelineQualification(unittest.TestCase):
         cls.manifest = load_activation_manifest()
         cls.batch, cls.extraction, cls.handoff = run_fixture(FIXTURE)
 
-    def test_activation_manifest_covers_all_15_leaves_and_wave1(self):
+    def test_activation_manifest_covers_all_14_leaves_and_wave1(self):
         catalog = json.loads(subprocess.check_output(
             [os.environ.get("CUE_BIN", "cue"), "export", ".", "-e", "monitoringCatalog", "--out", "json"], cwd=ROOT
         ))
         catalog_ids = [leaf["id"] for leaf in catalog["leaves"]]
         manifest_ids = [leaf["leafID"] for leaf in self.manifest["leaves"]]
-        self.assertEqual(len(catalog_ids), 15)
+        self.assertEqual(len(catalog_ids), 14)
         self.assertEqual(set(catalog_ids), set(manifest_ids))
         self.assertEqual(
             set(wave1_leaf_ids(self.manifest)),
